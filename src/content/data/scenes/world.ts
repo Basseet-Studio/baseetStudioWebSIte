@@ -47,7 +47,7 @@ export const LANDMARK_IDS = {
 export const LANDMARK_OBJECTS = [
   {
     id: LANDMARK_IDS.AE,
-    url: '/models/home/dubai-skyline.glb?v=b86849756425',
+    url: '/models/home/dubai-skyline.glb?v=fb0dfcb9cbb7',
     scope: 'global',
     cloudDepth: 'middle',
     transform: { position: [0, -87.5, 0], rotationY: 0, scale: 87.5 },

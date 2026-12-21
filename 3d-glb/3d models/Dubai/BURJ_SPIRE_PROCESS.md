@@ -186,3 +186,28 @@ Changes in `dubai_burj_spire_blender.txt`:
 - Roof lips stay thin so the crown does not read as a cake or a square cap
 
 Screenshots: `spire-process/crown_full.png`, `crown_close.png`, `crown_top.png`. Cache-buster `?v=b86849756425`.
+
+## 9. Building-to-spire join (same day)
+
+The round crown looked better, but the needle sat on a wide dark roof. Last glass radius was ~19 m; the pipe started at ~7 m. That read as a pin on a lid.
+
+A first pass replaced the lid with seven cake tiers and a steel cone. Close-ups still looked rough: roof shelves, a lampshade chamfer, and a last ring about twice the pipe.
+
+Research:
+- Downtown Dubai photo: the glass shaft keeps stepping down, then the needle leaves an already-slender crown. No roof disk, no cone hat.
+- Safa Park / finished-tower photos: from a distance the join is almost invisible; the shaft is already thin when the needle starts.
+- Construction close-ups: the pipe has a thicker base and a short collar, then telescope steps.
+- User Blender screenshot: round shaft, then stacked rings and a hard jump into the needle.
+
+The cake pass made the crown round, but the user's Blender screenshot still showed stacked rings and a hard jump into the needle.
+
+Later close-ups of that cake still looked rough. A continuous glass taper removed the rings. A long steel cone read as a lampshade. A fat steel can left a roof disk and a pin. A telescope step on a wider collar brought the lid back.
+
+Shipped join:
+- Glass crown tapers continuously from 5.85 to 6.46, last radius ≈ 5.6 m
+- Matching radii at each joint, so lids stay hidden
+- Short steel collar continues that same radius
+- Short taper into the pinnacle pipe, no roof shelf
+- Floor bands stay thin so the top still reads as the building
+
+Screenshots: `spire-process/join_full.png`, `join_close.png`, `join_elev.png`, `join_user.png`. Cache-buster `?v=fb0dfcb9cbb7`.
