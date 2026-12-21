@@ -166,3 +166,23 @@ Changes in `dubai_burj_spire_blender.txt`:
 - Wing noses stay flatter than the first cone rebuild
 
 Screenshots: `spire-process/proportion_full.png`, `proportion_ortho.png`, `proportion_far.png`. Cache-buster `?v=6c1cbafea51c`.
+
+## 8. Crown pass (same day)
+
+The proportion lock left the **top** wrong. The crown was four hexagonal drums. From the street those hex faces read as a square hat sitting on the round shaft. The real tower is not square at the top.
+
+Research:
+- SOM / Burj Khalifa: Y-shaped plan, three wings around a hexagonal core. At the top the central core emerges and is sculpted into the spire.
+- Downtown Dubai photo: the last glass shaft is a slender stepped tower, then the needle. No square box stack.
+- Construction aerial: even high up the plan is still the three-wing Y, with rounded noses.
+
+Close-up of the old crown: `spire-process/crown_before_hex.png`. Top-down, the hexagon sat on the Y-plan body.
+
+Changes in `dubai_burj_spire_blender.txt`:
+
+- Crown stays round, continuous with the body core
+- Short wing stubs on the first crown tier only, kept inside the last body stubs so the top never flares
+- Four small setbacks from 5.85 to 6.28, then the 200 m pipe
+- Roof lips stay thin so the crown does not read as a cake or a square cap
+
+Screenshots: `spire-process/crown_full.png`, `crown_close.png`, `crown_top.png`. Cache-buster `?v=b86849756425`.
