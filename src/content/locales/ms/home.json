@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "Sememangnya yang **terbaik**",
-    "text": "Kami membina laman web, aplikasi dan alat dalaman mengikut keperluan perniagaan anda.",
+    "title": "Perisian bercita-cita tinggi. **Mudah** untuk bekerjasama.",
+    "text": "Laman web, aplikasi dan alat dalaman, dibina dan dikendalikan oleh satu pasukan kecil. Kurang mesyuarat, kurang serahan, dan perisian yang benar-benar digunakan oleh pasukan anda.",
     "image": "/images/home/hero/bill-sitting.png",
     "buttons": [
       {
@@ -49,7 +49,7 @@
       "pretitle": "Bina",
       "pretext": "Kejuruteraan",
       "title": "Pembangunan produk **hujung ke hujung**",
-      "text": "Web, mudah alih, bahagian belakang, infrastruktur. Kami pegang seluruh saluran supaya anda hantar lebih laju dan tidur lebih lena — seni bina yang bersih, ujian automatik, dan kebolehcerapan dari hari pertama.",
+      "text": "Web, mudah alih, bahagian belakang dan infrastruktur, dipegang oleh satu pasukan dari mula hingga akhir: seni bina yang bersih, ujian automatik dan pemantauan dari hari pertama.",
       "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop"
     },
     {
@@ -58,7 +58,7 @@
       "pretitle": "Hantar",
       "pretext": "Pelancaran produk",
       "title": "**Aplikasi mudah alih** yang berbaloi tempatnya",
-      "text": "iOS asli, Android asli, dan React Native — pilih alat yang tepat, hantar ke kedua-dua kedai, dan kekalkan rentetan keluaran dengan CI/CD serta pemantauan ranap.",
+      "text": "Aplikasi Flutter untuk iOS dan Android, dengan Swift dan Kotlin asli di mana ciri memerlukannya. Dihantar ke kedua-dua kedai dan sentiasa dikemas kini dengan CI/CD serta pemantauan ranap.",
       "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop"
     },
     {
@@ -67,13 +67,13 @@
       "pretitle": "Kembangkan",
       "pretext": "Strategi & pertumbuhan",
       "title": "**Strategi produk** dan kerjasama berterusan",
-      "text": "Peta hala tuju, kajian pengguna, uji kaji harga, dan persediaan analitik. Kami bukan sekadar bina lalu pergi — kami bantu anda ukur apa yang penting dan ulanginya.",
+      "text": "Peta hala tuju, kajian pengguna, uji kaji harga dan analitik. Selepas pelancaran kami kekal, mengukur apa yang penting dan terus menambah baiknya.",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
     },
     {
       "icon": "fas fa-paint-brush",
       "color": "#FBCD37",
-      "pretitle": "Reka bentuk berpusatkan pengguna",
+      "pretitle": "Reka bentuk",
       "pretext": "Reka bentuk dahulu",
       "title": "Reka bentuk **UI/UX**",
       "text": "Kami reka antara muka yang jelas dan intuitif, yang orang terus kembali. Dari rangka dawai dan prototaip hingga reka bentuk visual yang tepat dan konsisten, kami pastikan setiap interaksi terasa semula jadi dan boleh dijangka pada semua peranti.",
@@ -283,8 +283,8 @@
   "team": [
     {
       "name": "Mohamed Abdallah",
-      "role": "Pengasas / Ketua produk / PM / Jurutera kanan",
-      "bio": "Pengasas dan ketua produk yang menggabungkan kepakaran kejuruteraan yang mendalam dengan strategi produk untuk membentuk perisian yang berkualiti tinggi.",
+      "role": "Pengurus produk",
+      "bio": "Pengurus produk yang menggabungkan kepakaran kejuruteraan yang mendalam dengan strategi produk untuk membentuk perisian yang berkualiti tinggi.",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -295,7 +295,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "Ketua teknologi / Arkitek sistem",
+      "role": "Ketua teknologi",
       "bio": "Ketua teknologi dan arkitek sistem yang menumpukan reka bentuk sistem teragih yang boleh diskala serta infrastruktur awan yang kukuh.",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -307,7 +307,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "Jurutera pengalaman produk & dokumentasi",
+      "role": "Jurutera pengalaman produk",
       "bio": "Memastikan pengalaman produk dan dokumentasi benar-benar kemas, dengan tumpuan pada UX, dokumen pembangun, dan aliran kerja yang didorong kandungan.",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -319,7 +319,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "Jurutera backend & jurutera data",
+      "role": "Jurutera bahagian belakang",
       "bio": "Jurutera backend yang pakar dalam sistem teragih dan penyelesaian pelayan yang boleh diskala untuk aplikasi web serta awan.",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -328,14 +328,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "CFO",
-      "bio": "Ketua Pegawai Kewangan.",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ],
   "clients": [

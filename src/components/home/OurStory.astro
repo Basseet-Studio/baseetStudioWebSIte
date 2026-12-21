@@ -1,6 +1,8 @@
 ---
+import Icon from '../icons/Icon.astro'
 import type { Lang } from '../../types'
 import { t } from '../../lib/i18n'
+import { localizeHref } from '../../lib/localize-href'
 
 interface Props {
   lang?: Lang
@@ -12,6 +14,10 @@ const { lang = 'en' } = Astro.props
 <section class="story" data-animate="fade-slide-up">
   <h2 class="story__title">{t('home_story_title', lang)}</h2>
   <p class="story__body">{t('home_story_body', lang)}</p>
+  <a class="story__link" href={localizeHref(lang, '/about/')}>
+    <span>{t('home_story_link', lang)}</span>
+    <Icon name="arrow-right" size={14} color="currentColor" class="icon-chevron" />
+  </a>
 </section>
 
 <style>
@@ -38,6 +44,26 @@ const { lang = 'en' } = Astro.props
     color: var(--text-secondary);
     line-height: 1.65;
     margin: 0;
+  }
+
+  .story__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-size: var(--type-body);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .story__link:hover {
+    text-decoration: underline;
+  }
+
+  :global([dir='rtl']) .story .icon-chevron :global(svg) {
+    transform: scaleX(-1);
   }
 
   @media (max-width: 768px) {

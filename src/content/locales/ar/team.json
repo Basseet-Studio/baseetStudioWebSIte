@@ -4,8 +4,8 @@
   "members": [
     {
       "name": "Mohamed Abdallah",
-      "role": "المؤسس / قائد المنتج / مدير المشاريع / مهندس أول",
-      "bio": "مؤسس وقائد منتج يجمع بين خبرة هندسية عميقة واستراتيجية المنتج لبناء منتجات برمجية عالية الجودة.",
+      "role": "مدير المنتج",
+      "bio": "مدير منتج يجمع بين خبرة هندسية عميقة واستراتيجية المنتج لبناء منتجات برمجية عالية الجودة.",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -16,7 +16,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "القائد التقني / مهندس الأنظمة",
+      "role": "القائد التقني",
       "bio": "قائد تقني ومهندس أنظمة يركّز على تصميم أنظمة موزّعة قابلة للتوسع وبنية سحابية متينة.",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -28,7 +28,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "مهندس تجربة المنتج والتوثيق",
+      "role": "مهندس تجربة المنتج",
       "bio": "يحرص على جودة تجربة المنتج والتوثيق، مع تركيز على تجربة المستخدم ووثائق المطورين وسير العمل القائم على المحتوى.",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -40,7 +40,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "مهندس أنظمة خلفية ومهندس بيانات",
+      "role": "مهندس الأنظمة الخلفية",
       "bio": "مهندس أنظمة خلفية متخصص في الأنظمة الموزّعة وحلول الخوادم القابلة للتوسع لتطبيقات الويب والسحابة.",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -49,14 +49,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "المدير المالي",
-      "bio": "المدير المالي.",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ]
 }

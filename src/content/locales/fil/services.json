@@ -65,8 +65,8 @@
     }
   ],
   "process": {
-    "title": "Anim na hakbang na pag-akyat, hindi checklist.",
-    "subtitle": "Iisang paglalakbay, sa bawat partner, sa bawat pagkakataon — mula sa unang usapang “paano kung” hanggang sa sandaling live na ang produkto ninyo at may talagang nagbabantay rito.",
+    "title": "Ganito tumatakbo ang bawat proyekto.",
+    "subtitle": "Limang hakbang, bawat proyekto, bawat pagkakataon — mula sa unang usapan hanggang sa araw na live na ang produkto mo at may talagang nagbabantay dito.",
     "steps": [
       {
         "number": "01",
@@ -98,16 +98,9 @@
       },
       {
         "number": "05",
-        "title": "Pagsubok",
-        "lead": "Sinisira namin ito bago pa magawa ng mga customer ninyo.",
-        "desc": "Mga edge case, mahinang koneksyon, mga field na mali ang pagkakapuno ng mga tao — sinusubok ayon sa totoong kilos ng mga tao, hindi ayon sa sinasabi ng spec.",
-        "icon": "fas fa-vial"
-      },
-      {
-        "number": "06",
-        "title": "Paglulunsad",
-        "lead": "Nandito pa rin kami sa linya.",
-        "desc": "Deploy platform, CI/CD, paglipat ng content, unti-unting rollout — anuman ang hindi pa matatag sa araw ng launch, kami mismo ang humaharap dito, hindi isang pila ng support ticket.",
+        "title": "Launch at suporta",
+        "lead": "Hindi kami umaalis.",
+        "desc": "Sinusubok ayon sa tunay na kilos ng tao, saka inilulunsad: deploy, CI/CD, paglipat ng content at unti-unting rollout. Pagkatapos ng launch, nananatili kami, na may hindi bababa sa isang taong suporta.",
         "icon": "fas fa-rocket"
       }
     ]

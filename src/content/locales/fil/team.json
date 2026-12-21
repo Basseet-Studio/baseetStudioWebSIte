@@ -4,8 +4,8 @@
   "members": [
     {
       "name": "Mohamed Abdallah",
-      "role": "Tagapagtatag / Product lead / PM / Senior engineer",
-      "bio": "Tagapagtatag at product lead na pinagsasama ang malalim na kaalaman sa engineering at product strategy para hubugin ang mga de-kalidad na software product.",
+      "role": "Tagapamahala ng produkto",
+      "bio": "Tagapamahala ng produkto na pinagsasama ang malalim na kaalaman sa engineering at product strategy para hubugin ang mga de-kalidad na software product.",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -16,7 +16,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "Tech lead / Arkitekto ng sistema",
+      "role": "Pinuno ng teknolohiya",
       "bio": "Tech lead at systems architect na nakatutok sa pagdidisenyo ng mga scalable na distributed system at matibay na cloud infrastructure.",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -28,7 +28,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "Engineer ng product experience at dokumentasyon",
+      "role": "Engineer ng product experience",
       "bio": "Tinitiyak ang husay ng product experience at dokumentasyon sa pamamagitan ng pagtutok sa UX, developer docs, at mga workflow na nakabatay sa content.",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -40,7 +40,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "Backend engineer at data engineer",
+      "role": "Engineer ng backend",
       "bio": "Backend engineer na espesyalista sa mga distributed system at scalable na server solution para sa mga web at cloud application.",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -49,14 +49,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "CFO",
-      "bio": "Punong opisyal sa pananalapi ng studio.",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ]
 }

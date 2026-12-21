@@ -6,62 +6,71 @@
   "color": "#FBCD37",
   "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBCD37 100%)",
   "icon": "fas fa-mobile-alt",
-  "shortDescription": "تطبيقات جوال أصلية ومتعددة المنصات",
+  "shortDescription": "تطبيقات Flutter لـ iOS وAndroid، مع Swift وKotlin أصليين حيث يلزم",
   "hero": {
     "title": "تطبيقات يُبقيها الناس على شاشتهم الرئيسية",
-    "subtitle": "iOS أصلي، أو Android أصلي، أو React Native — أياً كان الأنسب فعلاً لما تبنيه، لا أياً كان ما نفضّله نحن.",
+    "subtitle": "نبني بـ Flutter ليصدر تطبيقك على iOS وAndroid معاً من قاعدة كود واحدة — وننتقل إلى Swift وKotlin حين تحتاج ميزةٌ ما إلى المنصة نفسها.",
     "cta_primary": "خطّط لتطبيقي",
     "cta_primary_link": "/contact/",
     "cta_secondary": "تعرّف على التقنيات",
     "cta_secondary_link": "#tech"
   },
   "metrics": [
-    { "value": "60 إطار/ث", "label": "هدفنا في سلاسة الحركة" },
-    { "value": "10+", "label": "تطبيقات أطلقناها" },
-    { "value": "4.8★", "label": "متوسط التقييم في المتاجر" }
+    {
+      "value": "60 إطار/ث",
+      "label": "هدفنا في سلاسة الحركة"
+    },
+    {
+      "value": "10+",
+      "label": "تطبيقات أطلقناها"
+    },
+    {
+      "value": "iOS + Android",
+      "label": "من قاعدة كود واحدة"
+    }
   ],
   "subServices": [
     {
-      "id": "ios",
-      "name": "تطبيقات iOS",
-      "icon": "fab fa-apple",
-      "desc": "تطبيقات Swift أصلية لأجهزة iPhone وiPad",
-      "longDesc": "SwiftUI وUIKit خالصان، مكتوبان بـ Swift 5.10 أو أحدث مع async/await في كل مكان. نتولى رفع التطبيق إلى App Store، والنسخ التجريبية عبر TestFlight، وبيانات الخصوصية المطلوبة، والتفاصيل الصغيرة التي تجعل التطبيق يبدو في بيته على معالجات Apple.",
+      "id": "cross-platform",
+      "name": "تطبيقات Flutter",
+      "icon": "fas fa-layer-group",
+      "desc": "قاعدة كود واحدة، ومتجران، وواجهة مصمّمة بالكامل",
+      "longDesc": "Flutter هو خيارنا الافتراضي. قاعدة كود واحدة بلغة Dart تصل إلى App Store وGoogle Play معاً، مع تحكّم دقيق في الواجهة، وحركة سلسة، ودعم حقيقي للعربية والاتجاه من اليمين إلى اليسار. تصل الميزات إلى المنصتين في الإصدار نفسه.",
       "bullets": [
-        "Swift وSwiftUI وUIKit وCombine",
-        "iPhone وiPad وApple Watch وApple TV",
-        "StoreKit وتسجيل الدخول عبر Apple وWallet",
+        "Flutter 3 وDart 3",
+        "أنظمة تصميم خاصة، وMaterial وCupertino",
+        "واجهات عربية ومن اليمين إلى اليسار من اليوم الأول",
+        "تخزين يعمل دون اتصال، ومزامنة عند الحاجة"
+      ],
+      "imageLabel": "نموذج لتطبيق متعدد المنصات"
+    },
+    {
+      "id": "ios",
+      "name": "ميزات iOS الأصلية",
+      "icon": "fab fa-apple",
+      "desc": "Swift وSwiftUI حين يحتاج Flutter إلى المنصة",
+      "longDesc": "حين تكون الميزة متجذّرة في iOS — الأدوات المصغّرة، وLive Activities، وHealthKit، والمهام في الخلفية، وStoreKit — نكتبها بـ Swift ونربطها بتطبيق Flutter عبر قنوات المنصة. يحصل المستخدم على تجربة Apple الحقيقية، ويبقى لديك تطبيق واحد.",
+      "bullets": [
+        "Swift وSwiftUI وUIKit",
+        "Widgets وLive Activities وApp Intents",
+        "HealthKit وStoreKit وتسجيل الدخول عبر Apple",
         "TestFlight وApp Store Connect وبيانات الخصوصية"
       ],
       "imageLabel": "نموذج لشاشة تطبيق iOS"
     },
     {
       "id": "android",
-      "name": "تطبيقات Android",
+      "name": "ميزات Android الأصلية",
       "icon": "fab fa-android",
-      "desc": "تطبيقات Kotlin أصلية لجميع أجهزة Android",
-      "longDesc": "تطبيقات Android مبنية بـ Kotlin أولاً، مع Jetpack Compose وMaterial 3 وحزمة AndroidX الحديثة. نبني لطيف الأجهزة الواسع الذي يملكه مستخدموك فعلاً، بتخطيطات متكيّفة، وإيماءة الرجوع التنبؤية، وتجربة أولى سلسة.",
+      "desc": "Kotlin حين يحتاج Flutter إلى المنصة",
+      "longDesc": "النهج نفسه على Android: أدوات الشاشة الرئيسية، والخدمات الأمامية، والإشعارات، والوصول إلى العتاد — مكتوبة بـ Kotlin ومربوطة بتطبيق Flutter. ونختبر على الهواتف والأجهزة القابلة للطي والأجهزة اللوحية التي يستخدمها جمهورك فعلاً.",
       "bullets": [
-        "Kotlin وJetpack Compose وMaterial 3",
-        "تخطيطات متكيّفة للهواتف والأجهزة القابلة للطي والأجهزة اللوحية",
+        "Kotlin وJetpack Compose",
+        "Widgets والخدمات الأمامية والإشعارات",
         "Play Billing وPlay Integrity وقسم أمان البيانات",
         "مسارات اختبار داخلية، وطرح تدريجي، وتقارير ما قبل الإطلاق"
       ],
       "imageLabel": "نموذج لشاشة تطبيق Android"
-    },
-    {
-      "id": "cross-platform",
-      "name": "تطبيقات متعددة المنصات",
-      "icon": "fas fa-layer-group",
-      "desc": "Flutter وReact Native للوصول إلى أكثر من منصة",
-      "longDesc": "قاعدة كود واحدة، ومتجران، وأقرب إحساس أصلي تسمح به المنصة. نختار Flutter للواجهات والحركات عالية الدقة، وReact Native حين يكون الفريق متمرساً في JavaScript ويكون النظام البيئي المحيط بها مهماً.",
-      "bullets": [
-        "Flutter 3 مع Dart 3 وMaterial You وCupertino",
-        "React Native مع Expo وEAS وHermes",
-        "وحدات أصلية للبلوتوث وNFC والكاميرا",
-        "نظام تصميم موحّد بين iOS وAndroid"
-      ],
-      "imageLabel": "نموذج لتطبيق متعدد المنصات"
     },
     {
       "id": "aso",
@@ -133,13 +142,12 @@
     }
   ],
   "tech": [
-    "Swift",
-    "Kotlin",
-    "SwiftUI",
-    "Jetpack Compose",
     "Flutter",
-    "React Native",
-    "Expo",
+    "Dart",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "Firebase",
     "Supabase",
     "Fastlane",
@@ -148,8 +156,8 @@
   ],
   "faq": [
     {
-      "question": "هل أختار Flutter أم React Native أم تطبيقاً أصلياً بالكامل؟",
-      "answer": "يعتمد ذلك على فريقك وجدولك الزمني وطموحك على كل منصة. ننصح بالتطبيق الأصلي بالكامل للتطبيقات التي تعتمد على ميزات المنصة (Apple Watch، وMaterial You، وNFC). أما Flutter وReact Native فممتازان للنسخ الأولى متعددة المنصات ولمعظم تطبيقات المستهلكين. سنوصيك بالخيار المناسب بعد ورشة قصيرة لهيكلة التطبيق."
+      "question": "هل تبنون كل شيء بـ Flutter؟",
+      "answer": "Flutter هو خيارنا الافتراضي لأن قاعدة كود واحدة تمنحك المتجرين والميزات نفسها في اليوم نفسه. وحين تحتاج ميزةٌ إلى المنصة نفسها — الأدوات المصغّرة، أو البيانات الصحية، أو العمل في الخلفية، أو المدفوعات — نكتب ذلك الجزء بـ Swift أو Kotlin ونربطه بالتطبيق. وإن كان مشروعك يحتاج فعلاً إلى تطبيق أصلي بالكامل، فسنخبرك بذلك بعد مراجعة قصيرة للبنية."
     },
     {
       "question": "هل تتولون رفع التطبيق إلى App Store وPlay Store؟",

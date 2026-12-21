@@ -6,62 +6,71 @@
   "color": "#FBCD37",
   "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBCD37 100%)",
   "icon": "fas fa-mobile-alt",
-  "shortDescription": "原生和跨平台移动应用",
+  "shortDescription": "面向 iOS 和 Android 的 Flutter 应用，关键之处用原生 Swift 和 Kotlin",
   "hero": {
     "title": "人们愿意留在主屏幕上的应用",
-    "subtitle": "原生 iOS、原生 Android，或 React Native——选真正适合你要做的东西的那种，不是我们碰巧更喜欢的那种。",
+    "subtitle": "我们用 Flutter 开发，让 iOS 和 Android 从同一套代码同时上线——当某个功能需要平台本身的能力时，再用 Swift 和 Kotlin 实现。",
     "cta_primary": "规划我的应用",
     "cta_primary_link": "/contact/",
     "cta_secondary": "看看技术栈",
     "cta_secondary_link": "#tech"
   },
   "metrics": [
-    { "value": "60fps", "label": "动画目标" },
-    { "value": "10+", "label": "已交付的应用" },
-    { "value": "4.8★", "label": "商店平均评分" }
+    {
+      "value": "60fps",
+      "label": "动画目标"
+    },
+    {
+      "value": "10+",
+      "label": "已交付的应用"
+    },
+    {
+      "value": "iOS + Android",
+      "label": "同一套代码"
+    }
   ],
   "subServices": [
     {
-      "id": "ios",
-      "name": "iOS 应用",
-      "icon": "fab fa-apple",
-      "desc": "为 iPhone 和 iPad 做的原生 Swift 应用",
-      "longDesc": "纯 SwiftUI 和 UIKit，用 Swift 5.10 及以上从头写异步。我们处理应用商店提交、TestFlight 测试、隐私清单，以及那些让应用在 Apple 芯片上像在家里一样的小事。",
+      "id": "cross-platform",
+      "name": "Flutter 应用",
+      "icon": "fas fa-layer-group",
+      "desc": "一套代码，两个商店，完全定制的界面",
+      "longDesc": "Flutter 是我们的默认选择。一套 Dart 代码同时发布到 App Store 和 Google Play，对界面有像素级的控制，动画流畅，并真正支持阿拉伯语和从右到左布局。新功能在同一个版本中同时登陆两个平台。",
       "bullets": [
-        "Swift、SwiftUI、UIKit、Combine",
-        "iPhone、iPad、Apple Watch、Apple TV",
-        "StoreKit、通过 Apple 登录、钱包",
-        "TestFlight、App Store Connect，以及隐私清单"
+        "Flutter 3 与 Dart 3",
+        "定制设计系统、Material 与 Cupertino",
+        "从第一天起支持阿拉伯语和 RTL 布局",
+        "离线优先的存储与同步"
+      ],
+      "imageLabel": "跨平台应用样稿"
+    },
+    {
+      "id": "ios",
+      "name": "iOS 原生功能",
+      "icon": "fab fa-apple",
+      "desc": "当 Flutter 需要平台能力时，用 Swift 和 SwiftUI",
+      "longDesc": "当功能深度依赖 iOS——小组件、Live Activities、HealthKit、后台任务、StoreKit——我们用 Swift 编写，并通过平台通道接入 Flutter 应用。用户得到真正的 Apple 体验，而你仍只维护一个应用。",
+      "bullets": [
+        "Swift、SwiftUI 与 UIKit",
+        "小组件、Live Activities 与 App Intents",
+        "HealthKit、StoreKit 与通过 Apple 登录",
+        "TestFlight、App Store Connect 与隐私清单"
       ],
       "imageLabel": "iOS 应用界面样稿"
     },
     {
       "id": "android",
-      "name": "Android 应用",
+      "name": "Android 原生功能",
       "icon": "fab fa-android",
-      "desc": "覆盖全部 Android 设备的原生 Kotlin 应用",
-      "longDesc": "以 Kotlin 为先的 Android，用 Jetpack Compose、Material 3 和现代 AndroidX 技术栈。我们按用户真正拿着的那一长串设备来做：自适应布局、预测式返回，以及顺的首次打开体验。",
+      "desc": "当 Flutter 需要平台能力时，用 Kotlin",
+      "longDesc": "在 Android 上也是同样的做法：主屏小组件、前台服务、通知和硬件访问用 Kotlin 编写，再接入 Flutter。我们会在你的用户真正使用的手机、折叠屏和平板上进行测试。",
       "bullets": [
-        "Kotlin、Jetpack Compose、Material 3",
-        "为手机、折叠屏和平板做的自适应布局",
-        "Play 结算、Play Integrity 和数据安全",
-        "内部轨道、分阶段发布，以及发布前报告"
+        "Kotlin 与 Jetpack Compose",
+        "小组件、前台服务与通知",
+        "Play Billing、Play Integrity 与数据安全",
+        "内部测试轨道、分阶段发布与发布前报告"
       ],
       "imageLabel": "Android 应用界面样稿"
-    },
-    {
-      "id": "cross-platform",
-      "name": "跨平台",
-      "icon": "fas fa-layer-group",
-      "desc": "用 Flutter 和 React Native 覆盖多个平台",
-      "longDesc": "一套代码，两家商店，以及平台允许范围内尽量原生的手感。界面和动画要高保真时我们选 Flutter；团队已经深在 JavaScript 里、生态更要紧时，我们选 React Native。",
-      "bullets": [
-        "Flutter 3 配 Dart 3、Material You 和 Cupertino",
-        "React Native 配 Expo、EAS 和 Hermes",
-        "蓝牙、近场通信和相机的原生模块",
-        "iOS 与 Android 共用的设计系统"
-      ],
-      "imageLabel": "跨平台应用样稿"
     },
     {
       "id": "aso",
@@ -133,13 +142,12 @@
     }
   ],
   "tech": [
-    "Swift",
-    "Kotlin",
-    "SwiftUI",
-    "Jetpack Compose",
     "Flutter",
-    "React Native",
-    "Expo",
+    "Dart",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "Firebase",
     "Supabase",
     "Fastlane",
@@ -148,8 +156,8 @@
   ],
   "faq": [
     {
-      "question": "我该选 Flutter、React Native，还是完全原生？",
-      "answer": "取决于你的团队、时间和平台野心。重度依赖平台能力的应用（Apple Watch、Material You、近场通信），我们建议完全原生。Flutter 和 React Native 适合跨平台的最小可行产品和多数消费应用。一次短的架构工作坊之后，我们会给出合适的选择。"
+      "question": "你们所有东西都用 Flutter 开发吗？",
+      "answer": "Flutter 是我们的默认选择，因为一套代码就能让你同一天在两个商店上线相同的功能。当某个功能需要平台本身的能力——小组件、健康数据、后台任务、支付——我们会用 Swift 或 Kotlin 编写这部分，再接入应用。如果你的项目确实需要完全原生，我们会在简短的架构评审后告诉你。"
     },
     {
       "question": "你们负责提交应用商店和 Play 商店吗？",

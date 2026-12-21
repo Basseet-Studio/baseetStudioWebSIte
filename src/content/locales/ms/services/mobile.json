@@ -6,62 +6,71 @@
   "color": "#FBCD37",
   "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBCD37 100%)",
   "icon": "fas fa-mobile-alt",
-  "shortDescription": "Aplikasi mudah alih asli dan merentas platform",
+  "shortDescription": "Aplikasi Flutter untuk iOS dan Android, dengan Swift dan Kotlin asli di tempat yang penting",
   "hero": {
     "title": "Aplikasi yang orang kekalkan di skrin utama",
-    "subtitle": "iOS asli, Android asli, atau React Native — yang mana benar-benar sesuai untuk apa yang anda bina, bukan yang kebetulan kami suka.",
+    "subtitle": "Kami membina dengan Flutter supaya iOS dan Android dilancarkan serentak daripada satu pangkalan kod — dan beralih kepada Swift dan Kotlin apabila sesuatu ciri memerlukan platform itu sendiri.",
     "cta_primary": "Rancang aplikasi saya",
     "cta_primary_link": "/contact/",
     "cta_secondary": "Lihat timbunan",
     "cta_secondary_link": "#tech"
   },
   "metrics": [
-    { "value": "60 kad/s", "label": "Sasaran animasi" },
-    { "value": "10+", "label": "Aplikasi dihantar" },
-    { "value": "4.8★", "label": "Purata penilaian kedai" }
+    {
+      "value": "60 kad/s",
+      "label": "Sasaran animasi"
+    },
+    {
+      "value": "10+",
+      "label": "Aplikasi dihantar"
+    },
+    {
+      "value": "iOS + Android",
+      "label": "Daripada satu pangkalan kod"
+    }
   ],
   "subServices": [
     {
-      "id": "ios",
-      "name": "Aplikasi iOS",
-      "icon": "fab fa-apple",
-      "desc": "Aplikasi Swift asli untuk iPhone dan iPad",
-      "longDesc": "SwiftUI dan UIKit tulen, ditulis dalam Swift 5.10+ dengan async/await sepanjang jalan. Kami urus penyerahan App Store, beta TestFlight, manifes privasi, dan perkara kecil yang buat aplikasi terasa di rumah pada silikon Apple.",
+      "id": "cross-platform",
+      "name": "Aplikasi Flutter",
+      "icon": "fas fa-layer-group",
+      "desc": "Satu pangkalan kod, dua kedai, UI yang direka sepenuhnya",
+      "longDesc": "Flutter ialah pilihan lalai kami. Satu pangkalan kod Dart dihantar ke App Store dan Google Play serentak, dengan kawalan terperinci ke atas antara muka, animasi yang lancar, dan sokongan Arab serta RTL yang betul. Ciri baharu tiba di kedua-dua platform dalam keluaran yang sama.",
       "bullets": [
-        "Swift, SwiftUI, UIKit, Combine",
-        "iPhone, iPad, Apple Watch, Apple TV",
-        "StoreKit, Daftar masuk dengan Apple, Wallet",
-        "TestFlight, App Store Connect, dan manifes privasi"
+        "Flutter 3 dan Dart 3",
+        "Sistem reka bentuk tersuai, Material dan Cupertino",
+        "Susun atur Arab dan RTL sejak hari pertama",
+        "Storan dan penyegerakan yang mengutamakan luar talian"
+      ],
+      "imageLabel": "Contoh aplikasi merentas platform"
+    },
+    {
+      "id": "ios",
+      "name": "Ciri iOS asli",
+      "icon": "fab fa-apple",
+      "desc": "Swift dan SwiftUI apabila Flutter memerlukan platform",
+      "longDesc": "Apabila sesuatu ciri terletak jauh dalam iOS — widget, Live Activities, HealthKit, tugas latar belakang, StoreKit — kami menulisnya dalam Swift dan menyambungkannya ke aplikasi Flutter melalui saluran platform. Pengguna mendapat pengalaman Apple sebenar; anda kekal dengan satu aplikasi.",
+      "bullets": [
+        "Swift, SwiftUI dan UIKit",
+        "Widget, Live Activities dan App Intents",
+        "HealthKit, StoreKit dan Sign in with Apple",
+        "TestFlight, App Store Connect dan manifes privasi"
       ],
       "imageLabel": "Contoh skrin aplikasi iOS"
     },
     {
       "id": "android",
-      "name": "Aplikasi Android",
+      "name": "Ciri Android asli",
       "icon": "fab fa-android",
-      "desc": "Aplikasi Kotlin asli untuk semua peranti Android",
-      "longDesc": "Android yang utamakan Kotlin, dengan Jetpack Compose, Material 3, dan timbunan AndroidX moden. Kami bina untuk ekor panjang peranti yang pengguna anda benar-benar ada, dengan susun atur suai, kembali ramalan, dan pengalaman mula yang lancar.",
+      "desc": "Kotlin apabila Flutter memerlukan platform",
+      "longDesc": "Pendekatan yang sama untuk Android: widget skrin utama, perkhidmatan latar depan, pemberitahuan dan akses perkakasan ditulis dalam Kotlin dan disambungkan ke Flutter. Kami menguji pada telefon, peranti boleh lipat dan tablet yang benar-benar digunakan oleh pengguna anda.",
       "bullets": [
-        "Kotlin, Jetpack Compose, Material 3",
-        "Susun atur suai untuk telefon, peranti lipat, dan tablet",
-        "Play Billing, Play Integrity, dan Data Safety",
-        "Trek dalaman, pelancaran berperingkat, dan laporan pra-pelancaran"
+        "Kotlin dan Jetpack Compose",
+        "Widget, perkhidmatan latar depan dan pemberitahuan",
+        "Play Billing, Play Integrity dan Data Safety",
+        "Trek dalaman, pelancaran berperingkat dan laporan pra-pelancaran"
       ],
       "imageLabel": "Contoh skrin aplikasi Android"
-    },
-    {
-      "id": "cross-platform",
-      "name": "Merentas platform",
-      "icon": "fas fa-layer-group",
-      "desc": "Flutter & React Native untuk capaian pelbagai platform",
-      "longDesc": "Satu pangkalan kod, dua kedai, dan rasa asli sebanyak yang platform benarkan. Kami pilih Flutter untuk antara muka dan animasi berfideliti tinggi, dan React Native bila pasukan sudah mendalam dalam JavaScript dan ekosistem itu penting.",
-      "bullets": [
-        "Flutter 3 dengan Dart 3, Material You, dan Cupertino",
-        "React Native dengan Expo, EAS, dan Hermes",
-        "Modul asli untuk Bluetooth, NFC, dan kamera",
-        "Sistem reka bentuk yang dikongsi merentas iOS dan Android"
-      ],
-      "imageLabel": "Contoh aplikasi merentas platform"
     },
     {
       "id": "aso",
@@ -133,13 +142,12 @@
     }
   ],
   "tech": [
-    "Swift",
-    "Kotlin",
-    "SwiftUI",
-    "Jetpack Compose",
     "Flutter",
-    "React Native",
-    "Expo",
+    "Dart",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "Firebase",
     "Supabase",
     "Fastlane",
@@ -148,8 +156,8 @@
   ],
   "faq": [
     {
-      "question": "Patutkah saya pilih Flutter, React Native, atau asli sepenuhnya?",
-      "answer": "Ia bergantung pada pasukan, garis masa, dan cita-cita platform anda. Kami syorkan asli sepenuhnya untuk aplikasi yang bersandar pada ciri platform (Apple Watch, Material You, NFC). Flutter dan React Native bagus untuk MVP merentas platform dan kebanyakan aplikasi pengguna. Kami akan syorkan pilihan yang tepat selepas bengkel seni bina yang ringkas."
+      "question": "Adakah anda membina semuanya dengan Flutter?",
+      "answer": "Flutter ialah pilihan lalai kami kerana satu pangkalan kod memberi anda kedua-dua kedai dan ciri yang sama pada hari yang sama. Apabila sesuatu ciri memerlukan platform itu sendiri — widget, data kesihatan, kerja latar belakang, pembayaran — kami menulis bahagian itu dalam Swift atau Kotlin dan menyambungkannya ke aplikasi. Jika projek anda benar-benar perlu asli sepenuhnya, kami akan memaklumkan selepas semakan seni bina yang ringkas."
     },
     {
       "question": "Adakah anda urus penyerahan App Store dan Play Store?",

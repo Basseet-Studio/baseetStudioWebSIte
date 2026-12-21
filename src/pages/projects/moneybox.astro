@@ -89,7 +89,7 @@ const featureShowcase: FeatureShowcaseItem[] = (project.features || []).map((f) 
           {bentoItems.map((item) => (
             <div class={`moneybox-bento__card${item.wide ? ' moneybox-bento__card--wide' : ''}`} data-animate="fade-up">
               <div class="moneybox-bento__thumb">
-                <FeatureMedia label={item.mediaLabel} variant="mobile" compact />
+                <FeatureMedia label={item.mediaLabel} variant="mobile" compact />{/* renders nothing until real media exists */}
               </div>
               <h3 style="font-family: var(--font-display);">{item.title}</h3>
               <p>{item.desc}</p>

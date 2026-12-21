@@ -65,8 +65,8 @@
     }
   ],
   "process": {
-    "title": "A six-step climb, not a checklist.",
-    "subtitle": "Same journey, every partner, every time — from the first “what if” conversation to the moment your product is live and someone's actually watching it.",
+    "title": "How every project runs.",
+    "subtitle": "Five steps, every project, every time — from the first conversation to the day your product is live and someone's actually watching it.",
     "steps": [
       {
         "number": "01",
@@ -98,16 +98,9 @@
       },
       {
         "number": "05",
-        "title": "Testing",
-        "lead": "We break it before your customers do.",
-        "desc": "Edge cases, bad connections, the fields people fill in wrong — tested against how people actually behave, not how the spec says they should.",
-        "icon": "fas fa-vial"
-      },
-      {
-        "number": "06",
-        "title": "Launch",
+        "title": "Launch & support",
         "lead": "We stay on the call.",
-        "desc": "Deploy platform, CI/CD, content migration, gradual rollout — whatever's still shaky on launch day, we're the ones on it, not a support ticket queue.",
+        "desc": "Tested against how people actually behave, then shipped: deploy, CI/CD, content migration, gradual rollout. After launch we stay on, with at least a year of support.",
         "icon": "fas fa-rocket"
       }
     ]

@@ -6,62 +6,71 @@
   "color": "#FBCD37",
   "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBCD37 100%)",
   "icon": "fas fa-mobile-alt",
-  "shortDescription": "नेटिव और क्रॉस-प्लेटफ़ॉर्म मोबाइल ऐप्लिकेशन",
+  "shortDescription": "iOS और Android के लिए Flutter ऐप, जहाँ ज़रूरी हो वहाँ नेटिव Swift और Kotlin के साथ",
   "hero": {
     "title": "ऐसे ऐप जिन्हें लोग होम स्क्रीन पर रखते हैं",
-    "subtitle": "नेटिव iOS, नेटिव Android या React Native — जो आपके प्रोडक्ट के लिए सच में सही हो, वही; वह नहीं जो हमें इत्तफ़ाक़ से ज़्यादा पसंद हो।",
+    "subtitle": "हम Flutter में बनाते हैं ताकि iOS और Android एक ही कोडबेस से साथ-साथ लॉन्च हों — और जब किसी फ़ीचर को प्लेटफ़ॉर्म की ज़रूरत हो, तब Swift और Kotlin का इस्तेमाल करते हैं।",
     "cta_primary": "मेरे ऐप की योजना बनाएँ",
     "cta_primary_link": "/contact/",
     "cta_secondary": "टेक स्टैक देखें",
     "cta_secondary_link": "#tech"
   },
   "metrics": [
-    { "value": "60fps", "label": "एनिमेशन का लक्ष्य" },
-    { "value": "10+", "label": "लॉन्च हुए ऐप" },
-    { "value": "4.8★", "label": "स्टोर पर औसत रेटिंग" }
+    {
+      "value": "60fps",
+      "label": "एनिमेशन का लक्ष्य"
+    },
+    {
+      "value": "10+",
+      "label": "लॉन्च हुए ऐप"
+    },
+    {
+      "value": "iOS + Android",
+      "label": "एक ही कोडबेस से"
+    }
   ],
   "subServices": [
     {
-      "id": "ios",
-      "name": "iOS ऐप",
-      "icon": "fab fa-apple",
-      "desc": "iPhone और iPad के लिए नेटिव Swift ऐप्लिकेशन",
-      "longDesc": "पूरी तरह SwiftUI और UIKit, Swift 5.10+ में लिखे और हर जगह async/await के साथ। App Store पर सबमिशन, TestFlight बीटा, प्राइवेसी मैनिफ़ेस्ट और वे छोटी-छोटी बातें, जिनसे ऐप Apple silicon पर बिल्कुल अपना-सा लगे — सब हम संभालते हैं।",
+      "id": "cross-platform",
+      "name": "Flutter ऐप",
+      "icon": "fas fa-layer-group",
+      "desc": "एक कोडबेस, दोनों स्टोर, पूरी तरह कस्टम UI",
+      "longDesc": "Flutter हमारा डिफ़ॉल्ट है। एक Dart कोडबेस App Store और Google Play पर एक साथ जाता है — इंटरफ़ेस पर बारीक नियंत्रण, स्मूद एनिमेशन और अरबी व RTL के सही सपोर्ट के साथ। फ़ीचर दोनों प्लेटफ़ॉर्म पर एक ही रिलीज़ में आते हैं।",
       "bullets": [
-        "Swift, SwiftUI, UIKit, Combine",
-        "iPhone, iPad, Apple Watch, Apple TV",
-        "StoreKit, Sign in with Apple और Wallet",
+        "Flutter 3 और Dart 3",
+        "कस्टम डिज़ाइन सिस्टम, Material और Cupertino",
+        "पहले दिन से अरबी और RTL लेआउट",
+        "ऑफ़लाइन-फ़र्स्ट स्टोरेज और सिंक"
+      ],
+      "imageLabel": "क्रॉस-प्लेटफ़ॉर्म ऐप का मॉकअप"
+    },
+    {
+      "id": "ios",
+      "name": "नेटिव iOS फ़ीचर",
+      "icon": "fab fa-apple",
+      "desc": "जब Flutter को प्लेटफ़ॉर्म चाहिए, तब Swift और SwiftUI",
+      "longDesc": "जब कोई फ़ीचर iOS में गहराई से जुड़ा हो — विजेट, Live Activities, HealthKit, बैकग्राउंड टास्क, StoreKit — हम उसे Swift में लिखते हैं और प्लेटफ़ॉर्म चैनल के ज़रिए Flutter ऐप से जोड़ते हैं। यूज़र को असली Apple अनुभव मिलता है; आपके पास एक ही ऐप रहता है।",
+      "bullets": [
+        "Swift, SwiftUI और UIKit",
+        "Widgets, Live Activities और App Intents",
+        "HealthKit, StoreKit और Sign in with Apple",
         "TestFlight, App Store Connect और प्राइवेसी मैनिफ़ेस्ट"
       ],
       "imageLabel": "iOS ऐप स्क्रीन का मॉकअप"
     },
     {
       "id": "android",
-      "name": "Android ऐप",
+      "name": "नेटिव Android फ़ीचर",
       "icon": "fab fa-android",
-      "desc": "हर Android डिवाइस के लिए नेटिव Kotlin ऐप",
-      "longDesc": "Kotlin पर आधारित Android, Jetpack Compose, Material 3 और आधुनिक AndroidX स्टैक के साथ। हम उन तमाम तरह के डिवाइस के लिए बनाते हैं जो आपके यूज़र असल में इस्तेमाल करते हैं — स्क्रीन के हिसाब से ढलने वाले लेआउट, प्रेडिक्टिव बैक और पहली बार खोलने पर सहज अनुभव के साथ।",
+      "desc": "जब Flutter को प्लेटफ़ॉर्म चाहिए, तब Kotlin",
+      "longDesc": "Android पर भी यही तरीका: होम-स्क्रीन विजेट, फ़ोरग्राउंड सर्विस, नोटिफ़िकेशन और हार्डवेयर एक्सेस Kotlin में लिखे जाते हैं और Flutter से जोड़े जाते हैं। हम उन फ़ोन, फ़ोल्डेबल और टैबलेट पर टेस्ट करते हैं जो आपके यूज़र सच में इस्तेमाल करते हैं।",
       "bullets": [
-        "Kotlin, Jetpack Compose, Material 3",
-        "फ़ोन, फ़ोल्डेबल और टैबलेट के हिसाब से ढलने वाले लेआउट",
+        "Kotlin और Jetpack Compose",
+        "Widgets, फ़ोरग्राउंड सर्विस और नोटिफ़िकेशन",
         "Play Billing, Play Integrity और Data Safety",
-        "इंटरनल ट्रैक, चरणों में रोलआउट और लॉन्च से पहले की रिपोर्ट"
+        "इंटरनल ट्रैक, स्टेज्ड रोलआउट और प्री-लॉन्च रिपोर्ट"
       ],
       "imageLabel": "Android ऐप स्क्रीन का मॉकअप"
-    },
-    {
-      "id": "cross-platform",
-      "name": "क्रॉस-प्लेटफ़ॉर्म",
-      "icon": "fas fa-layer-group",
-      "desc": "कई प्लेटफ़ॉर्म तक पहुँच के लिए Flutter और React Native",
-      "longDesc": "एक कोडबेस, दो स्टोर, और जितना प्लेटफ़ॉर्म इजाज़त दे उतना नेटिव एहसास। बारीक UI और एनिमेशन के लिए हम Flutter चुनते हैं, और React Native तब, जब टीम पहले से JavaScript में गहराई से काम कर रही हो और उसका इकोसिस्टम मायने रखता हो।",
-      "bullets": [
-        "Dart 3, Material You और Cupertino के साथ Flutter 3",
-        "Expo, EAS और Hermes के साथ React Native",
-        "Bluetooth, NFC और कैमरे के लिए नेटिव मॉड्यूल",
-        "iOS और Android में एक जैसा डिज़ाइन सिस्टम"
-      ],
-      "imageLabel": "क्रॉस-प्लेटफ़ॉर्म ऐप का मॉकअप"
     },
     {
       "id": "aso",
@@ -133,13 +142,12 @@
     }
   ],
   "tech": [
-    "Swift",
-    "Kotlin",
-    "SwiftUI",
-    "Jetpack Compose",
     "Flutter",
-    "React Native",
-    "Expo",
+    "Dart",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "Firebase",
     "Supabase",
     "Fastlane",
@@ -148,8 +156,8 @@
   ],
   "faq": [
     {
-      "question": "मुझे Flutter चुनना चाहिए, React Native या पूरी तरह नेटिव?",
-      "answer": "यह आपकी टीम, समय-सीमा और प्लेटफ़ॉर्म को लेकर आपके इरादों पर निर्भर करता है। जो ऐप प्लेटफ़ॉर्म के ख़ास फ़ीचर (Apple Watch, Material You, NFC) पर टिके हों, उनके लिए हम पूरी तरह नेटिव की सलाह देते हैं। क्रॉस-प्लेटफ़ॉर्म MVP और ज़्यादातर कंज़्यूमर ऐप के लिए Flutter और React Native बढ़िया हैं। एक छोटी आर्किटेक्चर वर्कशॉप के बाद हम आपको सही विकल्प बताएँगे।"
+      "question": "क्या आप सब कुछ Flutter में बनाते हैं?",
+      "answer": "Flutter हमारा डिफ़ॉल्ट है क्योंकि एक कोडबेस से आपको दोनों स्टोर और एक ही दिन एक जैसे फ़ीचर मिलते हैं। जब किसी फ़ीचर को प्लेटफ़ॉर्म की ज़रूरत हो — विजेट, हेल्थ डेटा, बैकग्राउंड काम, पेमेंट — तो हम वह हिस्सा Swift या Kotlin में लिखकर ऐप से जोड़ते हैं। अगर आपके प्रोजेक्ट को सच में पूरी तरह नेटिव होना चाहिए, तो एक छोटे आर्किटेक्चर रिव्यू के बाद हम बता देंगे।"
     },
     {
       "question": "क्या App Store और Play Store पर सबमिशन आप ही करते हैं?",

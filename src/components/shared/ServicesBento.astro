@@ -78,7 +78,8 @@ const cardArrowIcon = copy.cardArrowIcon ?? arrowIcon
 const showcase = showcaseMap as Record<string, { project: string; screenshot?: number } | string>
 function rowExtras(slug: string) {
   const detail: any = getService(slug, lang)
-  const steps: string[] = (detail?.process ?? []).map((st: any) => st.title).filter(Boolean)
+  // One shared process now lives in the process section below; rows no longer repeat their own step lists.
+  const steps: string[] = []
   const deliverables: string[] = (detail?.deliverables ?? []).map((d: any) => d.title).filter(Boolean).slice(0, 3)
   const entry = showcase[slug]
   let example: { name: string; href: string; image: string } | null = null

@@ -1,0 +1,174 @@
+---
+// About — why we build. EN at /about/, other locales at /<locale>/about/.
+import Page from '../layouts/Page.astro'
+import Team from '../components/home/Team.astro'
+import HomeCta from '../components/home/HomeCta.astro'
+import { getHomeData } from '../lib/home'
+import { t } from '../lib/i18n'
+import type { Lang } from '../types'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const homeData = getHomeData(lang) as any
+const beliefs = [1, 2, 3].map((n) => ({
+  title: t(`about_belief_${n}_title`, lang),
+  text: t(`about_belief_${n}_text`, lang),
+}))
+---
+
+<Page title={t('about_title', lang)} description={t('about_description', lang)} section="clients" lang={lang}>
+  <div class="about">
+    <header class="about__hero" data-animate="fade-up">
+      <p class="about__kicker">{t('about_kicker', lang)}</p>
+      <h1 class="about__title">{t('about_hero_title', lang)}</h1>
+      <p class="about__story">{t('about_story', lang)}</p>
+    </header>
+
+    <section class="about__beliefs" data-animate="fade-up">
+      <h2 class="about__h2">{t('about_beliefs_title', lang)}</h2>
+      <ol class="about__grid" role="list">
+        {beliefs.map((b, i) => (
+          <li class="about__card card-window">
+            <span class="about__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="about__card-title">{b.title}</h3>
+            <p class="about__card-text">{b.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="about__name" data-animate="fade-up">
+      <h2 class="about__h2">{t('about_name_title', lang)}</h2>
+      <p class="about__name-body">{t('about_name_body', lang)}</p>
+    </section>
+  </div>
+
+  <Team members={homeData.team} lang={lang} />
+  <HomeCta lang={lang} />
+</Page>
+
+<style>
+  .about {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .about__hero {
+    max-width: 760px;
+    padding: 2vh 0 clamp(40px, 7vw, 80px);
+  }
+
+  .about__kicker {
+    font-family: var(--font-display);
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted-text);
+    margin: 0 0 14px;
+  }
+
+  .about__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4vw + 1rem, 4.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--heading-text);
+    margin: 0 0 24px;
+    text-wrap: balance;
+  }
+
+  .about__story {
+    font-family: var(--font-body);
+    font-size: var(--type-lead);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .about__h2 {
+    font-family: var(--font-display);
+    font-size: var(--type-h2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--heading-text);
+    margin: 0 0 28px;
+  }
+
+  .about__beliefs {
+    padding-bottom: clamp(48px, 7vw, 88px);
+  }
+
+  .about__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .about__card {
+    padding: 28px 24px;
+    background: var(--card-window-bg);
+    border-radius: var(--card-window-radius, 24px);
+    box-shadow: var(--card-window-shadow);
+  }
+
+  .about__num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--type-caption);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about__card-title {
+    font-family: var(--font-display);
+    font-size: var(--type-h3);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--heading-text);
+    margin: 0 0 10px;
+  }
+
+  .about__card-text {
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .about__name {
+    max-width: 760px;
+    padding-bottom: clamp(32px, 5vw, 64px);
+  }
+
+  .about__name-body {
+    font-family: var(--font-body);
+    font-size: var(--type-lead);
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about {
+      padding: 0 16px;
+    }
+  }
+</style>

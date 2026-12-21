@@ -21,12 +21,17 @@
       "i18nKey": "nav_clients"
     },
     {
+      "label": "எங்களைப் பற்றி",
+      "url": "/about/",
+      "i18nKey": "nav_about"
+    },
+    {
       "label": "தொடர்பு",
       "url": "/contact/",
       "i18nKey": "nav_contact"
     }
   ],
-  "copyright": "2026 பேசீட் ஸ்டுடியோ. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+  "copyright": "© 2026 பேசீட் ஸ்டுடியோ. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
   "social": [
     {
       "platform": "instagram",

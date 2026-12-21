@@ -28,6 +28,8 @@ const pillars = [
 ]
 
 const heroShots = (project.screenshots || []).slice(0, 2).map((src) => screenshotSrc(project.slug, src))
+// Pillar cards use real screens (after the two in the hero) instead of empty placeholders.
+const pillarShots = (project.screenshots || []).slice(2, 5).map((src) => screenshotSrc(project.slug, src))
 
 const stackCards = [
   { title: 'Morning habits', desc: '3 of 5 complete' },
@@ -87,11 +89,13 @@ const featureShowcase: FeatureShowcaseItem[] = (project.features || []).map((f) 
           Everything you need to grow
         </h2>
         <div class="numu-bento numu-bento--pillars">
-          {pillars.map((mod) => (
+          {pillars.map((mod, i) => (
             <div class={`numu-bento__card${mod.span ? ` numu-bento__card--${mod.span}` : ''}`} data-animate="fade-up">
-              <div class="numu-bento__thumb">
-                <FeatureMedia label={mod.mediaLabel} variant="mobile" compact />
-              </div>
+              {pillarShots[i] && (
+                <div class="numu-bento__thumb">
+                  <FeatureMedia src={pillarShots[i]} label={mod.mediaLabel} alt={mod.title} variant="mobile" compact />
+                </div>
+              )}
               <h3>{mod.title}</h3>
               <p>{mod.desc}</p>
             </div>

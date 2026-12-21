@@ -10,6 +10,8 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
+      // Hidden pages stay in the repo but out of the sitemap.
+      filter: (page) => !page.includes('bd-railway-automated-timetable'),
       i18n: {
         defaultLocale: 'en',
         locales: {

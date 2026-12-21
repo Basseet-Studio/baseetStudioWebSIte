@@ -4,8 +4,13 @@ import { loadLocaleJson } from './content'
 import { DEFAULT_LOCALE } from './locale'
 import { getProject } from './projects'
 
+/** Clients kept in the locale JSON but not shown anywhere on the site
+ *  (no card, no case page, no sitemap entry). Remove an id to bring it back. */
+export const HIDDEN_CLIENT_IDS = new Set<string>(['bd-railway-automated-timetable'])
+
 export function getClientsData(lang: Lang = DEFAULT_LOCALE): ClientsData {
-  return loadLocaleJson<ClientsData>(lang, 'clients.json')
+  const data = loadLocaleJson<ClientsData>(lang, 'clients.json')
+  return { ...data, clients: (data.clients ?? []).filter((c) => !HIDDEN_CLIENT_IDS.has(c.id)) }
 }
 
 export function getAllClients(lang: Lang = DEFAULT_LOCALE): Client[] {

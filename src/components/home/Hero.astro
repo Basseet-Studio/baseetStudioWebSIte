@@ -73,11 +73,11 @@ const titleHtml = parseBold(data.title)
 
   .hero__title {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 9vw + 0.75rem, 6rem);
+    font-size: clamp(2.25rem, 5vw + 0.75rem, 5rem);
     font-weight: 700;
     color: var(--heading-text);
     margin: 0 0 1.75rem;
-    line-height: 0.98;
+    line-height: 1.04;
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
@@ -162,9 +162,32 @@ const titleHtml = parseBold(data.title)
     border-color: var(--heading-text);
   }
 
-  /* BASEET_V2: mobile is stacked and centered, not desktop side framing. */
+  /* Night: the base primary is too dark on the night sky; lift the accent word. */
+  :global([data-theme='night']) .hero__title :global(strong) {
+    color: #9db4f0;
+  }
+  :global([data-theme='night']) .hero__title :global(.typewriter-cursor) {
+    background: #9db4f0;
+  }
+
+  /* BASEET_V2: mobile is stacked and centered, not desktop side framing.
+     Text sits in the vertical middle with a soft scrim so the tower behind it
+     does not cut through the subtitle. */
   @media (max-width: 768px) {
-    .hero { align-items: flex-end; padding: 6rem 1rem 2rem; }
+    .hero { align-items: center; padding: 6.5rem 1rem 3rem; }
+    .hero__inner { position: relative; }
+    .hero__inner::before {
+      content: '';
+      position: absolute;
+      inset: -28px -12px;
+      z-index: -1;
+      border-radius: 32px;
+      background: radial-gradient(ellipse at center, rgba(244, 248, 252, 0.62) 0%, rgba(244, 248, 252, 0) 72%);
+      pointer-events: none;
+    }
+    :global([data-theme='night']) .hero__inner::before {
+      background: radial-gradient(ellipse at center, rgba(15, 23, 38, 0.66) 0%, rgba(15, 23, 38, 0) 72%);
+    }
     .hero__inner { text-align: center; margin-inline: auto; }
     .hero__eyebrow { padding-inline-start: 0; }
     .hero__subtitle { margin-inline: auto; }
@@ -173,7 +196,7 @@ const titleHtml = parseBold(data.title)
   }
   @media (max-width: 640px) {
     .hero {
-      padding: 6rem 1rem 3.75rem;
+      padding: 6.5rem 1rem 3.75rem;
     }
 
     .hero__cta {
@@ -195,7 +218,7 @@ const titleHtml = parseBold(data.title)
 </style>
 
 <script>
-  // Typewriter for the hero accent word ("best" / «الأفضل» / …).
+  // Typewriter for the hero accent word ("Simple" / «وبسيطة عملياً» / …).
   //
   // Astro ClientRouter fires `astro:page-load` on the first visit AND after
   // every navigation (see Astro view-transitions guide). Calling typewrite()

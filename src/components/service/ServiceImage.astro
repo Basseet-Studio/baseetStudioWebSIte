@@ -1,8 +1,9 @@
 ---
-// ServiceImage.astro — Placeholder slot for a real image (screenshot, mockup,
-// or diagram). The page-level data drives the label and the service theme
-// drives the colour. Drop a real <img> in by passing `src` later, or just
-// leave the placeholder as-is until the asset is ready.
+// ServiceImage.astro — Real sub-service visual, or a dev-only placeholder.
+// ServiceDetail passes `src` when public/images/services/<service>/<sub-id>.*
+// exists (see src/lib/service-images.json). Without `src` this renders the
+// dashed placeholder; ServiceDetail only does that in dev, so production
+// pages never show "replace me" boxes.
 
 interface Props {
   label?: string
@@ -15,7 +16,7 @@ const { label = 'Image placeholder', src, alt, aspectRatio = '16 / 10' } = Astro
 ---
 
 <figure
-  class="service-image"
+  class:list={['service-image', { 'service-image--filled': !!src }]}
   style={`aspect-ratio:${aspectRatio};`}
   data-animate="fade-up"
 >
@@ -24,7 +25,8 @@ const { label = 'Image placeholder', src, alt, aspectRatio = '16 / 10' } = Astro
       src={src}
       alt={alt || label}
       loading="lazy"
-      style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;"
+      decoding="async"
+      class="service-image__img"
     />
   ) : (
     <>
@@ -36,7 +38,29 @@ const { label = 'Image placeholder', src, alt, aspectRatio = '16 / 10' } = Astro
         </svg>
       </div>
       <p class="service-image__label">{label}</p>
-      <p class="service-image__hint">Replace with screenshot or mockup</p>
+      <p class="service-image__hint">Dev only — drop the file in public/images/services/ and run apply_baseet_fix_4.py --images</p>
     </>
   )}
 </figure>
+
+<style>
+  /* Filled state: the screenshot sits on a soft tint so portrait phone
+     shots and landscape browser shots both look intentional in a 16:9 card. */
+  .service-image--filled {
+    display: block;
+    padding: 0;
+    border-style: solid;
+    border-width: 1px;
+    border-color: color-mix(in srgb, currentColor 10%, transparent);
+    background: color-mix(in srgb, currentColor 4%, transparent);
+    overflow: hidden;
+  }
+
+  .service-image__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+  }
+</style>

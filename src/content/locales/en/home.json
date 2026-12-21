@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "Simply the **best**",
-    "text": "We build websites, apps and internal tools around what your business needs.",
+    "title": "Ambitious software. **Simple** to work with.",
+    "text": "Websites, apps and internal tools, built and run by one small team. Fewer meetings, fewer handoffs, and software your team actually uses.",
     "image": "/images/home/hero/bill-sitting.png",
     "buttons": [
       {
@@ -49,7 +49,7 @@
       "pretitle": "Build",
       "pretext": "Engineering",
       "title": "**Full-stack** product development",
-      "text": "Web, mobile, backend, infrastructure. We own the full pipeline so you ship faster and sleep better — clean architecture, automated tests, and observability from day one.",
+      "text": "Web, mobile, backend and infrastructure, owned by one team from start to finish: clean architecture, automated tests and monitoring from day one.",
       "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop"
     },
     {
@@ -58,7 +58,7 @@
       "pretitle": "Ship",
       "pretext": "Product launches",
       "title": "**Mobile apps** that earn their spot",
-      "text": "Native iOS, native Android, and React Native — pick the right tool, ship to both stores, and keep the release train running with CI/CD and crash monitoring.",
+      "text": "Flutter apps for iOS and Android, with native Swift and Kotlin wherever a feature needs it. Shipped to both stores and kept current with CI/CD and crash monitoring.",
       "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop"
     },
     {
@@ -67,13 +67,13 @@
       "pretitle": "Scale",
       "pretext": "Strategy & growth",
       "title": "**Product strategy** and ongoing partnership",
-      "text": "Roadmaps, user research, pricing experiments, and analytics setup. We don't just build and walk away — we help you measure what matters and iterate on it.",
+      "text": "Roadmaps, user research, pricing experiments and analytics. After launch we stay on, measure what matters and keep improving it.",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
     },
     {
       "icon": "fas fa-paint-brush",
       "color": "#FBCD37",
-      "pretitle": "User-centered design",
+      "pretitle": "Design",
       "pretext": "Design first",
       "title": "**UI/UX** design",
       "text": "We design clear, intuitive interfaces people keep coming back to. From wireframes and prototypes to precise, consistent visual design, we make sure every interaction feels natural and predictable across all devices.",
@@ -283,8 +283,8 @@
   "team": [
     {
       "name": "Mohamed Abdallah",
-      "role": "Founder / Product lead / PM / Senior engineer",
-      "bio": "Founder and product lead combining deep engineering expertise with product strategy to shape high-quality software products.",
+      "role": "Product manager",
+      "bio": "Product manager combining deep engineering expertise with product strategy to shape high-quality software products.",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -295,7 +295,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "Tech lead / System architect",
+      "role": "Tech lead",
       "bio": "Tech lead and systems architect focused on designing scalable distributed systems and robust cloud infrastructure.",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -307,7 +307,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "Product experience & docs engineer",
+      "role": "Product experience engineer",
       "bio": "Ensures product experience and documentation excellence by focusing on UX, developer docs, and content-driven workflows.",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -319,7 +319,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "Backend engineer & data engineer",
+      "role": "Backend engineer",
       "bio": "Backend engineer specializing in distributed systems and scalable server solutions for web & cloud applications.",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -328,14 +328,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "CFO",
-      "bio": "Chief Financial Officer.",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ],
   "clients": [

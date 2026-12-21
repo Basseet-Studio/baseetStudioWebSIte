@@ -6,62 +6,71 @@
   "color": "#FBCD37",
   "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBCD37 100%)",
   "icon": "fas fa-mobile-alt",
-  "shortDescription": "نیٹو اور کراس پلیٹ فارم موبائل ایپلیکیشنز",
+  "shortDescription": "iOS اور Android کے لیے Flutter ایپس، جہاں ضروری ہو وہاں نیٹو Swift اور Kotlin کے ساتھ",
   "hero": {
     "title": "ایپس جنہیں لوگ ہوم اسکرین پر رکھے رہتے ہیں",
-    "subtitle": "نیٹو iOS، نیٹو Android یا React Native — وہ جو آپ کے پروجیکٹ کے لیے اصل میں صحیح ہو، وہ نہیں جو ہمیں اتفاق سے زیادہ پسند ہو۔",
+    "subtitle": "ہم Flutter میں بناتے ہیں تاکہ iOS اور Android ایک ہی کوڈ بیس سے ساتھ ساتھ ریلیز ہوں — اور جب کسی فیچر کو خود پلیٹ فارم کی ضرورت ہو تو Swift اور Kotlin استعمال کرتے ہیں۔",
     "cta_primary": "میری ایپ کی منصوبہ بندی کریں",
     "cta_primary_link": "/contact/",
     "cta_secondary": "ٹیکنالوجی دیکھیں",
     "cta_secondary_link": "#tech"
   },
   "metrics": [
-    { "value": "60fps", "label": "اینیمیشن کا ہدف" },
-    { "value": "10+", "label": "لانچ شدہ ایپس" },
-    { "value": "4.8★", "label": "اسٹور پر اوسط ریٹنگ" }
+    {
+      "value": "60fps",
+      "label": "اینیمیشن کا ہدف"
+    },
+    {
+      "value": "10+",
+      "label": "لانچ شدہ ایپس"
+    },
+    {
+      "value": "iOS + Android",
+      "label": "ایک ہی کوڈ بیس سے"
+    }
   ],
   "subServices": [
     {
-      "id": "ios",
-      "name": "iOS ایپس",
-      "icon": "fab fa-apple",
-      "desc": "iPhone اور iPad کے لیے نیٹو Swift ایپلیکیشنز",
-      "longDesc": "خالص SwiftUI اور UIKit، جو Swift 5.10+ میں لکھی جاتی ہیں اور جن میں ہر جگہ async/await استعمال ہوتا ہے۔ App Store پر جمع کرانا، TestFlight بیٹا، پرائیویسی مینی فیسٹس، اور وہ چھوٹی چھوٹی باتیں جن سے ایپ Apple silicon پر اپنی جگہ پر محسوس ہو — یہ سب ہم سنبھالتے ہیں۔",
+      "id": "cross-platform",
+      "name": "Flutter ایپس",
+      "icon": "fas fa-layer-group",
+      "desc": "ایک کوڈ بیس، دونوں اسٹور، مکمل طور پر اپنی مرضی کا UI",
+      "longDesc": "Flutter ہمارا ڈیفالٹ ہے۔ ایک Dart کوڈ بیس App Store اور Google Play پر ایک ساتھ جاتا ہے — انٹرفیس پر باریک کنٹرول، ہموار اینیمیشن، اور عربی و RTL کی درست سپورٹ کے ساتھ۔ فیچرز دونوں پلیٹ فارمز پر ایک ہی ریلیز میں آتے ہیں۔",
       "bullets": [
-        "Swift، SwiftUI، UIKit، Combine",
-        "iPhone، iPad، Apple Watch، Apple TV",
-        "StoreKit، Sign in with Apple، Wallet",
-        "TestFlight، App Store Connect اور پرائیویسی مینی فیسٹس"
+        "Flutter 3 اور Dart 3",
+        "کسٹم ڈیزائن سسٹمز، Material اور Cupertino",
+        "پہلے دن سے عربی اور RTL لے آؤٹ",
+        "آف لائن فرسٹ اسٹوریج اور سنک"
+      ],
+      "imageLabel": "کراس پلیٹ فارم ایپ کا ماک اپ"
+    },
+    {
+      "id": "ios",
+      "name": "نیٹو iOS فیچرز",
+      "icon": "fab fa-apple",
+      "desc": "جب Flutter کو پلیٹ فارم چاہیے تو Swift اور SwiftUI",
+      "longDesc": "جب کوئی فیچر iOS میں گہرائی سے جڑا ہو — وِجٹس، Live Activities، HealthKit، بیک گراؤنڈ ٹاسکس، StoreKit — ہم اسے Swift میں لکھ کر پلیٹ فارم چینلز کے ذریعے Flutter ایپ سے جوڑتے ہیں۔ صارف کو اصل Apple تجربہ ملتا ہے؛ آپ کے پاس ایک ہی ایپ رہتی ہے۔",
+      "bullets": [
+        "Swift، SwiftUI اور UIKit",
+        "Widgets، Live Activities اور App Intents",
+        "HealthKit، StoreKit اور Sign in with Apple",
+        "TestFlight، App Store Connect اور پرائیویسی مینی فیسٹ"
       ],
       "imageLabel": "iOS ایپ اسکرین کا ماک اپ"
     },
     {
       "id": "android",
-      "name": "Android ایپس",
+      "name": "نیٹو Android فیچرز",
       "icon": "fab fa-android",
-      "desc": "ہر Android ڈیوائس کے لیے نیٹو Kotlin ایپس",
-      "longDesc": "Kotlin پر مبنی Android، Jetpack Compose، Material 3 اور جدید AndroidX کے ساتھ۔ ہم ان تمام طرح کی ڈیوائسز کے لیے بناتے ہیں جو آپ کے صارفین کے پاس اصل میں ہوتی ہیں — بدلتی اسکرینوں کے مطابق لے آؤٹ، پریڈکٹیو بیک، اور پہلی بار کھولنے پر ہموار تجربہ۔",
+      "desc": "جب Flutter کو پلیٹ فارم چاہیے تو Kotlin",
+      "longDesc": "Android پر بھی یہی طریقہ: ہوم اسکرین وِجٹس، فورگراؤنڈ سروسز، نوٹیفکیشنز اور ہارڈویئر تک رسائی Kotlin میں لکھی جاتی ہے اور Flutter سے جوڑی جاتی ہے۔ ہم ان فونز، فولڈ ایبلز اور ٹیبلٹس پر ٹیسٹ کرتے ہیں جو آپ کے صارفین واقعی استعمال کرتے ہیں۔",
       "bullets": [
-        "Kotlin، Jetpack Compose، Material 3",
-        "فونز، فولڈ ایبلز اور ٹیبلیٹس کے لیے بدلنے والے لے آؤٹ",
+        "Kotlin اور Jetpack Compose",
+        "Widgets، فورگراؤنڈ سروسز اور نوٹیفکیشنز",
         "Play Billing، Play Integrity اور Data Safety",
-        "اندرونی ٹریکس، مرحلہ وار رول آؤٹ اور لانچ سے پہلے کی رپورٹس"
+        "انٹرنل ٹریکس، مرحلہ وار رول آؤٹ اور پری لانچ رپورٹس"
       ],
       "imageLabel": "Android ایپ اسکرین کا ماک اپ"
-    },
-    {
-      "id": "cross-platform",
-      "name": "کراس پلیٹ فارم",
-      "icon": "fas fa-layer-group",
-      "desc": "کئی پلیٹ فارمز تک پہنچ کے لیے Flutter اور React Native",
-      "longDesc": "ایک کوڈ بیس، دو اسٹورز، اور اتنا نیٹو احساس جتنا پلیٹ فارم اجازت دے۔ تفصیلی UI اور اینیمیشنز کے لیے ہم Flutter چنتے ہیں، اور React Native تب جب ٹیم پہلے سے JavaScript میں گہرائی تک کام کر رہی ہو اور اس کا ایکو سسٹم اہم ہو۔",
-      "bullets": [
-        "Flutter 3، Dart 3، Material You اور Cupertino کے ساتھ",
-        "React Native، Expo، EAS اور Hermes کے ساتھ",
-        "بلوٹوتھ، NFC اور کیمرے کے لیے نیٹو ماڈیولز",
-        "iOS اور Android پر ایک ہی ڈیزائن سسٹم"
-      ],
-      "imageLabel": "کراس پلیٹ فارم ایپ کا ماک اپ"
     },
     {
       "id": "aso",
@@ -133,13 +142,12 @@
     }
   ],
   "tech": [
-    "Swift",
-    "Kotlin",
-    "SwiftUI",
-    "Jetpack Compose",
     "Flutter",
-    "React Native",
-    "Expo",
+    "Dart",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "Firebase",
     "Supabase",
     "Fastlane",
@@ -148,8 +156,8 @@
   ],
   "faq": [
     {
-      "question": "مجھے Flutter، React Native یا مکمل نیٹو میں سے کیا چننا چاہیے؟",
-      "answer": "یہ آپ کی ٹیم، وقت اور پلیٹ فارم کے عزائم پر منحصر ہے۔ جو ایپس پلیٹ فارم کے فیچرز (Apple Watch، Material You، NFC) پر زیادہ انحصار کرتی ہیں، ان کے لیے ہم مکمل نیٹو کا مشورہ دیتے ہیں۔ کراس پلیٹ فارم MVP اور زیادہ تر عام صارفین کی ایپس کے لیے Flutter اور React Native بہترین ہیں۔ ایک مختصر آرکیٹیکچر ورکشاپ کے بعد ہم آپ کو صحیح انتخاب بتائیں گے۔"
+      "question": "کیا آپ سب کچھ Flutter میں بناتے ہیں؟",
+      "answer": "Flutter ہمارا ڈیفالٹ ہے کیونکہ ایک کوڈ بیس سے آپ کو دونوں اسٹور اور ایک ہی دن ایک جیسے فیچرز ملتے ہیں۔ جب کسی فیچر کو خود پلیٹ فارم کی ضرورت ہو — وِجٹس، ہیلتھ ڈیٹا، بیک گراؤنڈ کام، ادائیگیاں — تو ہم وہ حصہ Swift یا Kotlin میں لکھ کر ایپ سے جوڑتے ہیں۔ اگر آپ کے پروجیکٹ کو واقعی مکمل نیٹو ہونا چاہیے تو ایک مختصر آرکیٹیکچر ریویو کے بعد ہم بتا دیں گے۔"
     },
     {
       "question": "کیا App Store اور Play Store پر جمع کرانے کا کام آپ کرتے ہیں؟",

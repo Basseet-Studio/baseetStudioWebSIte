@@ -4,9 +4,10 @@
     { "label": "Mga serbisyo", "url": "/services/", "i18nKey": "nav_services" },
     { "label": "Mga proyekto", "url": "/projects/", "i18nKey": "nav_work" },
     { "label": "Mga kliyente", "url": "/clients/", "i18nKey": "nav_clients" },
+    { "label": "Tungkol sa amin", "url": "/about/", "i18nKey": "nav_about" },
     { "label": "Makipag-ugnayan", "url": "/contact/", "i18nKey": "nav_contact" }
   ],
-  "copyright": "2026 Baseet Studio. Nakalaan ang lahat ng karapatan.",
+  "copyright": "© 2026 Baseet Studio. Nakalaan ang lahat ng karapatan.",
   "social": [
     { "platform": "instagram", "icon": "fab fa-instagram", "url": "https://instagram.com/baseet.studio" },
     { "platform": "linkedin", "icon": "fab fa-linkedin-in", "url": "https://linkedin.com/company/baseetstudios" },

@@ -4,9 +4,10 @@
     { "label": "Services", "url": "/services/", "i18nKey": "nav_services" },
     { "label": "Projects", "url": "/projects/", "i18nKey": "nav_work" },
     { "label": "Clients", "url": "/clients/", "i18nKey": "nav_clients" },
+    { "label": "About", "url": "/about/", "i18nKey": "nav_about" },
     { "label": "Contact", "url": "/contact/", "i18nKey": "nav_contact" }
   ],
-  "copyright": "2026 Baseet Studio. All rights reserved.",
+  "copyright": "© 2026 Baseet Studio. All rights reserved.",
   "social": [
     { "platform": "instagram", "icon": "fab fa-instagram", "url": "https://instagram.com/baseet.studio" },
     { "platform": "linkedin", "icon": "fab fa-linkedin-in", "url": "https://linkedin.com/company/baseetstudios" },

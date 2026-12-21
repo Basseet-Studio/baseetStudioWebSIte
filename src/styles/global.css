@@ -1,3 +1,6 @@
+/* Arabic UI face. Amiri stays for the accent word only. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri&display=swap");
+
 :root {
     scroll-behavior: smooth;
 
@@ -54,7 +57,8 @@
     --heading-text: #0f1b2d;
     --muted-text: #34455f;
     /* Soft glow behind text that sits straight on the sky / clouds. */
-    --text-halo: 0 0 18px rgba(255, 255, 255, 0.7), 0 1px 2px rgba(255, 255, 255, 0.5);
+    /* Day: barely-there lift. The old 18px white glow made headings look smudged. */
+    --text-halo: 0 0 6px rgba(255, 255, 255, 0.45);
     --page-section-bg: #f8f7f5;
     --card-bg: #ffffff;
     --card-border: rgba(0, 0, 0, 0.06);
@@ -86,7 +90,8 @@
     --font-title: var(--font-display);
     --font-mono: var(--font-display);
     --font-handwriting: var(--font-accent);
-    --font-arabic: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif;
+    --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+    --font-arabic-accent: "Amiri", "Amiri Quran", "Noto Naskh Arabic", serif;
     --font-urdu: "Noto Nastaliq Urdu", "Amiri Quran", "Noto Naskh Arabic", serif;
     --font-hindi: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
     --font-tamil: "Noto Sans Tamil", "Inter", system-ui, sans-serif;
@@ -261,7 +266,7 @@ h4,
     --font-display: var(--font-arabic);
     --font-title: var(--font-arabic);
     --font-mono: var(--font-arabic);
-    --font-accent: var(--font-arabic);
+    --font-accent: var(--font-arabic-accent);
 }
 
 [lang="ur"] {
@@ -394,6 +399,15 @@ h4,
    (light mode is unchanged). Buttons and filled CTAs are skipped. */
 [data-theme="night"] main :is(p, li, dt, dd, small, label, figcaption, blockquote, h1, h2, h3, h4, span:not([class*="btn"]):not([class*="cta"]), a:not([class*="btn"]):not([class*="cta"])) {
     text-shadow: var(--text-halo);
+}
+
+/* Night: brand blue (#496bc1) is ~3.5:1 on the night sky. Text links and
+   inline "Explore →" labels get a lighter tint; filled buttons are untouched. */
+[data-theme="night"] main :is(
+    .features__intro-link, .features__cta, .how__link, .story__link,
+    .cs-back, .hero__title strong, a[href]:not([class*="btn"]):not([class*="cta"]):not([class*="card"]):not([class*="tile"])
+) {
+    color: #9db4f0;
 }
 
 .skip-to-content {

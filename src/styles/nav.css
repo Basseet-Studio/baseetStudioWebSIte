@@ -224,9 +224,11 @@
     align-items: center;
     gap: 2px;
     list-style: none;
-    margin: 0 0 0 12px;
-    padding: 0 0 0 12px;
-    border-left: 1px solid var(--border-soft);
+    margin-block: 0;
+    margin-inline: 12px 0;
+    padding-block: 0;
+    padding-inline: 12px 0;
+    border-inline-start: 1px solid var(--border-soft);
     z-index: 2;
 }
 
@@ -573,18 +575,11 @@
     }
 }
 
-/* =========== RTL =========== */
-.app-bar[dir="rtl"] .app-bar__inner {
-    flex-direction: row-reverse;
-}
-
-.app-bar[dir="rtl"] .app-bar__links {
-    flex-direction: row-reverse;
-}
-
-.app-bar[dir="rtl"] .app-bar--mobile-expanded .app-bar__links .app-bar__link:hover {
-    transform: translateX(-8px);
-}
+/* =========== RTL ===========
+   dir="rtl" on #app-bar already makes every flex row run right-to-left.
+   Do NOT add flex-direction: row-reverse here — on top of dir="rtl" it
+   flips the bar back to the English order (fix_4). Use logical
+   properties (margin-inline, border-inline-start) for anything sided. */
 
 /* =========== RESPONSIVE =========== */
 /* Compact inline nav: tighter padding so all links fit before the hamburger kicks in */
@@ -600,8 +595,8 @@
     }
 
     .app-bar__meta {
-        margin-left: 8px;
-        padding-left: 8px;
+        margin-inline-start: 8px;
+        padding-inline-start: 8px;
     }
 
     .app-bar__link--meta {

@@ -5,6 +5,8 @@ import { t } from '../../lib/i18n'
 interface ClientData {
   name: string
   color?: string
+  tagline?: string
+  industry?: string
   testimonial?: { quote?: string; author?: string; role?: string }
 }
 
@@ -15,11 +17,19 @@ interface Props {
 
 const { clients, lang = 'en' } = Astro.props
 
-/** Trim long quotes so home cards stay balanced in height. */
-function excerptQuote(quote: string, maxLen = 200): string {
+/** Keep whole sentences so a home card never ends mid-thought. Falls back to a
+ *  word cut only when the first sentence alone is longer than maxLen. */
+function excerptQuote(quote: string, maxLen = 160): string {
   const trimmed = quote.trim()
   if (!trimmed) return ''
   if (trimmed.length <= maxLen) return trimmed
+  const sentences = trimmed.match(/[^.!?。؟]+[.!?。؟]+/g) ?? []
+  let out = ''
+  for (const s of sentences) {
+    if ((out + s).trim().length > maxLen) break
+    out += s
+  }
+  if (out.trim()) return out.trim()
   const cut = trimmed.slice(0, maxLen)
   const lastSpace = cut.lastIndexOf(' ')
   return `${lastSpace > 0 ? cut.slice(0, lastSpace) : cut}…`
@@ -36,13 +46,14 @@ const loopClients = [...clients, ...clients]
 
   <div class="clients__ticker" data-clients-ticker>
     <div class="clients__track" data-clients-track>
-      {loopClients.map((client) => {
+      {loopClients.map((client, i) => {
+        const isClone = i >= clients.length
         const accent = client.color ?? '#B45309'
         const quote = excerptQuote(client.testimonial?.quote ?? '')
         const author = client.testimonial?.author?.trim() ?? ''
         const role = client.testimonial?.role?.trim() ?? ''
         return (
-          <figure class="clients__card" style={`--client-accent: ${accent}`}>
+          <figure class="clients__card" style={`--client-accent: ${accent}`} aria-hidden={isClone ? 'true' : undefined}>
             <header class="clients__card-head">
               <span class="clients__accent" aria-hidden="true"></span>
               <h3 class="clients__card-name">{client.name}</h3>
@@ -57,6 +68,11 @@ const loopClients = [...clients, ...clients]
                   </footer>
                 )}
               </blockquote>
+            ) : (client.tagline || client.industry) ? (
+              <div class="clients__summary">
+                {client.tagline && <p class="clients__tagline">{client.tagline}</p>}
+                {client.industry && <span class="clients__industry">{client.industry}</span>}
+              </div>
             ) : null}
           </figure>
         )
@@ -323,6 +339,28 @@ const loopClients = [...clients, ...clients]
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
     overflow: hidden;
+  }
+
+  .clients__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .clients__tagline {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--type-lead);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .clients__industry {
+    margin-top: auto;
+    font-family: var(--font-body);
+    font-size: var(--type-caption);
+    color: var(--muted-text);
   }
 
   .clients__attribution {

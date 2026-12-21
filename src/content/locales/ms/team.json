@@ -4,8 +4,8 @@
   "members": [
     {
       "name": "Mohamed Abdallah",
-      "role": "Pengasas / Ketua produk / PM / Jurutera kanan",
-      "bio": "Pengasas dan ketua produk yang menggabungkan kepakaran kejuruteraan yang mendalam dengan strategi produk untuk membentuk perisian yang berkualiti tinggi.",
+      "role": "Pengurus produk",
+      "bio": "Pengurus produk yang menggabungkan kepakaran kejuruteraan yang mendalam dengan strategi produk untuk membentuk perisian yang berkualiti tinggi.",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -16,7 +16,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "Ketua teknologi / Arkitek sistem",
+      "role": "Ketua teknologi",
       "bio": "Ketua teknologi dan arkitek sistem yang menumpukan reka bentuk sistem teragih yang boleh diskala serta infrastruktur awan yang kukuh.",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -28,7 +28,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "Jurutera pengalaman produk & dokumentasi",
+      "role": "Jurutera pengalaman produk",
       "bio": "Memastikan pengalaman produk dan dokumentasi benar-benar kemas, dengan tumpuan pada UX, dokumen pembangun, dan aliran kerja yang didorong kandungan.",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -40,7 +40,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "Jurutera backend & jurutera data",
+      "role": "Jurutera bahagian belakang",
       "bio": "Jurutera backend yang pakar dalam sistem teragih dan penyelesaian pelayan yang boleh diskala untuk aplikasi web serta awan.",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -49,14 +49,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "CFO",
-      "bio": "Ketua Pegawai Kewangan.",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ]
 }

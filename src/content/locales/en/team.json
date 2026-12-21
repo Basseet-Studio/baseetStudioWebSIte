@@ -4,8 +4,8 @@
   "members": [
     {
       "name": "Mohamed Abdallah",
-      "role": "Founder / Product lead / PM / Senior engineer",
-      "bio": "Founder and product lead combining deep engineering expertise with product strategy to shape high-quality software products.",
+      "role": "Product manager",
+      "bio": "Product manager combining deep engineering expertise with product strategy to shape high-quality software products.",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -16,7 +16,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "Tech lead / System architect",
+      "role": "Tech lead",
       "bio": "Tech lead and systems architect focused on designing scalable distributed systems and robust cloud infrastructure.",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -28,7 +28,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "Product experience & docs engineer",
+      "role": "Product experience engineer",
       "bio": "Ensures product experience and documentation excellence by focusing on UX, developer docs, and content-driven workflows.",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -40,7 +40,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "Backend engineer & data engineer",
+      "role": "Backend engineer",
       "bio": "Backend engineer specializing in distributed systems and scalable server solutions for web & cloud applications.",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -49,14 +49,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "CFO",
-      "bio": "Chief Financial Officer.",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ]
 }

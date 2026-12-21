@@ -8,6 +8,7 @@ import Clients from '../components/home/Clients.astro'
 import Team from '../components/home/Team.astro'
 import OurStory from '../components/home/OurStory.astro'
 import HomeCta from '../components/home/HomeCta.astro'
+import HowWeWork from '../components/home/HowWeWork.astro'
 import { getHomeData } from '../lib/home'
 import { getClientsData } from '../lib/clients'
 import { SOURCE_SVGS } from '../lib/sourceSvgs'
@@ -23,15 +24,24 @@ const { lang } = Astro.props
 const homeData = getHomeData(lang) as any
 const clientsData = getClientsData(lang)
 const description = t('home_meta_description', lang)
-const homeProjects = (homeData.projects ?? []).filter((p: { slug: string }) => SOURCE_SVGS[p.slug])
+// Hidden from the home page only; their own pages and the Work index are untouched.
+const HOME_HIDDEN_PROJECTS = new Set(['invexo', 'geeb'])
+const HOME_HIDDEN_CLIENTS = new Set(['malaysian-business-websites'])
+const homeProjects = (homeData.projects ?? []).filter(
+  (p: { slug: string }) => SOURCE_SVGS[p.slug] && !HOME_HIDDEN_PROJECTS.has(p.slug),
+)
+const homeClients = (clientsData.clients ?? []).filter(
+  (c: { id?: string }) => !HOME_HIDDEN_CLIENTS.has(c.id ?? ''),
+)
 ---
 
 <Page title={studioFullName(lang)} description={description} section="home" lang={lang} flushHero>
   <Hero data={homeData.hero} lang={lang} />
+  <HowWeWork lang={lang} />
   <div data-scroll-anchor="home-highlights" data-scroll-anchor-progress="0.14" aria-hidden="true"></div>
   <ProximityProjects projects={homeProjects} lang={lang} />
   <Features features={homeData.features} lang={lang} />
-  <Clients clients={clientsData.clients} lang={lang} />
+  <Clients clients={homeClients} lang={lang} />
   <OurStory lang={lang} />
   <Team members={homeData.team} lang={lang} />
   <HomeCta lang={lang} />

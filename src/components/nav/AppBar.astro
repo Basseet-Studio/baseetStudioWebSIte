@@ -65,7 +65,7 @@ const projectIconResolved = projectIconClass
   : { name: 'cube', variant: 'regular' as const }
 
 const normalizedPath = pathname.replace(/\/$/, '') || '/'
-const appBarNavKeys = ['nav_home', 'nav_work', 'nav_services', 'nav_clients', 'nav_contact'] as const
+const appBarNavKeys = ['nav_home', 'nav_work', 'nav_services', 'nav_clients', 'nav_about', 'nav_contact'] as const
 type StandardNavEntry = { label: string; url: string; dataKey: string; isActive: boolean }
 const standardNav: StandardNavEntry[] = appBarNavKeys.map((key) => {
   const link = footerData.links.find((item) => item.i18nKey === key)
@@ -116,7 +116,7 @@ const socialLinks = (['instagram', 'linkedin', 'github', 'twitter'] as const)
   .map(p => ({ platform: p, icon: socialIconMap[p], label: socialLabelMap[p], url: links.social[p] as string }))
 ---
 
-<a href="#main-content" class="skip-to-content">{t('skip_to_content', lang)}</a>
+{/* Skip link lives once, in Base.astro. */}
 
 <nav
   class="app-bar app-bar--visible"

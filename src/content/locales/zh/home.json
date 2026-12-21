@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "简单，就是**最好**",
-    "text": "我们根据你的业务需求，打造网站、应用和内部工具。",
+    "title": "有野心的软件。合作起来很**简单**。",
+    "text": "网站、应用和内部工具，由一支小团队打造并运营。更少的会议，更少的交接，做出你的团队真正会用的软件。",
     "image": "/images/home/hero/bill-sitting.png",
     "buttons": [
       {
@@ -49,7 +49,7 @@
       "pretitle": "构建",
       "pretext": "工程",
       "title": "**全栈**产品开发",
-      "text": "网页、移动、后端、基础设施。整条链路我们自己扛，所以你发得更快、睡得更稳——干净的架构、自动化测试，以及从第一天就在的可观测性。",
+      "text": "网页、移动、后端和基础设施，从头到尾由同一支团队负责：干净的架构、自动化测试，以及从第一天就有的监控。",
       "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop"
     },
     {
@@ -58,7 +58,7 @@
       "pretitle": "交付",
       "pretext": "产品发布",
       "title": "配得上这个位置的**移动应用**",
-      "text": "原生 iOS、原生 Android，以及 React Native——选对工具，两边商店都上，再用持续集成和崩溃监控把发布列车开下去。",
+      "text": "用 Flutter 打造 iOS 和 Android 应用，功能需要时直接写原生 Swift 和 Kotlin。两边商店都上架，并通过持续集成和崩溃监控保持更新。",
       "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop"
     },
     {
@@ -67,13 +67,13 @@
       "pretitle": "放大",
       "pretext": "策略与增长",
       "title": "**产品策略**与持续合伙",
-      "text": "路线图、用户研究、定价实验和数据分析搭建。我们不是做完就走——我们帮你量真正要紧的东西，再围着它改。",
+      "text": "路线图、用户研究、定价实验和数据分析。上线之后我们继续留下，衡量真正要紧的东西，并持续改进。",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
     },
     {
       "icon": "fas fa-paint-brush",
       "color": "#FBCD37",
-      "pretitle": "以用户为中心的设计",
+      "pretitle": "设计",
       "pretext": "设计先行",
       "title": "**界面与体验**设计",
       "text": "我们设计清楚、直觉的界面，让人愿意再回来。从线框和原型到精确、一致的视觉，我们确保每一次交互在所有设备上都自然、可预期。",
@@ -283,8 +283,8 @@
   "team": [
     {
       "name": "Mohamed Abdallah",
-      "role": "创始人 / 产品负责人 / 项目经理 / 资深工程师",
-      "bio": "创始人兼产品负责人，把扎实的工程功底和产品策略放在一起，打磨高质量的软件产品。",
+      "role": "产品经理",
+      "bio": "产品经理，把扎实的工程功底和产品策略放在一起，打磨高质量的软件产品。",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -295,7 +295,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "技术负责人 / 系统架构师",
+      "role": "技术负责人",
       "bio": "技术负责人与系统架构师，专注可扩展的分布式系统，以及稳得住的云基础设施。",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -307,7 +307,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "产品体验与文档工程师",
+      "role": "产品体验工程师",
       "bio": "把产品体验和文档做到位：关注用户体验、开发者文档，以及由内容推动的工作方式。",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -319,7 +319,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "后端工程师与数据工程师",
+      "role": "后端工程师",
       "bio": "后端工程师，专攻分布式系统，以及面向网页与云应用的可扩展服务端方案。",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -328,14 +328,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "首席财务官",
-      "bio": "首席财务官。",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ],
   "clients": [

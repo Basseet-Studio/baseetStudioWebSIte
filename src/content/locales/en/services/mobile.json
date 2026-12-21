@@ -6,62 +6,71 @@
   "color": "#FBCD37",
   "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBCD37 100%)",
   "icon": "fas fa-mobile-alt",
-  "shortDescription": "Native and cross-platform mobile applications",
+  "shortDescription": "Flutter apps for iOS and Android, with native Swift and Kotlin where it counts",
   "hero": {
     "title": "Apps people keep on their home screen",
-    "subtitle": "Native iOS, native Android, or React Native — whichever is actually right for what you're building, not whichever we happen to prefer.",
+    "subtitle": "We build in Flutter so iOS and Android ship together from one codebase — and drop into Swift and Kotlin when a feature needs the platform itself.",
     "cta_primary": "Plan my app",
     "cta_primary_link": "/contact/",
     "cta_secondary": "See the stack",
     "cta_secondary_link": "#tech"
   },
   "metrics": [
-    { "value": "60fps", "label": "Animation target" },
-    { "value": "10+", "label": "Apps shipped" },
-    { "value": "4.8★", "label": "Avg. store rating" }
+    {
+      "value": "60fps",
+      "label": "Animation target"
+    },
+    {
+      "value": "10+",
+      "label": "Apps shipped"
+    },
+    {
+      "value": "iOS + Android",
+      "label": "From one codebase"
+    }
   ],
   "subServices": [
     {
-      "id": "ios",
-      "name": "iOS apps",
-      "icon": "fab fa-apple",
-      "desc": "Native Swift applications for iPhone and iPad",
-      "longDesc": "Pure SwiftUI and UIKit, written in Swift 5.10+ with async/await throughout. We handle App Store submission, TestFlight betas, privacy manifests, and the small things that make an app feel at home on Apple silicon.",
+      "id": "cross-platform",
+      "name": "Flutter apps",
+      "icon": "fas fa-layer-group",
+      "desc": "One codebase, both stores, a fully custom UI",
+      "longDesc": "Flutter is our default. One Dart codebase ships to the App Store and Google Play together, with pixel-level control over the interface, smooth animation, and proper Arabic and RTL support. Features land on both platforms in the same release.",
       "bullets": [
-        "Swift, SwiftUI, UIKit, Combine",
-        "iPhone, iPad, Apple Watch, Apple TV",
-        "StoreKit, Sign in with Apple, Wallet",
+        "Flutter 3 and Dart 3",
+        "Custom design systems, Material and Cupertino",
+        "Arabic and RTL layouts from day one",
+        "Offline-first storage and sync"
+      ],
+      "imageLabel": "Cross-platform app mockup"
+    },
+    {
+      "id": "ios",
+      "name": "Native iOS features",
+      "icon": "fab fa-apple",
+      "desc": "Swift and SwiftUI where Flutter needs the platform",
+      "longDesc": "When a feature lives deep in iOS — widgets, Live Activities, HealthKit, background tasks, StoreKit — we write it in Swift and connect it to the Flutter app through platform channels. Users get the real Apple experience; you keep one app.",
+      "bullets": [
+        "Swift, SwiftUI, and UIKit",
+        "Widgets, Live Activities, and App Intents",
+        "HealthKit, StoreKit, and Sign in with Apple",
         "TestFlight, App Store Connect, and privacy manifests"
       ],
       "imageLabel": "iOS app screen mockup"
     },
     {
       "id": "android",
-      "name": "Android apps",
+      "name": "Native Android features",
       "icon": "fab fa-android",
-      "desc": "Native Kotlin apps for all Android devices",
-      "longDesc": "Kotlin-first Android with Jetpack Compose, Material 3, and the modern AndroidX stack. We build for the long tail of devices your users actually have, with adaptive layouts, predictive back, and a smooth first-run experience.",
+      "desc": "Kotlin where Flutter needs the platform",
+      "longDesc": "The same approach on Android: home-screen widgets, foreground services, notifications, and hardware access written in Kotlin and bridged into Flutter. We test across the phones, foldables, and tablets your users actually have.",
       "bullets": [
-        "Kotlin, Jetpack Compose, Material 3",
-        "Adaptive layouts for phones, foldables, and tablets",
+        "Kotlin and Jetpack Compose",
+        "Widgets, foreground services, and notifications",
         "Play Billing, Play Integrity, and Data Safety",
         "Internal tracks, staged rollouts, and pre-launch reports"
       ],
       "imageLabel": "Android app screen mockup"
-    },
-    {
-      "id": "cross-platform",
-      "name": "Cross-platform",
-      "icon": "fas fa-layer-group",
-      "desc": "Flutter & React Native for multi-platform reach",
-      "longDesc": "One codebase, two stores, and as much native feel as the platform allows. We pick Flutter for high-fidelity UI and animations, and React Native when the team is already deep in JavaScript and the ecosystem matters.",
-      "bullets": [
-        "Flutter 3 with Dart 3, Material You, and Cupertino",
-        "React Native with Expo, EAS, and Hermes",
-        "Native modules for Bluetooth, NFC, and camera",
-        "Shared design system across iOS and Android"
-      ],
-      "imageLabel": "Cross-platform app mockup"
     },
     {
       "id": "aso",
@@ -133,13 +142,12 @@
     }
   ],
   "tech": [
-    "Swift",
-    "Kotlin",
-    "SwiftUI",
-    "Jetpack Compose",
     "Flutter",
-    "React Native",
-    "Expo",
+    "Dart",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "Firebase",
     "Supabase",
     "Fastlane",
@@ -148,8 +156,8 @@
   ],
   "faq": [
     {
-      "question": "Should I pick Flutter, React Native, or fully native?",
-      "answer": "It depends on your team, timeline, and platform ambition. We recommend fully native for apps that lean on platform features (Apple Watch, Material You, NFC). Flutter and React Native are great for cross-platform MVPs and most consumer apps. We'll recommend the right choice after a short architecture workshop."
+      "question": "Do you build everything in Flutter?",
+      "answer": "Flutter is our default because one codebase gets you both stores and the same features on the same day. When a feature needs the platform itself — widgets, health data, background work, payments — we write that part in Swift or Kotlin and connect it to the app. If your project genuinely needs to be fully native, we'll tell you after a short architecture review."
     },
     {
       "question": "Do you handle App Store and Play Store submission?",

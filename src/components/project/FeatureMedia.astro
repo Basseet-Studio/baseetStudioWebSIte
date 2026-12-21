@@ -1,5 +1,4 @@
 ---
-import FeatureMediaPlaceholder from './FeatureMediaPlaceholder.astro'
 
 interface Props {
   src?: string
@@ -30,9 +29,9 @@ const isVideo = src ? /\.(webm|mp4)$/i.test(src) : false
       />
     )}
   </div>
-) : (
-  <FeatureMediaPlaceholder variant={variant} label={label} aspectRatio={aspectRatio} />
-)}
+) : null}
+{/* No media yet = render nothing. FeatureMediaPlaceholder stays available for local work
+    but never ships "Drop image or GIF here" to visitors. */}
 
 <style>
   .feature-media {

@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "Simple lang ang **pinakamahusay**",
-    "text": "Gumagawa kami ng mga website, app at internal tool ayon sa pangangailangan ng negosyo mo.",
+    "title": "Ambisyosong software. **Madali** kaming katrabaho.",
+    "text": "Mga website, app at internal tool na binubuo at pinapatakbo ng iisang maliit na team. Mas kaunting meeting, mas kaunting pasahan, at software na talagang ginagamit ng team mo.",
     "image": "/images/home/hero/bill-sitting.png",
     "buttons": [
       {
@@ -49,7 +49,7 @@
       "pretitle": "Bumuo",
       "pretext": "Engineering",
       "title": "**Full-stack** na pagbuo ng produkto",
-      "text": "Web, mobile, backend, infrastructure. Hawak namin ang buong pipeline para mas mabilis kayong makapaglunsad at mas mahimbing ang tulog ninyo — malinis na architecture, automated tests, at observability mula sa unang araw.",
+      "text": "Web, mobile, backend at infrastructure, hawak ng iisang team mula simula hanggang dulo: malinis na architecture, automated tests at monitoring mula sa unang araw.",
       "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop"
     },
     {
@@ -58,7 +58,7 @@
       "pretitle": "Ilunsad",
       "pretext": "Paglulunsad ng produkto",
       "title": "**Mga mobile app** na karapat-dapat sa puwesto nila",
-      "text": "Native iOS, native Android, at React Native — pinipili namin ang tamang tool, inilulunsad sa parehong store, at pinananatiling tuloy-tuloy ang mga release gamit ang CI/CD at crash monitoring.",
+      "text": "Flutter apps para sa iOS at Android, na may native Swift at Kotlin kung saan kailangan ng feature. Inilulunsad sa parehong store at laging updated gamit ang CI/CD at crash monitoring.",
       "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop"
     },
     {
@@ -67,13 +67,13 @@
       "pretitle": "Palakihin",
       "pretext": "Estratehiya at paglago",
       "title": "**Product strategy** at tuloy-tuloy na partnership",
-      "text": "Roadmap, user research, mga eksperimento sa presyo, at pag-set up ng analytics. Hindi lang kami bumubuo at umaalis — tinutulungan namin kayong sukatin ang mahalaga at paulit-ulit itong pagbutihin.",
+      "text": "Roadmap, user research, mga eksperimento sa presyo at analytics. Pagkatapos ng launch, nananatili kami, sinusukat ang mahalaga at patuloy itong pinagbubuti.",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
     },
     {
       "icon": "fas fa-paint-brush",
       "color": "#FBCD37",
-      "pretitle": "Disenyong nakasentro sa user",
+      "pretitle": "Disenyo",
       "pretext": "Disenyo muna",
       "title": "Disenyong **UI/UX**",
       "text": "Nagdidisenyo kami ng malinaw at madaling gamiting interface na binabalik-balikan ng mga tao. Mula sa wireframe at prototype hanggang sa tumpak at pare-parehong visual design, sinisiguro naming natural at inaasahan ang bawat interaction sa lahat ng device.",
@@ -283,8 +283,8 @@
   "team": [
     {
       "name": "Mohamed Abdallah",
-      "role": "Tagapagtatag / Product lead / PM / Senior engineer",
-      "bio": "Tagapagtatag at product lead na pinagsasama ang malalim na kaalaman sa engineering at product strategy para hubugin ang mga de-kalidad na software product.",
+      "role": "Tagapamahala ng produkto",
+      "bio": "Tagapamahala ng produkto na pinagsasama ang malalim na kaalaman sa engineering at product strategy para hubugin ang mga de-kalidad na software product.",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -295,7 +295,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "Tech lead / Arkitekto ng sistema",
+      "role": "Pinuno ng teknolohiya",
       "bio": "Tech lead at systems architect na nakatutok sa pagdidisenyo ng mga scalable na distributed system at matibay na cloud infrastructure.",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -307,7 +307,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "Engineer ng product experience at dokumentasyon",
+      "role": "Engineer ng product experience",
       "bio": "Tinitiyak ang husay ng product experience at dokumentasyon sa pamamagitan ng pagtutok sa UX, developer docs, at mga workflow na nakabatay sa content.",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -319,7 +319,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "Backend engineer at data engineer",
+      "role": "Engineer ng backend",
       "bio": "Backend engineer na espesyalista sa mga distributed system at scalable na server solution para sa mga web at cloud application.",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -328,14 +328,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "CFO",
-      "bio": "Punong opisyal sa pananalapi ng studio.",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ],
   "clients": [

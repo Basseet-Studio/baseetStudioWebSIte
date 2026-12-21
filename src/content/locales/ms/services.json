@@ -65,8 +65,8 @@
     }
   ],
   "process": {
-    "title": "Pendakian enam langkah, bukan senarai semak.",
-    "subtitle": "Perjalanan yang sama, setiap rakan, setiap kali — dari perbualan “bagaimana kalau” yang pertama hingga saat produk anda hidup dan ada orang yang benar-benar memantaunya.",
+    "title": "Beginilah setiap projek berjalan.",
+    "subtitle": "Lima langkah, setiap projek, setiap kali — dari perbualan pertama hingga hari produk anda dilancarkan dan ada yang benar-benar memantaunya.",
     "steps": [
       {
         "number": "01",
@@ -98,16 +98,9 @@
       },
       {
         "number": "05",
-        "title": "Pengujian",
-        "lead": "Kami pecahkan sebelum pelanggan anda pecahkan.",
-        "desc": "Kes pinggir, sambungan lemah, medan yang orang isi salah — diuji mengikut cara orang benar-benar berkelakuan, bukan mengikut apa kata spesifikasi.",
-        "icon": "fas fa-vial"
-      },
-      {
-        "number": "06",
-        "title": "Pelancaran",
-        "lead": "Kami kekal dalam panggilan.",
-        "desc": "Platform pelancaran, CI/CD, pemindahan kandungan, pelancaran beransur — apa sahaja yang masih goyah pada hari pelancaran, kamilah yang uruskan, bukan barisan tiket sokongan.",
+        "title": "Pelancaran & sokongan",
+        "lead": "Kami tetap bersama.",
+        "desc": "Diuji mengikut cara orang sebenarnya bertindak, kemudian dilancarkan: deploy, CI/CD, pemindahan kandungan dan pelancaran berperingkat. Selepas pelancaran kami kekal, dengan sokongan sekurang-kurangnya setahun.",
         "icon": "fas fa-rocket"
       }
     ]

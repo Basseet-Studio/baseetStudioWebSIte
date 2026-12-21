@@ -6,62 +6,71 @@
   "color": "#FBCD37",
   "gradient": "linear-gradient(135deg, #F59E0B 0%, #FBCD37 100%)",
   "icon": "fas fa-mobile-alt",
-  "shortDescription": "Mga native at cross-platform na mobile application",
+  "shortDescription": "Mga Flutter app para sa iOS at Android, may native na Swift at Kotlin kung saan mahalaga",
   "hero": {
     "title": "Mga app na hindi binubura sa home screen",
-    "subtitle": "Native iOS, native Android, o React Native — kung alin ang talagang tama para sa binubuo ninyo, hindi kung alin ang nagkataong gusto namin.",
+    "subtitle": "Gumagawa kami sa Flutter para sabay na mailabas ang iOS at Android mula sa iisang codebase — at gumagamit ng Swift at Kotlin kapag kailangan ng feature ang mismong platform.",
     "cta_primary": "Planuhin ang aking app",
     "cta_primary_link": "/contact/",
     "cta_secondary": "Tingnan ang stack",
     "cta_secondary_link": "#tech"
   },
   "metrics": [
-    { "value": "60fps", "label": "Target sa animation" },
-    { "value": "10+", "label": "Mga app na nailunsad na" },
-    { "value": "4.8★", "label": "Karaniwang rating sa store" }
+    {
+      "value": "60fps",
+      "label": "Target sa animation"
+    },
+    {
+      "value": "10+",
+      "label": "Mga app na nailunsad na"
+    },
+    {
+      "value": "iOS + Android",
+      "label": "Mula sa iisang codebase"
+    }
   ],
   "subServices": [
     {
-      "id": "ios",
-      "name": "Mga iOS app",
-      "icon": "fab fa-apple",
-      "desc": "Mga native na Swift application para sa iPhone at iPad",
-      "longDesc": "Purong SwiftUI at UIKit, isinulat sa Swift 5.10+ na may async/await sa kabuuan. Kami ang humahawak sa submission sa App Store, mga TestFlight beta, privacy manifest, at sa maliliit na detalyeng nagpaparamdam na bagay na bagay ang app sa Apple silicon.",
+      "id": "cross-platform",
+      "name": "Mga Flutter app",
+      "icon": "fas fa-layer-group",
+      "desc": "Iisang codebase, dalawang store, ganap na custom na UI",
+      "longDesc": "Flutter ang default namin. Iisang Dart codebase ang napupunta sa App Store at Google Play nang sabay, na may eksaktong kontrol sa interface, maayos na animation, at tamang suporta sa Arabic at RTL. Sabay na dumarating ang mga feature sa dalawang platform.",
       "bullets": [
-        "Swift, SwiftUI, UIKit, at Combine",
-        "iPhone, iPad, Apple Watch, at Apple TV",
-        "StoreKit, Sign in with Apple, at Wallet",
-        "TestFlight, App Store Connect, at mga privacy manifest"
+        "Flutter 3 at Dart 3",
+        "Custom na design system, Material at Cupertino",
+        "Arabic at RTL na layout mula sa unang araw",
+        "Offline-first na storage at sync"
+      ],
+      "imageLabel": "Mockup ng cross-platform na app"
+    },
+    {
+      "id": "ios",
+      "name": "Mga native na feature ng iOS",
+      "icon": "fab fa-apple",
+      "desc": "Swift at SwiftUI kapag kailangan ng Flutter ang platform",
+      "longDesc": "Kapag malalim sa iOS ang isang feature — widgets, Live Activities, HealthKit, background tasks, StoreKit — isinusulat namin ito sa Swift at ikinokonekta sa Flutter app gamit ang platform channels. Totoong Apple experience ang nakukuha ng user; iisang app pa rin ang hawak mo.",
+      "bullets": [
+        "Swift, SwiftUI, at UIKit",
+        "Widgets, Live Activities, at App Intents",
+        "HealthKit, StoreKit, at Sign in with Apple",
+        "TestFlight, App Store Connect, at privacy manifests"
       ],
       "imageLabel": "Mockup ng screen ng iOS app"
     },
     {
       "id": "android",
-      "name": "Mga Android app",
+      "name": "Mga native na feature ng Android",
       "icon": "fab fa-android",
-      "desc": "Mga native na Kotlin app para sa lahat ng Android device",
-      "longDesc": "Android na Kotlin ang inuuna, gamit ang Jetpack Compose, Material 3, at ang modernong AndroidX stack. Bumubuo kami para sa napakaraming klase ng device na talagang hawak ng mga user ninyo, may adaptive layout, predictive back, at maayos na karanasan sa unang pagbukas.",
+      "desc": "Kotlin kapag kailangan ng Flutter ang platform",
+      "longDesc": "Ganoon din sa Android: home-screen widgets, foreground services, notifications, at hardware access na isinulat sa Kotlin at ikinonekta sa Flutter. Sinusubukan namin ito sa mga phone, foldable, at tablet na talagang ginagamit ng mga user mo.",
       "bullets": [
-        "Kotlin, Jetpack Compose, at Material 3",
-        "Adaptive layout para sa phone, foldable, at tablet",
+        "Kotlin at Jetpack Compose",
+        "Widgets, foreground services, at notifications",
         "Play Billing, Play Integrity, at Data Safety",
-        "Mga internal track, staged rollout, at pre-launch report"
+        "Internal tracks, staged rollouts, at pre-launch reports"
       ],
       "imageLabel": "Mockup ng screen ng Android app"
-    },
-    {
-      "id": "cross-platform",
-      "name": "Cross-platform na app",
-      "icon": "fas fa-layer-group",
-      "desc": "Flutter at React Native para maabot ang maraming platform",
-      "longDesc": "Iisang codebase, dalawang store, at kasing-native na pakiramdam hangga't pinapayagan ng platform. Pinipili namin ang Flutter para sa high-fidelity na UI at animation, at React Native kapag malalim na ang team sa JavaScript at mahalaga ang ecosystem.",
-      "bullets": [
-        "Flutter 3 na may Dart 3, Material You, at Cupertino",
-        "React Native na may Expo, EAS, at Hermes",
-        "Mga native module para sa Bluetooth, NFC, at camera",
-        "Iisang design system para sa iOS at Android"
-      ],
-      "imageLabel": "Mockup ng cross-platform na app"
     },
     {
       "id": "aso",
@@ -133,13 +142,12 @@
     }
   ],
   "tech": [
-    "Swift",
-    "Kotlin",
-    "SwiftUI",
-    "Jetpack Compose",
     "Flutter",
-    "React Native",
-    "Expo",
+    "Dart",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
     "Firebase",
     "Supabase",
     "Fastlane",
@@ -148,8 +156,8 @@
   ],
   "faq": [
     {
-      "question": "Flutter, React Native, o fully native ba ang dapat kong piliin?",
-      "answer": "Nakadepende ito sa team, timeline, at ambisyon ninyo sa platform. Inirerekomenda namin ang fully native para sa mga app na umaasa sa mga feature ng platform (Apple Watch, Material You, NFC). Mahusay ang Flutter at React Native para sa mga cross-platform MVP at sa karamihan ng consumer app. Irerekomenda namin ang tamang pagpili pagkatapos ng maikling architecture workshop."
+      "question": "Sa Flutter ba ninyo ginagawa ang lahat?",
+      "answer": "Flutter ang default namin dahil sa iisang codebase, makukuha mo ang dalawang store at parehong mga feature sa parehong araw. Kapag kailangan ng feature ang mismong platform — widgets, health data, background work, payments — isinusulat namin ang bahaging iyon sa Swift o Kotlin at ikinokonekta sa app. Kung talagang kailangan ng proyekto mo na ganap na native, sasabihin namin pagkatapos ng maikling architecture review."
     },
     {
       "question": "Kayo ba ang humahawak sa submission sa App Store at Play Store?",

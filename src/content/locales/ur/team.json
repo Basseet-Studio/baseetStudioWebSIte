@@ -4,8 +4,8 @@
   "members": [
     {
       "name": "Mohamed Abdallah",
-      "role": "بانی / پروڈکٹ لیڈ / پروجیکٹ مینیجر / سینئر انجینئر",
-      "bio": "بانی اور پروڈکٹ لیڈ، جو گہری انجینئرنگ مہارت کو پروڈکٹ حکمتِ عملی کے ساتھ ملا کر اعلیٰ معیار کی سافٹ ویئر پروڈکٹس تشکیل دیتے ہیں۔",
+      "role": "پروڈکٹ مینیجر",
+      "bio": "پروڈکٹ مینیجر، جو گہری انجینئرنگ مہارت کو پروڈکٹ حکمتِ عملی کے ساتھ ملا کر اعلیٰ معیار کی سافٹ ویئر پروڈکٹس تشکیل دیتے ہیں۔",
       "image": "/images/home/team/mohamed-abdallah.jpg",
       "social": {
         "github": "https://github.com/mohamed-a-elobaid",
@@ -16,7 +16,7 @@
     },
     {
       "name": "Asadur Rahman",
-      "role": "ٹیک لیڈ / سسٹم آرکیٹیکٹ",
+      "role": "ٹیک لیڈ",
       "bio": "ٹیک لیڈ اور سسٹمز آرکیٹیکٹ، جن کی توجہ بڑے پیمانے پر چلنے والے ڈسٹری بیوٹڈ سسٹمز اور مضبوط کلاؤڈ انفراسٹرکچر کے ڈیزائن پر ہے۔",
       "image": "/images/home/team/asadur-rahman.png",
       "social": {
@@ -28,7 +28,7 @@
     },
     {
       "name": "Ariyan Rehman",
-      "role": "پروڈکٹ ایکسپیرینس اور ڈاکیومینٹیشن انجینئر",
+      "role": "پروڈکٹ ایکسپیرینس انجینئر",
       "bio": "UX، ڈیولپر ڈاکیومینٹیشن اور مواد پر مبنی ورک فلوز پر توجہ دے کر پروڈکٹ کے تجربے اور ڈاکیومینٹیشن کا معیار یقینی بناتے ہیں۔",
       "image": "/images/home/team/ariyan-rehman.jpg",
       "social": {
@@ -40,7 +40,7 @@
     },
     {
       "name": "Dibakar Sutra Dhar",
-      "role": "بیک اینڈ انجینئر اور ڈیٹا انجینئر",
+      "role": "بیک اینڈ انجینئر",
       "bio": "بیک اینڈ انجینئر، جو ویب اور کلاؤڈ ایپلیکیشنز کے لیے ڈسٹری بیوٹڈ سسٹمز اور بڑے پیمانے پر چلنے والے سرور حل میں مہارت رکھتے ہیں۔",
       "image": "/images/home/team/dibakar-sutradhar.JPG",
       "social": {
@@ -49,14 +49,6 @@
         "twitter": "https://x.com/iamdibakardipu"
       },
       "iconPattern": "code"
-    },
-    {
-      "name": "Burhan Ayub",
-      "role": "چیف فنانشل آفیسر",
-      "bio": "چیف فنانشل آفیسر۔",
-      "image": "/images/home/team/burhan-ayub-placeholder.svg",
-      "iconPattern": "money",
-      "social": {}
     }
   ]
 }

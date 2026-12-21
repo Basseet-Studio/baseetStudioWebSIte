@@ -37,7 +37,9 @@ const {
   fontHeading,
 } = Astro.props
 
-const headingFont = fontHeading ? `'${fontHeading}', sans-serif` : 'var(--font-title)'
+// Always the locale-aware title font; a hard-coded Latin family broke Arabic and other scripts.
+const headingFont = 'var(--font-title)'
+void fontHeading
 ---
 
 <section class="pfs" id={id} data-feature-showcase>
@@ -57,7 +59,7 @@ const headingFont = fontHeading ? `'${fontHeading}', sans-serif` : 'var(--font-t
         const reverse = i % 2 === 1
 
         return (
-          <article class:list={['pfs__row', reverse && 'pfs__row--reverse']} data-animate="fade-up">
+          <article class:list={['pfs__row', reverse && 'pfs__row--reverse', !mediaSrc && 'pfs__row--text']} data-animate="fade-up">
             <div class="pfs__copy">
               {icon && (
                 <div class="pfs__icon">
@@ -77,13 +79,11 @@ const headingFont = fontHeading ? `'${fontHeading}', sans-serif` : 'var(--font-t
                 </ul>
               )}
             </div>
-            <div class="pfs__media-wrap">
-              <FeatureMedia
-                src={mediaSrc || undefined}
-                label={mediaLabel}
-                variant={mediaVariant}
-              />
-            </div>
+            {mediaSrc && (
+              <div class="pfs__media-wrap">
+                <FeatureMedia src={mediaSrc} label={mediaLabel} variant={mediaVariant} />
+              </div>
+            )}
           </article>
         )
       })}
@@ -161,6 +161,16 @@ const headingFont = fontHeading ? `'${fontHeading}', sans-serif` : 'var(--font-t
     .pfs__row--reverse .pfs__media-wrap {
       order: 1;
     }
+  }
+
+  /* Rows without media: compact two-up text grid instead of half-empty rows. */
+  .pfs__rows:has(.pfs__row--text) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 2.5rem 3rem;
+  }
+  .pfs__row--text {
+    display: block;
   }
 
   .pfs__icon {

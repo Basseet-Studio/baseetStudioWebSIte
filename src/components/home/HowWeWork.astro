@@ -1,0 +1,86 @@
+---
+// "How we work" — the dealership story, moved up from /services so it is
+// the first thing after the hero. Reuses services_how_* keys (already in all locales).
+import Icon from '../icons/Icon.astro'
+import type { Lang } from '../../types'
+import { t } from '../../lib/i18n'
+import { localizeHref } from '../../lib/localize-href'
+
+interface Props {
+  lang?: Lang
+}
+
+const { lang = 'en' } = Astro.props
+---
+
+<section class="how" data-animate="fade-slide-up">
+  <p class="how__kicker">{t('home_how_kicker', lang)}</p>
+  <h2 class="how__title">{t('services_how_title', lang)}</h2>
+  <p class="how__body">{t('services_how_body', lang)}</p>
+  <a class="how__link" href={localizeHref(lang, '/services/')}>
+    <span>{t('home_services_intro_link', lang)}</span>
+    <Icon name="arrow-right" size={14} color="currentColor" class="icon-chevron" />
+  </a>
+</section>
+
+<style>
+  .how {
+    padding: 72px 24px 32px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .how__kicker {
+    font-family: var(--font-display);
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted-text);
+    margin: 0 0 14px;
+  }
+
+  .how__title {
+    font-family: var(--font-display);
+    font-size: var(--type-h3);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--heading-text);
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .how__body {
+    font-family: var(--font-body);
+    font-size: var(--type-lead);
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin: 0 0 20px;
+  }
+
+  .how__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-size: var(--type-body);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .how__link:hover {
+    text-decoration: underline;
+  }
+
+  :global([dir='rtl']) .how .icon-chevron :global(svg) {
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 768px) {
+    .how {
+      padding: 48px 16px 24px;
+    }
+  }
+</style>
