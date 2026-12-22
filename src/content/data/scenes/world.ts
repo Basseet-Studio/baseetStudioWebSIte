@@ -15,9 +15,9 @@ import { editorDefaultClouds, editorDefaultLighting } from './editor-default'
  * Only the angle / height / pitch change — the landmark never disappears.
  *
  *   cloud carpets (see lib/scene/cloud-shader.ts)
- *     high  y ≈ 12.5 … 17.5   (patchy)
- *     mid   y ≈ -2.4 … 3.3
- *     low   y ≈ -16.5 … -9.5  (covers the satellite ground, with gaps)
+ *     high  y ≈ 12.5 … 17.5   (patchy, large soft wisps)
+ *     mid   y ≈ -2.4 … 3.3    (one deck)
+ *     low   y ≈ -15.0 … -7.2  (covers the satellite ground, with gaps)
  *   Dubai       height 70, base y -35 -> top y 35
  *   Petronas    height 50, base y -25 -> top y 25
  *   Riyadh      height 52, base y -26 -> top y 26
@@ -47,7 +47,7 @@ export const LANDMARK_IDS = {
 export const LANDMARK_OBJECTS = [
   {
     id: LANDMARK_IDS.AE,
-    url: '/models/home/dubai-skyline.glb?v=fb0dfcb9cbb7',
+    url: '/models/home/dubai-skyline.glb?v=bad3a8d672da',
     scope: 'global',
     cloudDepth: 'middle',
     transform: { position: [0, -87.5, 0], rotationY: 0, scale: 87.5 },

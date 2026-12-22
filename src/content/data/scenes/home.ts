@@ -6,7 +6,7 @@ import { buildOrbitScene, type OrbitShot } from './world'
  * Anchor ids match the section markers on the page.
  * Edit a row to tune: angle, radius, height, lookY (pitch), fov.
  *
- * The scroll story (carpets: high 12.5…17.5, mid -2.4…3.3, low -16.5…-9.5).
+ * The scroll story (carpets: high 12.5…17.5, mid -2.4…3.3 as one deck, low -15.0…-7.2).
  * Never below the mid deck (CAMERA_FLOOR 5 in world.ts):
  *   hero        between mid & high, patchy top carpet overhead
  *   highlights  climb a little, look up the tower

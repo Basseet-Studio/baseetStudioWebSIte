@@ -13,10 +13,14 @@
  *   so towers poke through every carpet correctly.
  *
  * Altitudes (world units; shader = world x 0.4):
- *   high carpet  ~ 12.5 .. 17.5  (patchy, thin)
- *   mid carpet   ~ -2.4 .. 3.3   (the original deck, a bit more gappy)
- *   low carpet   ~ -16.5 .. -9.5 (big soft blobs, mostly covers the ground)
+ *   high carpet  ~ 12.5 .. 17.5  (patchy; large soft wisps so the low-res
+ *                                cloud target does not stair-step thin edges)
+ *   mid carpet   ~ -2.4 .. 3.3   (one deck, distinct from high and low)
+ *   low carpet   ~ -15.0 .. -7.2 (big soft blobs, mostly covers the ground;
+ *                                kept below the mid bottom ~ -2.4)
  * Keep camera anchor heights OUT of those ranges (see scenes/pages.ts).
+ * Mid used to be two Vanta sub-bands ~2 world units apart; they occupied
+ * the same elevation and read as one overlapping sheet.
  *
  * Split pipeline (see sky-composite-shader.ts):
  * - uCloudsOnly = 1 (runtime default): outputs ONLY clouds as premultiplied
@@ -107,30 +111,28 @@ const float constantTime = 1000.0;
 
 // ---- Carpet tuning (shader units) ---------------------------------------
 // LOW (layer 0)
-const float kLowY = -5.2;
+const float kLowY = -4.45;           // raised so the top sits nearer world y -7
 const float kLowCoverFreq = 0.12;
-const float kLowCoverBias = 0.08;    // <0 = more coverage, >0 = more gaps
-const float kLowDensity = 1.0;
+const float kLowCoverBias = -0.09;   // <0 = more coverage, >0 = more gaps
+const float kLowDensity = 1.28;
 const float kLowSpeedMul = 0.9;
 const float kLowClumpMul = 0.6;      // x uLowClumpScale
-const float kLowShade = 0.82;        // sits under two carpets: a bit darker
-// MID (layer 1) — the original deck: two sub-bands
-const float kMidLowY = -0.22;
-const float kMidHighY = 0.62;
-const float kMidLowCoverFreq = 0.22;
-const float kMidHighCoverFreq = 0.55;
-const float kMidCoverBias = 0.16;
-const float kMidLowDensity = 1.15;
-const float kMidHighDensity = 0.55;
-const float kMidLowSpeedMul = 1.35;
-const float kMidHighSpeedMul = 0.55;
-// HIGH (layer 2)
+const float kLowShade = 0.96;        // readable under the mid deck from home cameras
+// MID (layer 1) — one carpet, centred in the old deck range
+const float kMidY = 0.18;
+const float kMidCoverFreq = 0.22;
+const float kMidCoverBias = 0.22;    // a little more open so the low carpet shows through
+const float kMidDensity = 1.12;
+const float kMidSpeedMul = 1.15;
+const float kMidClumpMul = 0.92;     // x uLowClumpScale: chunky deck, not wisps
+// HIGH (layer 2) — larger, softer features so thin tops survive low-res upscale
 const float kHighY = 6.0;
-const float kHighCoverFreq = 0.30;
-const float kHighCoverBias = 0.24;   // patchy
-const float kHighDensity = 0.5;
+const float kHighCoverFreq = 0.18;
+const float kHighCoverBias = 0.12;
+const float kHighDensity = 0.68;
 const float kHighSpeedMul = 0.5;
 const float kHighShade = 1.05;
+const float kHighClumpMul = 0.58;    // x uHighClumpScale: blobs bigger than a texel
 
 const float kMaxT = 250.0;
 
@@ -155,13 +157,13 @@ float detailFbm(in vec3 p, in int octaves, in float speedMul) {
   return f;
 }
 
-float coverageMask(in vec2 xz, in float freq, in float speedMul, in float yOffset, in float bias) {
+float coverageMask(in vec2 xz, in float freq, in float speedMul, in float yOffset, in float bias, in float edgeSoft) {
   vec2 wind = vec2(0.5, 1.0) * 0.25 * uSpeed * speedMul * (iTime + constantTime);
   vec2 q = xz * freq - wind;
   float n = 0.65 * noise(vec3(q.x, yOffset, q.y));
   n += 0.35 * noise(vec3(q.x * 2.03 + 17.1, yOffset + 3.7, q.y * 2.03));
   float edge = mix(0.88, 0.34, clamp(uDensity, 0.0, 1.0)) + bias;
-  return smoothstep(edge, edge + 0.20, n);
+  return smoothstep(edge, edge + edgeSoft, n);
 }
 
 float heightWindow(in float y, in float center, in float halfWidth) {
@@ -184,41 +186,42 @@ float bandDensity(
   in float speedMul,
   in float coverOffset,
   in float yCenter,
-  in float yHalf
+  in float yHalf,
+  in float softness
 ) {
-  float distFreq = mix(1.0, 0.78, smoothstep(0.0, 36.0, t));
+  // Distant samples drop high frequencies so the low-res target stays smooth.
+  float distFreq = mix(1.0, mix(0.78, 0.58, softness), smoothstep(0.0, 36.0, t));
   float h = heightWindow(p.y, yCenter, yHalf);
   if (h < 0.01) {
     return 0.0;
   }
   vec3 seeded = p;
   seeded.xz += seedShift();
-  float mask = coverageMask(seeded.xz, coverFreq * distFreq, speedMul, coverOffset, coverBias);
+  float edgeSoft = mix(0.20, 0.42, softness);
+  float mask = coverageMask(seeded.xz, coverFreq * distFreq, speedMul, coverOffset, coverBias, edgeSoft);
   if (mask < 0.01) {
     return 0.0;
   }
   float f = detailFbm(seeded * (clumpScale * distFreq), octaves, speedMul);
-  float detail = clamp(1.75 * f - 0.35, 0.0, 1.0);
+  float detailGain = mix(1.75, 1.28, softness);
+  float detailBias = mix(0.35, 0.16, softness);
+  float detail = clamp(detailGain * f - detailBias, 0.0, 1.0);
+  // Soften the floor so hairline density fades instead of sparkling as pixels.
+  detail *= mix(1.0, smoothstep(0.0, 0.10, detail), softness);
   return clamp(h * mask * densScale * detail, 0.0, 1.0);
 }
 
 float spreadT() {
   return clamp(uVerticalSpread, 0.0, 1.0);
 }
-float lowHalf() { return mix(1.0, 1.5, spreadT()); }
-float midLowHalf() { return mix(0.38, 0.85, spreadT()); }
-float midHighHalf() { return mix(0.40, 0.80, spreadT()); }
+float lowHalf() { return mix(1.15, 1.65, spreadT()); }
+float midHalf() { return mix(0.81, 1.25, spreadT()); }
 float highHalf() { return mix(0.7, 1.1, spreadT()); }
 
 // Slab bounds per layer (x = bottom, y = top).
 vec2 layerSlab(in int layer) {
   if (layer == 0) return vec2(kLowY - lowHalf(), kLowY + lowHalf());
-  if (layer == 1) {
-    return vec2(
-      min(kMidLowY - midLowHalf(), kMidHighY - midHighHalf()),
-      max(kMidLowY + midLowHalf(), kMidHighY + midHighHalf())
-    );
-  }
+  if (layer == 1) return vec2(kMidY - midHalf(), kMidY + midHalf());
   return vec2(kHighY - highHalf(), kHighY + highHalf());
 }
 
@@ -228,26 +231,20 @@ float layerDensity(in int layer, in vec3 p, in int octaves, in float t) {
     return bandDensity(
       p, octaves, t,
       kLowCoverFreq * apart, kLowCoverBias, uLowClumpScale * kLowClumpMul, kLowDensity, kLowSpeedMul,
-      23.9, kLowY, lowHalf()
+      23.9, kLowY, lowHalf(), 0.35
     );
   }
   if (layer == 1) {
-    float dLow = bandDensity(
+    return bandDensity(
       p, octaves, t,
-      kMidLowCoverFreq * apart, kMidCoverBias, uLowClumpScale, kMidLowDensity, kMidLowSpeedMul,
-      2.7, kMidLowY, midLowHalf()
+      kMidCoverFreq * apart, kMidCoverBias, uLowClumpScale * kMidClumpMul, kMidDensity, kMidSpeedMul,
+      2.7, kMidY, midHalf(), 0.22
     );
-    float dHigh = bandDensity(
-      p, octaves, t,
-      kMidHighCoverFreq * apart, kMidCoverBias, uHighClumpScale, kMidHighDensity, kMidHighSpeedMul,
-      11.3, kMidHighY, midHighHalf()
-    );
-    return clamp(max(dLow, dHigh), 0.0, 1.0);
   }
   return bandDensity(
     p, octaves, t,
-    kHighCoverFreq * apart, kHighCoverBias, uHighClumpScale, kHighDensity, kHighSpeedMul,
-    41.7, kHighY, highHalf()
+    kHighCoverFreq * apart, kHighCoverBias, uHighClumpScale * kHighClumpMul, kHighDensity, kHighSpeedMul,
+    41.7, kHighY, highHalf(), 1.0
   );
 }
 
@@ -262,11 +259,12 @@ vec4 integrate(in vec4 sum, in float dif, in float den, in vec3 fogCol, in float
   vec4 col = vec4(mix(vec3(1.0, 0.95, 0.8), cloudShadowColor, den), den);
   col.rgb *= lin;
 
-  // Linear distance fog, capped: distant clouds soften but never vanish.
+  // Linear distance fog: distant carpets dissolve into haze instead of
+  // ending as a milky shelf. Keep a little alpha so the horizon still hazes.
   float fogAmount = 0.85 * (1.0 - exp(-mix(0.008, 0.05, uFogDensity) * t));
 
   col.rgb = mix(col.rgb, fogCol, fogAmount);
-  col.a *= mix(1.0, 0.6, fogAmount * skyMix);
+  col.a *= mix(1.0, 0.18, fogAmount * skyMix);
   col.rgb = mix(col.rgb, fogCol, highBand * 0.25 * skyMix);
 
   col.a *= 0.4;
@@ -287,9 +285,14 @@ float sampleViewZ(vec3 cloudPos) {
   return (uViewMatrix * vec4(worldPos, 1.0)).z;
 }
 
-bool isSampleBehindScene(vec3 cloudPos, float sceneViewZ) {
+// View-Z fade in front of the landmark. 1 = fully in front, 0 = at/behind
+// the surface. Width is in world units (sampleViewZ is already unscaled).
+const float kSceneFadeWorld = 1.5;
+
+float sceneFrontFade(vec3 cloudPos, float sceneViewZ) {
   float sampleZ = sampleViewZ(cloudPos);
-  return sampleZ < sceneViewZ + uDepthBias;
+  float surfaceZ = sceneViewZ + uDepthBias;
+  return smoothstep(0.0, kSceneFadeWorld, sampleZ - surfaceZ);
 }
 
 // Static per-pixel dither (hides step banding at the low-res cloud target).
@@ -355,14 +358,20 @@ bool marchLayer(
     if (i >= maxSteps || t > t1) break;
     if (sum.a > 0.99) return false;
     vec3 pos = ro + t * rd;
-    if (useSceneDepth && isSampleBehindScene(pos, sceneViewZ)) return false;
+    float occ = 1.0;
+    if (useSceneDepth) {
+      occ = sceneFrontFade(pos, sceneViewZ);
+      if (occ <= 0.001) return false;
+    }
 
     int oct = t < 6.0 ? octCap : (t < 16.0 ? octCap - 1 : (t < 40.0 ? octCap - 2 : 2));
     oct = max(2, oct);
-    float den = layerDensity(layer, pos, oct, t);
+    float den = layerDensity(layer, pos, oct, t) * occ;
     if (den > 0.01) {
       int lightOct = oct > 3 ? 3 : oct;
-      float dif = clamp((den - layerDensity(layer, pos + 0.3 * lightDir, lightOct, t)) / 0.45, 0.0, 1.0);
+      float denLight = layerDensity(layer, pos + 0.3 * lightDir, lightOct, t);
+      if (useSceneDepth) denLight *= sceneFrontFade(pos + 0.3 * lightDir, sceneViewZ);
+      float dif = clamp((den - denLight) / 0.45, 0.0, 1.0);
       float hb = layer == 2 ? 1.0 : (layer == 1 ? highBandWeight(pos.y) : 0.0);
       sum = integrate(sum, dif, den, fogCol, t, hb, shade);
     }
@@ -419,16 +428,19 @@ vec3 photoHorizon(in vec3 rd) {
 vec3 sampleEquirect(in sampler2D tex, in vec3 rd, in float yaw) {
   vec3 d = yawDir(rd, yaw);
   float floorAmount = clamp(uSkyFloor, 0.0, 1.0);
-  if (d.y < 0.0 && floorAmount > 0.0) {
-    // Below the horizon: continue the photo's horizon row and sink slowly
-    // into a soft cloud-sea tone (wide band, no hard edge).
-    vec2 uv = equirectUv(d);
+  vec2 uv = equirectUv(d);
+  vec3 photo = texture2D(tex, uv).rgb;
+  if (floorAmount > 0.0) {
+    // Soften the nadir replace: ease from the photo across the horizon into
+    // a cloud-sea tone. Keep floor high — these panoramas have terrain below.
     vec3 horizonCol = texture2D(tex, vec2(uv.x, 0.505)).rgb;
     vec3 sea = mix(horizonCol, mix(uSkyHorizon, uCloudColor, 0.5), 0.5) * 0.85;
-    float t = smoothstep(0.0, 0.35, -d.y) * floorAmount;
-    return mix(horizonCol, sea, t);
+    float sink = smoothstep(0.0, 0.55, -d.y);
+    vec3 replaced = mix(horizonCol, sea, sink);
+    float replace = smoothstep(-0.06, 0.16, -d.y) * floorAmount;
+    return mix(photo, replaced, replace);
   }
-  return texture2D(tex, equirectUv(d)).rgb;
+  return photo;
 }
 
 vec3 sampleSkySlot(in sampler2D lo, in sampler2D hi, in float fullMix, in vec3 rd, in float yaw) {
