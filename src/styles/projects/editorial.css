@@ -24,6 +24,10 @@
 }
 .project-wrapper :is(.project-hero, .geeb-hero) p { line-height: 1.6; }
 
+/* Screens rail: keep the staggered phones from stretching. Flex stretch
+   was matching the offset middle frame and leaving a dark chin on the others. */
+.project-wrapper .pl-rail { align-items: flex-start; }
+
 /* Buttons: the project's own colour (darkened for white-text contrast).
    !important beats the inline `background:var(--color-primary)` that older
    pages and the generic subpage route still carry. */

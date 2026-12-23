@@ -78,7 +78,11 @@ let rowIndex = 0
                 </button>
                 <div class="row__body">
                   <div class="row__inner">
-                    <div class:list={['row__media', { 'row__media--phone': mobileSlugs.has(p.slug), 'row__media--live': Boolean(p.previewInteractive) }]}>
+                    <a
+                      class:list={['row__media', { 'row__media--phone': mobileSlugs.has(p.slug), 'row__media--live': Boolean(p.previewInteractive) }]}
+                      href={href}
+                      aria-label={t('home_projects_view', lang, { name: p.name })}
+                    >
                       {p.previewInteractive === 'matrix' && <MatrixPreview />}
                       {p.previewInteractive === 'moneybox' && <MoneyBoxPreview />}
                       {p.previewInteractive === 'numu' && <NumuPreview />}
@@ -89,7 +93,7 @@ let rowIndex = 0
                       {!p.previewInteractive && !p.previewVideo && (
                         <img class="row__visual" src={p.previewImage} alt="" loading="lazy" decoding="async" />
                       )}
-                    </div>
+                    </a>
                     <div class="row__side">
                       <p class="row__side-tagline">{p.tagline}</p>
                       {p.platforms?.length > 0 && (
@@ -168,7 +172,8 @@ let rowIndex = 0
   .row__inner { overflow: hidden; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; padding: 0 12px; opacity: 0; transition: opacity 0.35s ease, padding 0.5s ease; }
   .row.is-open .row__inner { opacity: 1; padding: 0 12px 24px; }
 
-  .row__media { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--row-accent) 10%, var(--card-window-bg)); }
+  .row__media { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--row-accent) 10%, var(--card-window-bg)); color: inherit; text-decoration: none; cursor: pointer; }
+  .row__media:focus-visible { outline: 2px solid var(--row-accent); outline-offset: 3px; }
   .row__media--live { background: var(--row-preview-day); }
   :global([data-theme='night']) .row__media--live { background: var(--row-preview-night); }
   .row__media--phone { aspect-ratio: auto; height: min(420px, 60vh); max-width: 240px; justify-self: center; width: 100%; border-radius: 28px; }
@@ -228,6 +233,10 @@ let rowIndex = 0
     const root = document.querySelector<HTMLElement>('[data-work-list]')
     if (!root) return
     const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-row]'))  // text-only lab rows have no data-row
+    rows.forEach((row) => {
+      const body = row.querySelector<HTMLElement>('.row__body')
+      if (body) body.inert = true
+    })
     const teardownPreviews = initPreviewLoader(root)
     const offs: Array<() => void> = []
     const on = (el: EventTarget, ev: string, fn: EventListener, opts?: AddEventListenerOptions) => {
@@ -239,6 +248,8 @@ let rowIndex = 0
       if (row.classList.contains('is-open') === open) return
       row.classList.toggle('is-open', open)
       row.querySelector('[data-row-toggle]')?.setAttribute('aria-expanded', String(open))
+      const body = row.querySelector<HTMLElement>('.row__body')
+      if (body) body.inert = !open
       const video = row.querySelector<HTMLVideoElement>('[data-row-video]')
       if (video) {
         if (open) {

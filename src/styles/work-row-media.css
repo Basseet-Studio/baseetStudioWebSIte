@@ -1,0 +1,15 @@
+/* Expanded work-row preview is a link to the project page. */
+a.row__media {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+a.row__media:focus-visible {
+  outline: 2px solid var(--row-accent, var(--color-accent));
+  outline-offset: 3px;
+}
+a.row__media .preview-stage,
+a.row__media .preview-stage * {
+  pointer-events: none;
+}

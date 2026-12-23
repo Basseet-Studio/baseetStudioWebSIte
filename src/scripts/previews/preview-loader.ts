@@ -1,4 +1,5 @@
 import type { PreviewController } from './types'
+import '../../styles/work-row-media.css'
 
 type PreviewType = 'matrix' | 'moneybox' | 'numu' | 'invexo'
 
