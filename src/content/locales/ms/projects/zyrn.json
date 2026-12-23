@@ -23,10 +23,10 @@
   "hero": {
     "title": "Jual dengan lebih bijak. Kekal rapat dengan pelanggan. Berkembang tanpa huru-hara.",
     "subtitle": "Sistem kedai dalam talian berjenama untuk produk fizikal, produk digital, dan langganan — dengan kemas kini pelanggan secara langsung, angka yang jelas, dan automasi supaya anda tak perlu teka apa yang berlaku dalam perniagaan anda.",
-    "cta_primary": "Minta demo",
-    "cta_primary_link": "/contact",
-    "cta_secondary": "Lihat ciri",
-    "cta_secondary_link": "#features"
+    "cta_primary": "Tempah sesi demo",
+    "cta_primary_link": "/contact/#contact-meeting",
+    "cta_secondary": "Lihat demo langsung",
+    "cta_secondary_link": "https://zyrin-demo.baseetstudio.com/"
   },
   "features": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "label": "Demo",
-      "url": "demo/",
+      "url": "https://zyrin-demo.baseetstudio.com/",
       "i18nKey": "project_nav_demo"
     },
     {

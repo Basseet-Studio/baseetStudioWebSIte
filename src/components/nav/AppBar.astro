@@ -38,22 +38,26 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
 const prefix = localePrefix(lang)
 const projectRoot = `${prefix}/projects/${slug || ''}`.replace(/\/$/, '') || '/'
 
-type ProjectNavEntry = NavItem & { fullUrl: string; isActive: boolean; dataKey: string }
+type ProjectNavEntry = NavItem & { fullUrl: string; isExternal: boolean; isActive: boolean; dataKey: string }
 
 const projectNav: ProjectNavEntry[] = isProject && projectNavItems
   ? projectNavItems.map(item => {
       const url = item.url || ''
+      const isExternal = /^https?:\/\//i.test(url)
       const fullUrl =
         url === ''
           ? `${projectRoot}/`
-          : `${projectRoot}/${url.replace(/^\//, '')}`
+          : isExternal
+            ? url
+            : `${projectRoot}/${url.replace(/^\//, '')}`
       const normalizedFull = fullUrl.replace(/\/$/, '') || '/'
       const isActive =
         (url === '' && (pathname === projectRoot || pathname === projectRoot + '/')) ||
-        (url !== '' && (pathname === normalizedFull || pathname === normalizedFull + '/' || pathname.startsWith(normalizedFull + '/')))
+        (!isExternal && url !== '' && (pathname === normalizedFull || pathname === normalizedFull + '/' || pathname.startsWith(normalizedFull + '/')))
       return {
         ...item,
         fullUrl,
+        isExternal,
         isActive,
         dataKey: (item.i18nKey || item.label || url).toLowerCase().replace(/[^a-z0-9-]/g, '-'),
       }
@@ -161,6 +165,8 @@ const socialLinks = (['instagram', 'linkedin', 'github', 'twitter'] as const)
                 class:list={['app-bar__link', { active: item.isActive }]}
                 data-page={item.dataKey}
                 aria-current={item.isActive ? 'page' : undefined}
+                target={item.isExternal ? '_blank' : undefined}
+                rel={item.isExternal ? 'noopener noreferrer' : undefined}
               >
                 <span class="app-bar__link-label">{item.i18nKey ? t(item.i18nKey, lang) : item.label}</span>
               </a>

@@ -23,10 +23,10 @@
   "hero": {
     "title": "समझदारी से बेचें। ग्राहकों के क़रीब रहें। बिना अफ़रा-तफ़री के बढ़ें।",
     "subtitle": "फ़िज़िकल प्रोडक्ट, डिजिटल प्रोडक्ट और सब्सक्रिप्शन के लिए अपने ब्रांड वाला ऑनलाइन स्टोर सिस्टम — ग्राहकों को लाइव अपडेट, साफ़ आँकड़े और ऑटोमेशन के साथ, ताकि आपको कभी अंदाज़ा न लगाना पड़े कि आपके कारोबार में क्या चल रहा है।",
-    "cta_primary": "डेमो का अनुरोध करें",
-    "cta_primary_link": "/contact",
-    "cta_secondary": "फ़ीचर्स देखें",
-    "cta_secondary_link": "#features"
+    "cta_primary": "डेमो सेशन बुक करें",
+    "cta_primary_link": "/contact/#contact-meeting",
+    "cta_secondary": "लाइव डेमो देखें",
+    "cta_secondary_link": "https://zyrin-demo.baseetstudio.com/"
   },
   "features": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "label": "डेमो",
-      "url": "demo/",
+      "url": "https://zyrin-demo.baseetstudio.com/",
       "i18nKey": "project_nav_demo"
     },
     {

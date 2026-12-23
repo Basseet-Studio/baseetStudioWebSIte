@@ -55,6 +55,7 @@ export function getStaticPaths() {
     items.forEach((item, idx) => {
       // url === '' is the project root (Home); url like "features/" is a subpage.
       if (!item.url) return
+      if (/^https?:\/\//i.test(item.url)) return
       const page = item.url.replace(/\/$/, '')
       if (!page) return
       if (staticOverrides.has(`${project.slug}:${page}`)) return
@@ -101,11 +102,15 @@ const liveDemoHref = project.platforms?.find((p) => p.link && p.link !== '#')?.l
 
 // Sibling subpage URLs, used for prev/next navigation at the bottom.
 const projectRoot = localizeHref(lang, `/projects/${project.slug}/`).replace(/\/$/, '')
+function siblingHref(url: string): string {
+  if (/^https?:\/\//i.test(url)) return url
+  return `${projectRoot}/${url.replace(/\/$/, '')}/`
+}
 const prev = siblings[siblings.length - 1]
-  ? { label: siblings[siblings.length - 1].label, url: `${projectRoot}/${siblings[siblings.length - 1].url.replace(/\/$/, '')}/` }
+  ? { label: siblings[siblings.length - 1].label, url: siblingHref(siblings[siblings.length - 1].url) }
   : null
 const next = siblings[0]
-  ? { label: siblings[0].label, url: `${projectRoot}/${siblings[0].url.replace(/\/$/, '')}/` }
+  ? { label: siblings[0].label, url: siblingHref(siblings[0].url) }
   : null
 ---
 

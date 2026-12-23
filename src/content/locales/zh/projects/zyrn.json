@@ -23,10 +23,10 @@
   "hero": {
     "title": "卖得更聪明。离顾客更近。长大，但不混乱。",
     "subtitle": "一套带品牌的线上商店系统，覆盖实物、数字商品和订阅——带实时的顾客更新、清楚的数字，以及自动化，让你不用猜生意里正在发生什么。",
-    "cta_primary": "预约演示",
-    "cta_primary_link": "/contact",
-    "cta_secondary": "查看功能",
-    "cta_secondary_link": "#features"
+    "cta_primary": "预约演示会议",
+    "cta_primary_link": "/contact/#contact-meeting",
+    "cta_secondary": "查看在线演示",
+    "cta_secondary_link": "https://zyrin-demo.baseetstudio.com/"
   },
   "features": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "label": "演示",
-      "url": "demo/",
+      "url": "https://zyrin-demo.baseetstudio.com/",
       "i18nKey": "project_nav_demo"
     },
     {

@@ -23,10 +23,10 @@
   "hero": {
     "title": "بِع بذكاء. ابقَ قريباً من عملائك. انمُ دون فوضى.",
     "subtitle": "نظام متجر إلكتروني بعلامتك التجارية للمنتجات المادية والرقمية والاشتراكات — مع تحديثات مباشرة للعملاء، وأرقام واضحة، وأتمتة تُغنيك عن تخمين ما يجري في نشاطك.",
-    "cta_primary": "اطلب عرضاً تجريبياً",
-    "cta_primary_link": "/contact",
-    "cta_secondary": "استعرض الميزات",
-    "cta_secondary_link": "#features"
+    "cta_primary": "احجز جلسة عرض تجريبي",
+    "cta_primary_link": "/contact/#contact-meeting",
+    "cta_secondary": "شاهد العرض المباشر",
+    "cta_secondary_link": "https://zyrin-demo.baseetstudio.com/"
   },
   "features": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "label": "عرض تجريبي",
-      "url": "demo/",
+      "url": "https://zyrin-demo.baseetstudio.com/",
       "i18nKey": "project_nav_demo"
     },
     {

@@ -23,10 +23,10 @@
   "hero": {
     "title": "Sell smarter. Stay close to your customers. Grow without the chaos.",
     "subtitle": "A branded online store system for physical products, digital products, and subscriptions — with live customer updates, clear numbers, and automations so you never have to guess what’s happening in your business.",
-    "cta_primary": "Request a demo",
-    "cta_primary_link": "/contact",
-    "cta_secondary": "View features",
-    "cta_secondary_link": "#features"
+    "cta_primary": "Book a demo session",
+    "cta_primary_link": "/contact/#contact-meeting",
+    "cta_secondary": "View live demo",
+    "cta_secondary_link": "https://zyrin-demo.baseetstudio.com/"
   },
   "features": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "label": "Demo",
-      "url": "demo/",
+      "url": "https://zyrin-demo.baseetstudio.com/",
       "i18nKey": "project_nav_demo"
     },
     {

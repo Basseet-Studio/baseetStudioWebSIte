@@ -25,6 +25,22 @@ const project = getProject(slug, lang)
 if (!project) return Astro.redirect(localizeHref(lang, '/404'))
 const linkedClients = getClientsForProject(slug, lang)
 
+function heroHref(link: string | undefined, fallback: string): string {
+  const raw = link || fallback
+  if (/^https?:\/\//i.test(raw) || raw.startsWith('#')) return raw
+  const hashIndex = raw.indexOf('#')
+  const path = hashIndex === -1 ? raw : raw.slice(0, hashIndex)
+  const hash = hashIndex === -1 ? '' : raw.slice(hashIndex)
+  return `${localizeHref(lang, path)}${hash}`
+}
+
+function isExternalHref(href: string): boolean {
+  return /^https?:\/\//i.test(href)
+}
+
+const primaryHref = heroHref(project.hero.cta_primary_link, '/contact/#contact-meeting')
+const secondaryHref = heroHref(project.hero.cta_secondary_link, '#features')
+
 const sellModes = [
   { label: 'Physical products', value: 'Catalog' },
   { label: 'Digital downloads', value: 'Instant' },
@@ -119,16 +135,20 @@ const packages = [
 
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;" data-animate="fade-up">
         {project.hero.cta_primary && (
-          <a href={project.hero.cta_primary_link || '/contact/'}
+          <a href={primaryHref}
             class="cta-btn--primary"
-            style={`background:var(--color-primary);`}>
+            style={`background:var(--color-primary);`}
+            target={isExternalHref(primaryHref) ? '_blank' : undefined}
+            rel={isExternalHref(primaryHref) ? 'noopener noreferrer' : undefined}>
             {project.hero.cta_primary}
           </a>
         )}
         {project.hero.cta_secondary && (
-          <a href={project.hero.cta_secondary_link || '#features'}
+          <a href={secondaryHref}
             class="cta-btn--secondary"
-            style={`border-color:color-mix(in srgb, ${project.color} 25%, transparent);`}>
+            style={`border-color:color-mix(in srgb, ${project.color} 25%, transparent);`}
+            target={isExternalHref(secondaryHref) ? '_blank' : undefined}
+            rel={isExternalHref(secondaryHref) ? 'noopener noreferrer' : undefined}>
             {project.hero.cta_secondary}
           </a>
         )}

@@ -23,10 +23,10 @@
   "hero": {
     "title": "سمجھ داری سے بیچیں۔ کسٹمرز کے قریب رہیں۔ افراتفری کے بغیر آگے بڑھیں۔",
     "subtitle": "فزیکل پروڈکٹس، ڈیجیٹل پروڈکٹس اور سبسکرپشنز کے لیے آپ کے برانڈ والا آن لائن اسٹور سسٹم — کسٹمرز کے لیے لائیو اپ ڈیٹس، واضح اعداد و شمار اور آٹومیشنز کے ساتھ، تاکہ آپ کو کبھی اندازہ نہ لگانا پڑے کہ آپ کے کاروبار میں کیا ہو رہا ہے۔",
-    "cta_primary": "ڈیمو کی درخواست کریں",
-    "cta_primary_link": "/contact",
-    "cta_secondary": "فیچرز دیکھیں",
-    "cta_secondary_link": "#features"
+    "cta_primary": "ڈیمو سیشن بک کریں",
+    "cta_primary_link": "/contact/#contact-meeting",
+    "cta_secondary": "لائیو ڈیمو دیکھیں",
+    "cta_secondary_link": "https://zyrin-demo.baseetstudio.com/"
   },
   "features": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "label": "ڈیمو",
-      "url": "demo/",
+      "url": "https://zyrin-demo.baseetstudio.com/",
       "i18nKey": "project_nav_demo"
     },
     {

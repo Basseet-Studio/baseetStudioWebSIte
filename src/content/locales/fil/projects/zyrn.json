@@ -23,10 +23,10 @@
   "hero": {
     "title": "Magbenta nang mas matalino. Manatiling malapit sa customer. Lumago nang walang gulo.",
     "subtitle": "Isang branded na online store system para sa mga pisikal na produkto, digital na produkto, at subscription — na may live na update para sa customer, malinaw na mga numero, at automation para hindi na ninyo kailangang hulaan ang nangyayari sa inyong negosyo.",
-    "cta_primary": "Humingi ng demo",
-    "cta_primary_link": "/contact",
-    "cta_secondary": "Tingnan ang mga feature",
-    "cta_secondary_link": "#features"
+    "cta_primary": "Mag-book ng demo session",
+    "cta_primary_link": "/contact/#contact-meeting",
+    "cta_secondary": "Tingnan ang live na demo",
+    "cta_secondary_link": "https://zyrin-demo.baseetstudio.com/"
   },
   "features": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "label": "Demo",
-      "url": "demo/",
+      "url": "https://zyrin-demo.baseetstudio.com/",
       "i18nKey": "project_nav_demo"
     },
     {

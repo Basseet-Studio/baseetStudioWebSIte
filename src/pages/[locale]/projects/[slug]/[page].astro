@@ -17,6 +17,7 @@ export function getStaticPaths() {
       const items = project.navItems || []
       items.forEach((item, idx) => {
         if (!item.url) return
+        if (/^https?:\/\//i.test(item.url)) return
         const page = item.url.replace(/\/$/, '')
         if (!page) return
         paths.push({

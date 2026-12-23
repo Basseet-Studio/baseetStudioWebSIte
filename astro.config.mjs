@@ -50,5 +50,13 @@ export default defineConfig({
     '/projects/deshikitchen/features': '/projects/ordelo/features/',
     '/projects/deshikitchen/demo': '/projects/ordelo/demo/',
     '/projects/deshikitchen/terms': '/projects/ordelo/terms/',
+    '/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
+    '/ar/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
+    '/ur/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
+    '/hi/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
+    '/fil/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
+    '/ms/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
+    '/ta/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
+    '/zh/projects/zyrn/demo': 'https://zyrin-demo.baseetstudio.com/',
   },
 })
