@@ -51,6 +51,7 @@
     "ordelo": { "ios": "#", "android": "#", "web": "https://deshikitchen.com" },
     "moneybox": { "ios": "#", "android": "https://drive.google.com/drive/folders/1_8MswXC-JxPEFU_0-fmeXal_hK7yKs9C?usp=sharing", "web": "#" },
     "numu": { "ios": "https://testflight.apple.com/join/wgRQGpw8", "android": "https://drive.google.com/drive/folders/1_8MswXC-JxPEFU_0-fmeXal_hK7yKs9C?usp=sharing", "web": "#" },
+    "zyrn": { "ios": "#", "android": "#", "web": "https://zyrin-demo.baseetstudio.com/" },
     "matrix": { "ios": "#", "android": "#", "web": "#" },
     "photorestore-ai": { "ios": "#", "android": "#", "web": "#" },
     "medical-education-app": { "ios": "#", "android": "https://drive.google.com/drive/folders/1_8MswXC-JxPEFU_0-fmeXal_hK7yKs9C?usp=sharing", "web": "#" },

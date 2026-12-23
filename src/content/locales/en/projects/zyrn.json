@@ -17,7 +17,9 @@
   "brandName": "Zyrn",
   "bgEffect": "none",
   "bgFallbackGradient": "linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 40%, #FBCFE8 100%)",
-  "clientIds": ["little-hands-lab"],
+  "clientIds": [
+    "little-hands-lab"
+  ],
   "hero": {
     "title": "Sell smarter. Stay close to your customers. Grow without the chaos.",
     "subtitle": "A branded online store system for physical products, digital products, and subscriptions — with live customer updates, clear numbers, and automations so you never have to guess what’s happening in your business.",
@@ -73,7 +75,7 @@
       "name": "Web",
       "icon": "fas fa-globe",
       "version": "Branded storefront + admin",
-      "link": "#"
+      "link": "https://zyrin-demo.baseetstudio.com/"
     }
   ],
   "tech": [
@@ -149,5 +151,14 @@
       "question": "How do I know what to sell next?",
       "answer": "Statistics. Bestsellers. Customer behavior. Cart and promotion views. No guessing — open the dashboard and decide."
     }
-  ]
+  ],
+  "galleryType": "web",
+  "screenshots": [
+    "/images/projects/zyrn/1.png",
+    "/images/projects/zyrn/2.png",
+    "/images/projects/zyrn/3.png"
+  ],
+  "links": {
+    "web": "https://zyrin-demo.baseetstudio.com/"
+  }
 }

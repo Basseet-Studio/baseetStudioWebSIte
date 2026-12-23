@@ -15,7 +15,7 @@
       }
     ],
     "indexTier": "flagship",
-    "previewImage": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2000&q=80",
+    "previewImage": "/images/projects/zyrn/1.png",
     "previewVideo": null
   },
   {
@@ -132,7 +132,7 @@
       }
     ],
     "indexTier": "more",
-    "previewImage": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&q=80",
+    "previewImage": "/images/projects/moneybox/1.png",
     "previewVideo": null,
     "previewInteractive": "moneybox"
   },

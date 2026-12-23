@@ -71,17 +71,50 @@
       "link": "https://drive.google.com/drive/folders/1_8MswXC-JxPEFU_0-fmeXal_hK7yKs9C?usp=sharing"
     }
   ],
-  "tech": ["Flutter", "Dart", "SQLite", "Riverpod"],
+  "tech": [
+    "Flutter",
+    "Dart",
+    "SQLite",
+    "Riverpod"
+  ],
   "navItems": [
-    { "label": "الرئيسية", "url": "", "i18nKey": "project_nav_home" },
-    { "label": "الميزات", "url": "features/", "i18nKey": "project_nav_features" },
-    { "label": "تحميل", "url": "download/", "i18nKey": "project_nav_download" },
-    { "label": "الشروط", "url": "terms/", "i18nKey": "project_nav_terms" },
-    { "label": "الخصوصية", "url": "privacy/", "i18nKey": "project_nav_privacy" }
+    {
+      "label": "الرئيسية",
+      "url": "",
+      "i18nKey": "project_nav_home"
+    },
+    {
+      "label": "الميزات",
+      "url": "features/",
+      "i18nKey": "project_nav_features"
+    },
+    {
+      "label": "تحميل",
+      "url": "download/",
+      "i18nKey": "project_nav_download"
+    },
+    {
+      "label": "الشروط",
+      "url": "terms/",
+      "i18nKey": "project_nav_terms"
+    },
+    {
+      "label": "الخصوصية",
+      "url": "privacy/",
+      "i18nKey": "project_nav_privacy"
+    }
   ],
   "navMetaItems": [
-    { "label": "أعمالنا", "url": "/projects/", "i18nKey": "nav_work" },
-    { "label": "تواصل", "url": "/contact/", "i18nKey": "nav_contact" }
+    {
+      "label": "أعمالنا",
+      "url": "/projects/",
+      "i18nKey": "nav_work"
+    },
+    {
+      "label": "تواصل",
+      "url": "/contact/",
+      "i18nKey": "nav_contact"
+    }
   ],
   "faq": [
     {
@@ -99,5 +132,14 @@
   ],
   "links": {
     "android": "https://drive.google.com/drive/folders/1_8MswXC-JxPEFU_0-fmeXal_hK7yKs9C?usp=sharing"
-  }
+  },
+  "galleryType": "mobile",
+  "screenshots": [
+    "/images/projects/moneybox/1.png",
+    "/images/projects/moneybox/2.png",
+    "/images/projects/moneybox/3.png",
+    "/images/projects/moneybox/4.png",
+    "/images/projects/moneybox/5.png",
+    "/images/projects/moneybox/6.png"
+  ]
 }

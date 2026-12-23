@@ -109,29 +109,6 @@
       "status": "Coming Soon"
     },
     {
-      "name": "Matrix",
-      "slug": "matrix",
-      "type": "branded",
-      "tagline": "Matalinong data, abot-kamay",
-      "description": "Isang pinag-isang data intelligence platform na may real-time analytics, automated workflows, at predictive insights para sa mga modernong team.",
-      "iconClass": "fas fa-database",
-      "platforms": [
-        {
-          "name": "Web",
-          "icon": "fas fa-globe"
-        }
-      ],
-      "features": [
-        "Real-time na analytics",
-        "Automated na ETL pipeline",
-        "Custom na dashboard",
-        "Predictive na insight"
-      ],
-      "color": "#0891B2",
-      "gradient": "linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)",
-      "status": "Coming Soon"
-    },
-    {
       "name": "Invexo",
       "slug": "invexo",
       "type": "branded",
@@ -277,6 +254,29 @@
       ],
       "color": "#0A6E74",
       "gradient": "linear-gradient(135deg, #0A6E74 0%, #14B8A6 100%)",
+      "status": "Ready to Deliver"
+    },
+    {
+      "name": "Zyrn",
+      "slug": "zyrn",
+      "type": "branded",
+      "tagline": "Ang inyong tindahan. Ang inyong brand. Ang inyong mga customer — naaabisuhan agad.",
+      "description": "Isang branded na online store system para sa mga pisikal na produkto, digital na produkto, at subscription — na may live na update para sa customer, malinaw na mga numero, at automation para hindi na ninyo kailangang hulaan ang nangyayari sa inyong negosyo.",
+      "iconClass": "fas fa-th-large",
+      "platforms": [
+        {
+          "name": "Web",
+          "icon": "fas fa-globe"
+        }
+      ],
+      "features": [
+        "Sariling branded na storefront",
+        "Magbenta ng kahit ano",
+        "Abiso agad",
+        "Checkout at bayad"
+      ],
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #EC4899 0%, #F9A8D4 100%)",
       "status": "Ready to Deliver"
     }
   ],

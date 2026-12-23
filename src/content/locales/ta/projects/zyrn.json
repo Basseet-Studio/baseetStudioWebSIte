@@ -75,7 +75,7 @@
       "name": "Web",
       "icon": "fas fa-globe",
       "version": "வணிகக்குறி கடைமுகம் + நிர்வாகம்",
-      "link": "#"
+      "link": "https://zyrin-demo.baseetstudio.com/"
     }
   ],
   "tech": [
@@ -151,5 +151,14 @@
       "question": "அடுத்து என்ன விற்பது என்று எப்படித் தெரியும்?",
       "answer": "புள்ளிவிவரம். அதிகம் விற்பவை. வாடிக்கையாளர் நடத்தை. வண்டி மற்றும் விளம்பரக் காட்சிகள். ஊகம் இல்லை — பலகையைத் திறந்து முடிவு செய்யுங்கள்."
     }
-  ]
+  ],
+  "galleryType": "web",
+  "screenshots": [
+    "/images/projects/zyrn/1.png",
+    "/images/projects/zyrn/2.png",
+    "/images/projects/zyrn/3.png"
+  ],
+  "links": {
+    "web": "https://zyrin-demo.baseetstudio.com/"
+  }
 }

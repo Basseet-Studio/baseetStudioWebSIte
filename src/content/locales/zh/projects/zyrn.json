@@ -17,7 +17,9 @@
   "brandName": "Zyrn",
   "bgEffect": "none",
   "bgFallbackGradient": "linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 40%, #FBCFE8 100%)",
-  "clientIds": ["little-hands-lab"],
+  "clientIds": [
+    "little-hands-lab"
+  ],
   "hero": {
     "title": "卖得更聪明。离顾客更近。长大，但不混乱。",
     "subtitle": "一套带品牌的线上商店系统，覆盖实物、数字商品和订阅——带实时的顾客更新、清楚的数字，以及自动化，让你不用猜生意里正在发生什么。",
@@ -73,7 +75,7 @@
       "name": "网页",
       "icon": "fas fa-globe",
       "version": "品牌店面 + 管理后台",
-      "link": "#"
+      "link": "https://zyrin-demo.baseetstudio.com/"
     }
   ],
   "tech": [
@@ -149,5 +151,14 @@
       "question": "我怎么知道下一步该卖什么？",
       "answer": "统计。畅销品。顾客行为。购物车和促销视图。不用猜——打开仪表盘，做决定。"
     }
-  ]
+  ],
+  "galleryType": "web",
+  "screenshots": [
+    "/images/projects/zyrn/1.png",
+    "/images/projects/zyrn/2.png",
+    "/images/projects/zyrn/3.png"
+  ],
+  "links": {
+    "web": "https://zyrin-demo.baseetstudio.com/"
+  }
 }

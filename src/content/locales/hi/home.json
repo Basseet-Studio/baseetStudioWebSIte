@@ -109,29 +109,6 @@
       "status": "Coming Soon"
     },
     {
-      "name": "Matrix",
-      "slug": "matrix",
-      "type": "branded",
-      "tagline": "समझदार डेटा, एक टैप पर",
-      "description": "एक एकीकृत डेटा इंटेलिजेंस प्लेटफ़ॉर्म, जो आज की टीमों को रियल-टाइम एनालिटिक्स, ऑटोमेटेड वर्कफ़्लो और आगे का अनुमान देने वाली जानकारी देता है।",
-      "iconClass": "fas fa-database",
-      "platforms": [
-        {
-          "name": "Web",
-          "icon": "fas fa-globe"
-        }
-      ],
-      "features": [
-        "रियल-टाइम एनालिटिक्स",
-        "ऑटोमेटेड ETL पाइपलाइन",
-        "कस्टम डैशबोर्ड",
-        "भविष्य का अनुमान"
-      ],
-      "color": "#0891B2",
-      "gradient": "linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)",
-      "status": "Coming Soon"
-    },
-    {
       "name": "Invexo",
       "slug": "invexo",
       "type": "branded",
@@ -277,6 +254,29 @@
       ],
       "color": "#0A6E74",
       "gradient": "linear-gradient(135deg, #0A6E74 0%, #14B8A6 100%)",
+      "status": "Ready to Deliver"
+    },
+    {
+      "name": "Zyrn",
+      "slug": "zyrn",
+      "type": "branded",
+      "tagline": "आपका स्टोर। आपका ब्रांड। आपके ग्राहक — जिन्हें उसी पल सूचना मिलती है।",
+      "description": "फ़िज़िकल प्रोडक्ट, डिजिटल प्रोडक्ट और सब्सक्रिप्शन के लिए अपने ब्रांड वाला ऑनलाइन स्टोर सिस्टम — ग्राहकों को लाइव अपडेट, साफ़ आँकड़े और ऑटोमेशन के साथ, ताकि आपको कभी अंदाज़ा न लगाना पड़े कि आपके कारोबार में क्या चल रहा है।",
+      "iconClass": "fas fa-th-large",
+      "platforms": [
+        {
+          "name": "Web",
+          "icon": "fas fa-globe"
+        }
+      ],
+      "features": [
+        "अपने ब्रांड वाला स्टोरफ़्रंट",
+        "कुछ भी बेचें",
+        "उसी पल सूचना",
+        "चेकआउट और भुगतान"
+      ],
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #EC4899 0%, #F9A8D4 100%)",
       "status": "Ready to Deliver"
     }
   ],

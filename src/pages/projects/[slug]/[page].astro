@@ -96,6 +96,8 @@ const hasFeatures = !!project.features && project.features.length > 0
 const hasFaq = !!project.faq && project.faq.length > 0
 const hasPlatforms = !!project.platforms && project.platforms.length > 0
 const hasTech = !!project.tech && project.tech.length > 0
+const liveDemoHref = project.platforms?.find((p) => p.link && p.link !== '#')?.link
+  || (project.links?.web && project.links.web !== '#' ? project.links.web : undefined)
 
 // Sibling subpage URLs, used for prev/next navigation at the bottom.
 const projectRoot = localizeHref(lang, `/projects/${project.slug}/`).replace(/\/$/, '')
@@ -241,7 +243,7 @@ const next = siblings[0]
             ))}
           </div>
           <div class="subpage-demo-cta" data-animate="fade-up">
-            <a href={localizeHref(lang, '/contact/')} class="subpage-btn subpage-btn--primary" style={`background:var(--color-primary);`}>
+            <a href={page === 'demo' && liveDemoHref ? liveDemoHref : localizeHref(lang, '/contact/')} class="subpage-btn subpage-btn--primary" style={`background:var(--color-primary);`}>
               {page === 'download' ? 'Join the waitlist' : 'Request a demo'}
             </a>
           </div>

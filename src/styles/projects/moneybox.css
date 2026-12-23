@@ -48,6 +48,23 @@
 
 .moneybox-hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
 
+.moneybox-hero__visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.moneybox-hero__screen {
+  display: block;
+  width: min(280px, 100%);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 22px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-elevated);
+}
+
 .moneybox-hero__card {
   position: relative;
   padding: 2rem;

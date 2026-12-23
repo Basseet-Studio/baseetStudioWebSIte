@@ -27,9 +27,10 @@ const pillars = [
   { title: 'Islamic', desc: 'Prayer, fasting, and nafila tracking.', mediaLabel: 'Islamic module demo', span: '' },
 ]
 
-const heroShots = (project.screenshots || []).slice(0, 2).map((src) => screenshotSrc(project.slug, src))
-// Pillar cards use real screens (after the two in the hero) instead of empty placeholders.
-const pillarShots = (project.screenshots || []).slice(2, 5).map((src) => screenshotSrc(project.slug, src))
+const shots = (project.screenshots || []).map((src) => screenshotSrc(project.slug, src))
+const heroShot = shots[0]
+// Pillar cards: habits, health hub, prayers.
+const pillarShots = [shots[3], shots[1], shots[2]]
 
 const stackCards = [
   { title: 'Morning habits', desc: '3 of 5 complete' },
@@ -76,9 +77,9 @@ const featureShowcase: FeatureShowcaseItem[] = (project.features || []).map((f) 
           </div>
         </div>
         <div class="numu-hero__visual numu-hero__visual--screens" data-animate="fade-up">
-          {heroShots.map((src, i) => (
-            <img class="numu-hero__screen" src={src} alt={t('project_screenshot_alt', lang, { name: project.name, n: String(i + 1), total: String(project.screenshots?.length ?? heroShots.length) })} width="300" height="640" loading="eager" decoding="async" />
-          ))}
+          {heroShot && (
+            <img class="numu-hero__screen" src={heroShot} alt={t('project_screenshot_alt', lang, { name: project.name, n: '1', total: String(project.screenshots?.length ?? 1) })} width="300" height="640" loading="eager" decoding="async" />
+          )}
         </div>
       </div>
     </section>

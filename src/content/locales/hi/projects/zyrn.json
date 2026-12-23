@@ -17,7 +17,9 @@
   "brandName": "Zyrn",
   "bgEffect": "none",
   "bgFallbackGradient": "linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 40%, #FBCFE8 100%)",
-  "clientIds": ["little-hands-lab"],
+  "clientIds": [
+    "little-hands-lab"
+  ],
   "hero": {
     "title": "समझदारी से बेचें। ग्राहकों के क़रीब रहें। बिना अफ़रा-तफ़री के बढ़ें।",
     "subtitle": "फ़िज़िकल प्रोडक्ट, डिजिटल प्रोडक्ट और सब्सक्रिप्शन के लिए अपने ब्रांड वाला ऑनलाइन स्टोर सिस्टम — ग्राहकों को लाइव अपडेट, साफ़ आँकड़े और ऑटोमेशन के साथ, ताकि आपको कभी अंदाज़ा न लगाना पड़े कि आपके कारोबार में क्या चल रहा है।",
@@ -73,7 +75,7 @@
       "name": "Web",
       "icon": "fas fa-globe",
       "version": "अपने ब्रांड वाला स्टोरफ़्रंट + एडमिन",
-      "link": "#"
+      "link": "https://zyrin-demo.baseetstudio.com/"
     }
   ],
   "tech": [
@@ -149,5 +151,14 @@
       "question": "मुझे कैसे पता चलेगा कि आगे क्या बेचना है?",
       "answer": "आँकड़े। सबसे ज़्यादा बिकने वाले प्रोडक्ट। ग्राहकों का व्यवहार। कार्ट और प्रमोशन के व्यू। कोई अंदाज़ा नहीं — डैशबोर्ड खोलें और फ़ैसला करें।"
     }
-  ]
+  ],
+  "galleryType": "web",
+  "screenshots": [
+    "/images/projects/zyrn/1.png",
+    "/images/projects/zyrn/2.png",
+    "/images/projects/zyrn/3.png"
+  ],
+  "links": {
+    "web": "https://zyrin-demo.baseetstudio.com/"
+  }
 }

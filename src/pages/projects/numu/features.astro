@@ -1,7 +1,7 @@
 ---
 import '../../../styles/projects/numu.css'
 import ProjectLayout from '../../../layouts/Project.astro'
-import FeatureMediaPlaceholder from '../../../components/project/FeatureMediaPlaceholder.astro'
+import FeatureMedia from '../../../components/project/FeatureMedia.astro'
 import Icon from '../../../components/icons/Icon.astro'
 import { getProject } from '../../../lib/projects'
 
@@ -15,36 +15,42 @@ const featureDetails = [
     description: 'Daily, weekly, or custom-frequency habits with streaks, goals linked to habits, tasks with reminders, and a unified My Day view.',
     bullets: ['Habit streaks and scoring', 'Goals linked to habits', 'Tasks and smart reminders', 'My Day unified dashboard'],
     label: 'Habits & Goals screenshot',
+    src: '/images/projects/numu/4.png',
   },
   {
     title: 'Health Tracking',
     description: 'Log water, sleep, weight, and food. Built to extend into workout tracking on the roadmap.',
     bullets: ['Water intake logging', 'Sleep and weight tracking', 'Food logging', 'Workout tracking planned'],
     label: 'Health module screenshot',
+    src: '/images/projects/numu/2.png',
   },
   {
     title: 'Islamic Practice',
     description: 'Prayer tracking with scoring, fasting, and nafila (voluntary) tracking as a first-class module.',
     bullets: ['Prayer tracking with scoring', 'Fasting log', 'Nafila tracking', 'RTL-aware layouts'],
     label: 'Islamic module screenshot',
+    src: '/images/projects/numu/3.png',
   },
   {
     title: 'Local-First & Offline',
     description: 'Your data lives on your device. No account, no internet required, with full backup and restore.',
     bullets: ['No account required', 'Works fully offline', 'SQLite on-device storage', 'Export and restore anytime'],
     label: 'Offline mode screenshot',
+    src: '/images/projects/numu/1.png',
   },
   {
     title: 'No Subscriptions or Trackers',
     description: 'Built on the opposite of the typical habit-app business model. No monthly fee, no ad network.',
     bullets: ['Free forever', 'No in-app purchases', 'No third-party trackers', 'No data resale'],
     label: 'Settings privacy screenshot',
+    src: '/images/projects/numu/6.png',
   },
   {
     title: 'Arabic + English',
     description: 'Multi-language with RTL-aware layouts. Polished UI designed to make daily check-ins feel rewarding.',
     bullets: ['Arabic and English', 'RTL layout support', 'Friendly onboarding', 'Built-in help'],
     label: 'RTL layout screenshot',
+    src: '/images/projects/numu/5.png',
   },
 ]
 ---
@@ -84,7 +90,7 @@ const featureDetails = [
         </ul>
       </div>
       <div class="numu-feature-block__visual">
-        <FeatureMediaPlaceholder variant="mobile" label={feature.label} />
+        <FeatureMedia src={feature.src} variant="mobile" label={feature.label} alt={feature.title} />
       </div>
     </div>
   ))}

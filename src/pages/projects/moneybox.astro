@@ -4,7 +4,10 @@ import ProjectLayout from '../../layouts/Project.astro'
 import ProjectIdentity from '../../components/project/ProjectIdentity.astro'
 import ProjectFAQ from '../../components/project/ProjectFAQ.astro'
 import ProjectFeatureShowcase from '../../components/project/ProjectFeatureShowcase.astro'
+import ProjectGallery from '../../components/project/ProjectGallery.astro'
 import FeatureMedia from '../../components/project/FeatureMedia.astro'
+import { screenshotSrc } from '../../lib/project-brand'
+import { t } from '../../lib/i18n'
 import { getProject } from '../../lib/projects'
 import { slugify } from '../../lib/slugify'
 import linksData from '../../content/data/links.json'
@@ -22,10 +25,13 @@ if (!project) return Astro.redirect(localizeHref(lang, '/404'))
 const links: ProjectLinks = (linksData.projects.moneybox || project.links || {}) as ProjectLinks
 const androidUrl = links.android && links.android !== '#' ? links.android : project.links?.android
 
+const shots = (project.screenshots || []).map((src) => screenshotSrc(project.slug, src))
+const heroShot = shots[0]
+
 const bentoItems = [
-  { title: 'Savings Goals', desc: 'Set targets and watch progress with motivating visual charts.', mediaLabel: 'Savings goals demo', wide: true },
-  { title: 'Expense Tracking', desc: 'Log spending by category and spot patterns early.', mediaLabel: 'Expense logging demo', wide: false },
-  { title: 'Clean Reports', desc: 'Monthly summaries designed for quick mobile check-ins.', mediaLabel: 'Reports demo', wide: false },
+  { title: 'Savings Goals', desc: 'Set targets and watch progress with motivating visual charts.', mediaLabel: 'Savings goals demo', wide: true, shot: shots[1] },
+  { title: 'Expense Tracking', desc: 'Log spending by category and spot patterns early.', mediaLabel: 'Expense logging demo', wide: false, shot: shots[2] },
+  { title: 'Clean Reports', desc: 'Monthly summaries designed for quick mobile check-ins.', mediaLabel: 'Reports demo', wide: false, shot: shots[4] },
 ]
 
 const savingsGoals = [
@@ -72,12 +78,10 @@ const featureShowcase: FeatureShowcaseItem[] = (project.features || []).map((f) 
             </a>
           </div>
         </div>
-        <div class="moneybox-hero__card" data-animate="fade-up">
-          <div class="moneybox-hero__card-label">Emergency fund</div>
-          <div class="moneybox-hero__card-value" style="font-family: var(--font-display);">$3,400</div>
-          <div class="moneybox-hero__card-bar">
-            <div class="moneybox-hero__card-bar-fill"></div>
-          </div>
+        <div class="moneybox-hero__visual" data-animate="fade-up">
+          {heroShot && (
+            <img class="moneybox-hero__screen" src={heroShot} alt={t('project_screenshot_alt', lang, { name: project.name, n: '1', total: String(project.screenshots?.length ?? 1) })} width="300" height="640" loading="eager" decoding="async" />
+          )}
         </div>
       </div>
     </section>
@@ -89,7 +93,7 @@ const featureShowcase: FeatureShowcaseItem[] = (project.features || []).map((f) 
           {bentoItems.map((item) => (
             <div class={`moneybox-bento__card${item.wide ? ' moneybox-bento__card--wide' : ''}`} data-animate="fade-up">
               <div class="moneybox-bento__thumb">
-                <FeatureMedia label={item.mediaLabel} variant="mobile" compact />{/* renders nothing until real media exists */}
+                <FeatureMedia src={item.shot} label={item.mediaLabel} alt={item.title} variant="mobile" compact />
               </div>
               <h3 style="font-family: var(--font-display);">{item.title}</h3>
               <p>{item.desc}</p>
@@ -156,6 +160,10 @@ const featureShowcase: FeatureShowcaseItem[] = (project.features || []).map((f) 
         </div>
       </div>
     </section>
+
+    {project.screenshots && project.screenshots.length > 0 && (
+      <ProjectGallery screenshots={project.screenshots} galleryType={project.galleryType || 'mobile'} projectSlug={project.slug} projectColor={project.color} projectName={project.name} lang={lang} />
+    )}
 
     {project.faq && project.faq.length > 0 && (
       <section class="moneybox-section" id="faq">

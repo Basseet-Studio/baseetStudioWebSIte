@@ -109,29 +109,6 @@
       "status": "Coming Soon"
     },
     {
-      "name": "Matrix",
-      "slug": "matrix",
-      "type": "branded",
-      "tagline": "ذہین ڈیٹا، ایک اشارے پر",
-      "description": "ایک متحد ڈیٹا انٹیلیجنس پلیٹ فارم جو آج کی ٹیموں کو ریئل ٹائم اینالیٹکس، خودکار ورک فلوز اور پیش گوئی پر مبنی بصیرت دیتا ہے۔",
-      "iconClass": "fas fa-database",
-      "platforms": [
-        {
-          "name": "Web",
-          "icon": "fas fa-globe"
-        }
-      ],
-      "features": [
-        "ریئل ٹائم اینالیٹکس",
-        "خودکار ETL پائپ لائنز",
-        "حسبِ ضرورت ڈیش بورڈز",
-        "پیش گوئی پر مبنی بصیرت"
-      ],
-      "color": "#0891B2",
-      "gradient": "linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)",
-      "status": "Coming Soon"
-    },
-    {
       "name": "Invexo",
       "slug": "invexo",
       "type": "branded",
@@ -277,6 +254,29 @@
       ],
       "color": "#0A6E74",
       "gradient": "linear-gradient(135deg, #0A6E74 0%, #14B8A6 100%)",
+      "status": "Ready to Deliver"
+    },
+    {
+      "name": "Zyrn",
+      "slug": "zyrn",
+      "type": "branded",
+      "tagline": "آپ کا اسٹور۔ آپ کا برانڈ۔ آپ کے کسٹمرز — جنہیں فوراً اطلاع ملتی ہے۔",
+      "description": "فزیکل پروڈکٹس، ڈیجیٹل پروڈکٹس اور سبسکرپشنز کے لیے آپ کے برانڈ والا آن لائن اسٹور سسٹم — کسٹمرز کے لیے لائیو اپ ڈیٹس، واضح اعداد و شمار اور آٹومیشنز کے ساتھ، تاکہ آپ کو کبھی اندازہ نہ لگانا پڑے کہ آپ کے کاروبار میں کیا ہو رہا ہے۔",
+      "iconClass": "fas fa-th-large",
+      "platforms": [
+        {
+          "name": "Web",
+          "icon": "fas fa-globe"
+        }
+      ],
+      "features": [
+        "آپ کے برانڈ والا اسٹور فرنٹ",
+        "کچھ بھی بیچیں",
+        "فوراً اطلاع",
+        "چیک آؤٹ اور ادائیگیاں"
+      ],
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #EC4899 0%, #F9A8D4 100%)",
       "status": "Ready to Deliver"
     }
   ],

@@ -132,5 +132,14 @@
   ],
   "links": {
     "android": "https://drive.google.com/drive/folders/1_8MswXC-JxPEFU_0-fmeXal_hK7yKs9C?usp=sharing"
-  }
+  },
+  "galleryType": "mobile",
+  "screenshots": [
+    "/images/projects/moneybox/1.png",
+    "/images/projects/moneybox/2.png",
+    "/images/projects/moneybox/3.png",
+    "/images/projects/moneybox/4.png",
+    "/images/projects/moneybox/5.png",
+    "/images/projects/moneybox/6.png"
+  ]
 }

@@ -109,29 +109,6 @@
       "status": "Coming Soon"
     },
     {
-      "name": "Matrix",
-      "slug": "matrix",
-      "type": "branded",
-      "tagline": "بيانات ذكية، في متناول يدك",
-      "description": "منصة موحّدة لذكاء البيانات، توفّر تحليلات لحظية وسير عمل مؤتمتاً ورؤى تنبؤية للفرق الحديثة.",
-      "iconClass": "fas fa-database",
-      "platforms": [
-        {
-          "name": "Web",
-          "icon": "fas fa-globe"
-        }
-      ],
-      "features": [
-        "تحليلات لحظية",
-        "مسارات ETL مؤتمتة",
-        "لوحات تحكم مخصصة",
-        "رؤى تنبؤية"
-      ],
-      "color": "#0891B2",
-      "gradient": "linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)",
-      "status": "Coming Soon"
-    },
-    {
       "name": "Invexo",
       "slug": "invexo",
       "type": "branded",
@@ -277,6 +254,29 @@
       ],
       "color": "#0A6E74",
       "gradient": "linear-gradient(135deg, #0A6E74 0%, #14B8A6 100%)",
+      "status": "Ready to Deliver"
+    },
+    {
+      "name": "Zyrn",
+      "slug": "zyrn",
+      "type": "branded",
+      "tagline": "متجرك. علامتك. عملاؤك — يصلهم الإشعار فوراً.",
+      "description": "نظام متجر إلكتروني بعلامتك التجارية للمنتجات المادية والرقمية والاشتراكات — مع تحديثات مباشرة للعملاء، وأرقام واضحة، وأتمتة تُغنيك عن تخمين ما يجري في نشاطك.",
+      "iconClass": "fas fa-th-large",
+      "platforms": [
+        {
+          "name": "Web",
+          "icon": "fas fa-globe"
+        }
+      ],
+      "features": [
+        "واجهة متجر بعلامتك",
+        "بِع أي شيء",
+        "إشعار في اللحظة نفسها",
+        "إتمام الطلب والمدفوعات"
+      ],
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #EC4899 0%, #F9A8D4 100%)",
       "status": "Ready to Deliver"
     }
   ],

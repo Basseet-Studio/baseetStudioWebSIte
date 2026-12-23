@@ -109,29 +109,6 @@
       "status": "Coming Soon"
     },
     {
-      "name": "Matrix",
-      "slug": "matrix",
-      "type": "branded",
-      "tagline": "Data pintar, sedia digunakan",
-      "description": "Platform kecerdasan data yang menyatukan analitik masa nyata, aliran kerja automatik, dan pandangan ramalan untuk pasukan moden.",
-      "iconClass": "fas fa-database",
-      "platforms": [
-        {
-          "name": "Web",
-          "icon": "fas fa-globe"
-        }
-      ],
-      "features": [
-        "Analitik masa nyata",
-        "Paip ETL automatik",
-        "Papan pemuka tersuai",
-        "Pandangan ramalan"
-      ],
-      "color": "#0891B2",
-      "gradient": "linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)",
-      "status": "Coming Soon"
-    },
-    {
       "name": "Invexo",
       "slug": "invexo",
       "type": "branded",
@@ -277,6 +254,29 @@
       ],
       "color": "#0A6E74",
       "gradient": "linear-gradient(135deg, #0A6E74 0%, #14B8A6 100%)",
+      "status": "Ready to Deliver"
+    },
+    {
+      "name": "Zyrn",
+      "slug": "zyrn",
+      "type": "branded",
+      "tagline": "Kedai anda. Jenama anda. Pelanggan anda — dimaklumkan serta-merta.",
+      "description": "Sistem kedai dalam talian berjenama untuk produk fizikal, produk digital, dan langganan — dengan kemas kini pelanggan secara langsung, angka yang jelas, dan automasi supaya anda tak perlu teka apa yang berlaku dalam perniagaan anda.",
+      "iconClass": "fas fa-th-large",
+      "platforms": [
+        {
+          "name": "Web",
+          "icon": "fas fa-globe"
+        }
+      ],
+      "features": [
+        "Kedai berjenama",
+        "Jual apa sahaja",
+        "Dimaklumkan serta-merta",
+        "Troli & kaedah bayaran"
+      ],
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #EC4899 0%, #F9A8D4 100%)",
       "status": "Ready to Deliver"
     }
   ],

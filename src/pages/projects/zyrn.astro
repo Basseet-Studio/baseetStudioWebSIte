@@ -10,6 +10,8 @@ import GradientCTA from '../../components/project/GradientCTA.astro'
 import ProjectClients from '../../components/project/ProjectClients.astro'
 import Icon from '../../components/icons/Icon.astro'
 import { resolveIcon } from '../../components/icons/iconMappings'
+import { screenshotSrc } from '../../lib/project-brand'
+import ProjectGallery from '../../components/project/ProjectGallery.astro'
 import { getProject } from '../../lib/projects'
 import { getClientsForProject } from '../../lib/clients'
 import type { Lang } from '../../types'
@@ -132,6 +134,11 @@ const packages = [
         )}
       </div>
     </div>
+    {project.screenshots && project.screenshots[0] && (
+      <figure class="zyrn-hero-shot" data-animate="fade-up">
+        <img src={screenshotSrc(project.slug, project.screenshots[0])} alt={t('project_screenshot_alt', lang, { name: project.name, n: '1', total: String(project.screenshots.length) })} loading="eager" decoding="async" />
+      </figure>
+    )}
   </section>
 
   <section class="zyrn-promise" data-animate="fade-up">
@@ -246,6 +253,10 @@ const packages = [
       ))}
     </div>
   </section>
+
+  {project.screenshots && project.screenshots.length > 0 && (
+    <ProjectGallery screenshots={project.screenshots} galleryType={project.galleryType || 'web'} projectSlug={project.slug} projectColor={project.color} projectName={project.name} lang={lang} />
+  )}
 
   {project.faq && project.faq.length > 0 && (
     <section style="padding:64px 24px;max-width:800px;margin:0 auto;">

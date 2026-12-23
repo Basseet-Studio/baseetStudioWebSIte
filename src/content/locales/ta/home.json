@@ -109,29 +109,6 @@
       "status": "Coming Soon"
     },
     {
-      "name": "Matrix",
-      "slug": "matrix",
-      "type": "branded",
-      "tagline": "புத்திசாலித் தரவு, கையெட்டில்",
-      "description": "நேரடிப் பகுப்பாய்வு, தானியக்கப் பணிப்பாய்வுகள், முன்கணிப்பு நுண்ணறிவுகளை நவீன குழுக்களுக்கு வழங்கும் ஒரே தரவு நுண்ணறிவுத் தளம்.",
-      "iconClass": "fas fa-database",
-      "platforms": [
-        {
-          "name": "Web",
-          "icon": "fas fa-globe"
-        }
-      ],
-      "features": [
-        "நேரடிப் பகுப்பாய்வு",
-        "தானியக்க ETL குழாய்கள்",
-        "தனிப்பயன் கட்டுப்பாட்டுப் பலகைகள்",
-        "முன்கணிப்பு நுண்ணறிவுகள்"
-      ],
-      "color": "#0891B2",
-      "gradient": "linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)",
-      "status": "Coming Soon"
-    },
-    {
       "name": "Invexo",
       "slug": "invexo",
       "type": "branded",
@@ -277,6 +254,29 @@
       ],
       "color": "#0A6E74",
       "gradient": "linear-gradient(135deg, #0A6E74 0%, #14B8A6 100%)",
+      "status": "Ready to Deliver"
+    },
+    {
+      "name": "Zyrn",
+      "slug": "zyrn",
+      "type": "branded",
+      "tagline": "உங்கள் கடை. உங்கள் வணிகக்குறி. உங்கள் வாடிக்கையாளர்கள் — அந்த இடத்திலேயே அறிவிப்பு.",
+      "description": "பொருள் தயாரிப்புகள், இலக்கமுறை தயாரிப்புகள், சந்தாக்களுக்கான வணிகக்குறி இணையக் கடை அமைப்பு — நேரடி வாடிக்கையாளர் புதுப்பிப்புகள், தெளிவான எண்கள், உங்கள் வணிகத்தில் என்ன நடக்கிறது என்று ஊகிக்க வேண்டாம் என்று தானியக்கங்கள்.",
+      "iconClass": "fas fa-th-large",
+      "platforms": [
+        {
+          "name": "Web",
+          "icon": "fas fa-globe"
+        }
+      ],
+      "features": [
+        "வணிகக்குறி கடைமுகம்",
+        "எதையும் விடுங்கள்",
+        "அந்த இடத்திலேயே அறிவிப்பு",
+        "செலுத்துகை & கட்டணங்கள்"
+      ],
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #EC4899 0%, #F9A8D4 100%)",
       "status": "Ready to Deliver"
     }
   ],

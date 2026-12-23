@@ -17,7 +17,9 @@
   "brandName": "Zyrn",
   "bgEffect": "none",
   "bgFallbackGradient": "linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 40%, #FBCFE8 100%)",
-  "clientIds": ["little-hands-lab"],
+  "clientIds": [
+    "little-hands-lab"
+  ],
   "hero": {
     "title": "Magbenta nang mas matalino. Manatiling malapit sa customer. Lumago nang walang gulo.",
     "subtitle": "Isang branded na online store system para sa mga pisikal na produkto, digital na produkto, at subscription — na may live na update para sa customer, malinaw na mga numero, at automation para hindi na ninyo kailangang hulaan ang nangyayari sa inyong negosyo.",
@@ -73,7 +75,7 @@
       "name": "Web",
       "icon": "fas fa-globe",
       "version": "Branded na storefront + admin",
-      "link": "#"
+      "link": "https://zyrin-demo.baseetstudio.com/"
     }
   ],
   "tech": [
@@ -149,5 +151,14 @@
       "question": "Paano ko malalaman kung ano ang susunod kong ibebenta?",
       "answer": "Statistics. Mga bestseller. Gawi ng customer. View ng cart at promo. Walang hula — buksan ang dashboard at magpasya."
     }
-  ]
+  ],
+  "galleryType": "web",
+  "screenshots": [
+    "/images/projects/zyrn/1.png",
+    "/images/projects/zyrn/2.png",
+    "/images/projects/zyrn/3.png"
+  ],
+  "links": {
+    "web": "https://zyrin-demo.baseetstudio.com/"
+  }
 }

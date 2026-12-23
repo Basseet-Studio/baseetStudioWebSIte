@@ -109,29 +109,6 @@
       "status": "Coming Soon"
     },
     {
-      "name": "Matrix",
-      "slug": "matrix",
-      "type": "branded",
-      "tagline": "聪明的数据，随取随用",
-      "description": "统一的数据智能平台，为现代团队提供实时分析、自动化工作流和预测洞察。",
-      "iconClass": "fas fa-database",
-      "platforms": [
-        {
-          "name": "网页",
-          "icon": "fas fa-globe"
-        }
-      ],
-      "features": [
-        "实时分析",
-        "自动化数据管道",
-        "定制仪表盘",
-        "预测洞察"
-      ],
-      "color": "#0891B2",
-      "gradient": "linear-gradient(135deg, #0891B2 0%, #22D3EE 100%)",
-      "status": "Coming Soon"
-    },
-    {
       "name": "Invexo",
       "slug": "invexo",
       "type": "branded",
@@ -277,6 +254,29 @@
       ],
       "color": "#0A6E74",
       "gradient": "linear-gradient(135deg, #0A6E74 0%, #14B8A6 100%)",
+      "status": "Ready to Deliver"
+    },
+    {
+      "name": "Zyrn",
+      "slug": "zyrn",
+      "type": "branded",
+      "tagline": "你的店。你的品牌。你的顾客——变化发生的当下就收到通知。",
+      "description": "一套带品牌的线上商店系统，覆盖实物、数字商品和订阅——带实时的顾客更新、清楚的数字，以及自动化，让你不用猜生意里正在发生什么。",
+      "iconClass": "fas fa-th-large",
+      "platforms": [
+        {
+          "name": "网页",
+          "icon": "fas fa-globe"
+        }
+      ],
+      "features": [
+        "带品牌的店面",
+        "什么都能卖",
+        "当下就通知",
+        "结账与支付"
+      ],
+      "color": "#EC4899",
+      "gradient": "linear-gradient(135deg, #EC4899 0%, #F9A8D4 100%)",
       "status": "Ready to Deliver"
     }
   ],

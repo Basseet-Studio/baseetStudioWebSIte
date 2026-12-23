@@ -1,7 +1,7 @@
 ---
 import '../../../styles/projects/moneybox.css'
 import ProjectLayout from '../../../layouts/Project.astro'
-import FeatureMediaPlaceholder from '../../../components/project/FeatureMediaPlaceholder.astro'
+import FeatureMedia from '../../../components/project/FeatureMedia.astro'
 import Icon from '../../../components/icons/Icon.astro'
 import { getProject } from '../../../lib/projects'
 
@@ -16,13 +16,15 @@ const featureDetails = [
     bullets: ['Custom goal targets', 'Progress rings and bars', 'Deadline reminders', 'Celebrate milestones'],
     label: 'Savings goal screenshot',
     variant: 'mobile' as const,
+    src: '/images/projects/moneybox/2.png',
   },
   {
     title: 'Expense Tracking',
     description: 'Log spending by category, spot patterns early, and keep daily habits honest without spreadsheets.',
     bullets: ['Quick expense entry', 'Category tagging', 'Daily and weekly views', 'Spending patterns'],
-    label: 'Expense log GIF',
-    variant: 'gif' as const,
+    label: 'Expense log screenshot',
+    variant: 'mobile' as const,
+    src: '/images/projects/moneybox/3.png',
   },
   {
     title: 'Budget Overview',
@@ -30,20 +32,23 @@ const featureDetails = [
     bullets: ['Income tracking', 'Budget vs actual', 'Category limits', 'Month-over-month view'],
     label: 'Budget overview screenshot',
     variant: 'mobile' as const,
+    src: '/images/projects/moneybox/1.png',
   },
   {
     title: 'Clean Reporting',
     description: 'Trend views and category breakdowns designed for quick check-ins — not end-of-month archaeology.',
     bullets: ['Monthly summaries', 'Category pie charts', 'Trend lines', 'Export-ready views'],
     label: 'Reports chart screenshot',
-    variant: 'desktop' as const,
+    variant: 'mobile' as const,
+    src: '/images/projects/moneybox/5.png',
   },
   {
     title: 'Daily Reminders',
     description: 'Gentle nudges to log expenses and review goals so the app works with your routine.',
     bullets: ['Custom reminder times', 'Goal check-in prompts', 'Weekly review nudges', 'Quiet hours'],
-    label: 'Reminders screenshot',
+    label: 'Accounts screenshot',
     variant: 'mobile' as const,
+    src: '/images/projects/moneybox/4.png',
   },
   {
     title: 'Private by Design',
@@ -51,6 +56,7 @@ const featureDetails = [
     bullets: ['On-device storage', 'No bank linking required', 'No ads', 'No data resale'],
     label: 'Privacy settings screenshot',
     variant: 'mobile' as const,
+    src: '/images/projects/moneybox/6.png',
   },
 ]
 ---
@@ -90,7 +96,7 @@ const featureDetails = [
         </ul>
       </div>
       <div class="moneybox-feature-block__visual">
-        <FeatureMediaPlaceholder variant={feature.variant} label={feature.label} />
+        <FeatureMedia src={feature.src} variant={feature.variant} label={feature.label} alt={feature.title} />
       </div>
     </div>
   ))}

@@ -91,8 +91,6 @@
 @media (max-width: 1024px) { .numu-bento { grid-template-columns: repeat(2, 1fr); } .numu-bento--pillars { grid-template-columns: 1fr; } .numu-bento__card, .numu-bento__card--wide { grid-column: span 1; } .numu-bento__card--tall { grid-row: span 1; } .numu-feature-block { grid-template-columns: 1fr; } .numu-feature-block--reverse .numu-feature-block__visual { order: 0; } }
 @media (max-width: 640px) { .numu-bento { grid-template-columns: 1fr; } .numu-download-grid { grid-template-columns: 1fr; } }
 
-/* Real product screens in the hero (replaces the gradient "phone" placeholder). */
-.numu-hero__visual--screens { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; max-width: 480px; justify-self: center; }
-.numu-hero__screen { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--border-soft); background: var(--bg-elevated); }
-.numu-hero__screen:nth-child(2) { transform: translateY(28px); }
-@media (max-width: 640px) { .numu-hero__screen:nth-child(2) { transform: none; } }
+/* Real product home screen, centered in the hero visual column. */
+.numu-hero__visual--screens { display: flex; justify-content: center; align-items: center; justify-self: center; width: 100%; }
+.numu-hero__screen { display: block; width: min(280px, 100%); height: auto; margin-inline: auto; border-radius: 22px; border: 1px solid var(--border-soft); background: var(--bg-elevated); }

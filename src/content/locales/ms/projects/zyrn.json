@@ -17,7 +17,9 @@
   "brandName": "Zyrn",
   "bgEffect": "none",
   "bgFallbackGradient": "linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 40%, #FBCFE8 100%)",
-  "clientIds": ["little-hands-lab"],
+  "clientIds": [
+    "little-hands-lab"
+  ],
   "hero": {
     "title": "Jual dengan lebih bijak. Kekal rapat dengan pelanggan. Berkembang tanpa huru-hara.",
     "subtitle": "Sistem kedai dalam talian berjenama untuk produk fizikal, produk digital, dan langganan — dengan kemas kini pelanggan secara langsung, angka yang jelas, dan automasi supaya anda tak perlu teka apa yang berlaku dalam perniagaan anda.",
@@ -73,7 +75,7 @@
       "name": "Web",
       "icon": "fas fa-globe",
       "version": "Kedai berjenama + pentadbir",
-      "link": "#"
+      "link": "https://zyrin-demo.baseetstudio.com/"
     }
   ],
   "tech": [
@@ -149,5 +151,14 @@
       "question": "Bagaimana saya tahu apa yang patut dijual seterusnya?",
       "answer": "Statistik. Produk terlaris. Tingkah laku pelanggan. Paparan troli dan promosi. Tiada tekaan — buka papan pemuka dan putuskan."
     }
-  ]
+  ],
+  "galleryType": "web",
+  "screenshots": [
+    "/images/projects/zyrn/1.png",
+    "/images/projects/zyrn/2.png",
+    "/images/projects/zyrn/3.png"
+  ],
+  "links": {
+    "web": "https://zyrin-demo.baseetstudio.com/"
+  }
 }

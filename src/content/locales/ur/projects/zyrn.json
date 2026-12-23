@@ -17,7 +17,9 @@
   "brandName": "Zyrn",
   "bgEffect": "none",
   "bgFallbackGradient": "linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 40%, #FBCFE8 100%)",
-  "clientIds": ["little-hands-lab"],
+  "clientIds": [
+    "little-hands-lab"
+  ],
   "hero": {
     "title": "سمجھ داری سے بیچیں۔ کسٹمرز کے قریب رہیں۔ افراتفری کے بغیر آگے بڑھیں۔",
     "subtitle": "فزیکل پروڈکٹس، ڈیجیٹل پروڈکٹس اور سبسکرپشنز کے لیے آپ کے برانڈ والا آن لائن اسٹور سسٹم — کسٹمرز کے لیے لائیو اپ ڈیٹس، واضح اعداد و شمار اور آٹومیشنز کے ساتھ، تاکہ آپ کو کبھی اندازہ نہ لگانا پڑے کہ آپ کے کاروبار میں کیا ہو رہا ہے۔",
@@ -73,7 +75,7 @@
       "name": "Web",
       "icon": "fas fa-globe",
       "version": "برانڈڈ اسٹور فرنٹ + ایڈمن",
-      "link": "#"
+      "link": "https://zyrin-demo.baseetstudio.com/"
     }
   ],
   "tech": [
@@ -149,5 +151,14 @@
       "question": "مجھے کیسے پتا چلے کہ آگے کیا بیچوں؟",
       "answer": "اعداد و شمار۔ سب سے زیادہ بکنے والی چیزیں۔ کسٹمرز کا رویہ۔ کارٹس اور پروموشنز کا جائزہ۔ کوئی اندازہ نہیں — ڈیش بورڈ کھولیں اور فیصلہ کریں۔"
     }
-  ]
+  ],
+  "galleryType": "web",
+  "screenshots": [
+    "/images/projects/zyrn/1.png",
+    "/images/projects/zyrn/2.png",
+    "/images/projects/zyrn/3.png"
+  ],
+  "links": {
+    "web": "https://zyrin-demo.baseetstudio.com/"
+  }
 }
