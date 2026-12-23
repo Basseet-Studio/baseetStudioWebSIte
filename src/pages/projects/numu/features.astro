@@ -1,57 +1,19 @@
 ---
-import '../../../styles/projects/numu.css'
 import ProjectLayout from '../../../layouts/Project.astro'
-import FeatureMedia from '../../../components/project/FeatureMedia.astro'
-import Icon from '../../../components/icons/Icon.astro'
+import FeatureTour from '../../../components/project/FeatureTour.astro'
 import { getProject } from '../../../lib/projects'
 
 const slug = 'numu'
 const project = getProject(slug)
 if (!project) return Astro.redirect('/404')
 
-const featureDetails = [
-  {
-    title: 'Core Growth Modules',
-    description: 'Daily, weekly, or custom-frequency habits with streaks, goals linked to habits, tasks with reminders, and a unified My Day view.',
-    bullets: ['Habit streaks and scoring', 'Goals linked to habits', 'Tasks and smart reminders', 'My Day unified dashboard'],
-    label: 'Habits & Goals screenshot',
-    src: '/images/projects/numu/4.png',
-  },
-  {
-    title: 'Health Tracking',
-    description: 'Log water, sleep, weight, and food. Built to extend into workout tracking on the roadmap.',
-    bullets: ['Water intake logging', 'Sleep and weight tracking', 'Food logging', 'Workout tracking planned'],
-    label: 'Health module screenshot',
-    src: '/images/projects/numu/2.png',
-  },
-  {
-    title: 'Islamic Practice',
-    description: 'Prayer tracking with scoring, fasting, and nafila (voluntary) tracking as a first-class module.',
-    bullets: ['Prayer tracking with scoring', 'Fasting log', 'Nafila tracking', 'RTL-aware layouts'],
-    label: 'Islamic module screenshot',
-    src: '/images/projects/numu/3.png',
-  },
-  {
-    title: 'Local-First & Offline',
-    description: 'Your data lives on your device. No account, no internet required, with full backup and restore.',
-    bullets: ['No account required', 'Works fully offline', 'SQLite on-device storage', 'Export and restore anytime'],
-    label: 'Offline mode screenshot',
-    src: '/images/projects/numu/1.png',
-  },
-  {
-    title: 'No Subscriptions or Trackers',
-    description: 'Built on the opposite of the typical habit-app business model. No monthly fee, no ad network.',
-    bullets: ['Free forever', 'No in-app purchases', 'No third-party trackers', 'No data resale'],
-    label: 'Settings privacy screenshot',
-    src: '/images/projects/numu/6.png',
-  },
-  {
-    title: 'Arabic + English',
-    description: 'Multi-language with RTL-aware layouts. Polished UI designed to make daily check-ins feel rewarding.',
-    bullets: ['Arabic and English', 'RTL layout support', 'Friendly onboarding', 'Built-in help'],
-    label: 'RTL layout screenshot',
-    src: '/images/projects/numu/5.png',
-  },
+const items = [
+  { title: 'Core Growth Modules', description: 'Daily, weekly, or custom-frequency habits with streaks, goals linked to habits, tasks with reminders, and a unified My Day view.', bullets: ['Habit streaks and scoring', 'Goals linked to habits', 'Tasks and smart reminders', 'My Day unified dashboard'], src: '/images/projects/numu/4.png' },
+  { title: 'Health Tracking', description: 'Log water, sleep, weight, and food. Built to extend into workout tracking on the roadmap.', bullets: ['Water intake logging', 'Sleep and weight tracking', 'Food logging', 'Workout tracking planned'], src: '/images/projects/numu/2.png' },
+  { title: 'Islamic Practice', description: 'Prayer tracking with scoring, fasting, and nafila (voluntary) tracking as a first-class module.', bullets: ['Prayer tracking with scoring', 'Fasting log', 'Nafila tracking', 'RTL-aware layouts'], src: '/images/projects/numu/3.png' },
+  { title: 'Local-First & Offline', description: 'Your data lives on your device. No account, no internet required, with full backup and restore.', bullets: ['No account required', 'Works fully offline', 'SQLite on-device storage', 'Export and restore anytime'], src: '/images/projects/numu/1.png' },
+  { title: 'No Subscriptions or Trackers', description: 'Built on the opposite of the typical habit-app business model. No monthly fee, no ad network.', bullets: ['Free forever', 'No in-app purchases', 'No third-party trackers', 'No data resale'], src: '/images/projects/numu/6.png' },
+  { title: 'Arabic + English', description: 'Multi-language with RTL-aware layouts. Polished UI designed to make daily check-ins feel rewarding.', bullets: ['Arabic and English', 'RTL layout support', 'Friendly onboarding', 'Built-in help'], src: '/images/projects/numu/5.png' },
 ]
 ---
 
@@ -67,42 +29,11 @@ const featureDetails = [
   projectNavMeta={project.navMetaItems}
   lang="en"
 >
-
-  <section class="numu-subhero">
-    <h1 class="numu-subhero__title" style="font-family: var(--font-display);" data-animate="fade-up">Deep dive into Numu</h1>
-    <p class="numu-subhero__lede" data-animate="fade-up">
-      Every module is designed around one idea: growth is a daily practice, and your data belongs to you.
-    </p>
-  </section>
-
-  {featureDetails.map((feature, i) => (
-    <div class={`numu-feature-block${i % 2 === 1 ? ' numu-feature-block--reverse' : ''}`} data-animate="fade-up">
-      <div class="numu-feature-block__copy">
-        <h2 style="font-family: var(--font-display);">{feature.title}</h2>
-        <p>{feature.description}</p>
-        <ul>
-          {feature.bullets.map((b) => (
-            <li>
-              <Icon name="check-circle" size={16} color="var(--color-primary)" />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="numu-feature-block__visual">
-        <FeatureMedia src={feature.src} variant="mobile" label={feature.label} alt={feature.title} />
-      </div>
-    </div>
-  ))}
-
-  <section class="numu-section" style="text-align:center;">
-    <a href="/projects/numu/download/" class="cta-btn--primary" style={`background:var(--color-primary);`}>Get Early Access</a>
-  </section>
-
-  <script>
-    import { init, destroy } from '../../../animations/projects/numu'
-    init()
-    document.addEventListener('astro:before-swap', destroy)
-    document.addEventListener('astro:page-load', init)
-  </script>
+  <FeatureTour
+    title="Deep dive into Numu"
+    lede="Every module is designed around one idea: growth is a daily practice, and your data belongs to you."
+    items={items}
+    ctaLabel="Get Early Access"
+    ctaHref="/projects/numu/download/"
+  />
 </ProjectLayout>

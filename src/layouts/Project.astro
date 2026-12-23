@@ -1,7 +1,8 @@
 ---
-// Project.astro — Per-project layout wrapper extending Base.astro
-// Exposes the project accent as --project-color (accent use only)
-// Passes project nav items to AppBar for adaptive navigation
+// Project.astro — Per-project layout wrapper extending Base.astro.
+// The project's own colour now drives the page: AppBar accent, primary
+// buttons, tints and the hero halo. Derived tokens (--project-ink,
+// --project-text, --project-soft, --project-line) live in editorial.css.
 import Base from './Base.astro'
 import type { Lang, NavItem } from '../types'
 import '../styles/projects/shared.css'
@@ -20,17 +21,16 @@ interface Props {
   lang?: Lang
 }
 
-const { title, description, slug, projectColor, projectName, projectIconClass, projectNavItems, projectNavMeta, lang = 'en' } = Astro.props
+const { title, description, slug, projectColor, projectGradient, projectName, projectIconClass, projectNavItems, projectNavMeta, lang = 'en' } = Astro.props
 const accent = /^#[0-9a-fA-F]{3,8}$/.test(projectColor || '') ? projectColor : '#496BC1'
+// Real gradient only for decorative sheen; --project-gradient stays flat so
+// legacy "white text on gradient" elements keep their contrast.
+const sheen = /^linear-gradient\(/.test(projectGradient || '') ? projectGradient : accent
 ---
 
-<Base title={title} description={description} section="projects" lang={lang} projectName={projectName} projectColor={'#496BC1'} projectIconClass={projectIconClass} slug={slug} projectNavItems={projectNavItems} projectNavMeta={projectNavMeta}>
-  {/* The project's own brand colour is exposed as a small accent only
-      (status dot, numbering, focus details). --project-gradient is a flat
-      colour so legacy "white text on gradient" elements stay readable.
-      No page-level wash or background effect is rendered here. */}
+<Base title={title} description={description} section="projects" lang={lang} projectName={projectName} projectColor={accent} projectIconClass={projectIconClass} slug={slug} projectNavItems={projectNavItems} projectNavMeta={projectNavMeta}>
   <div
-    style={`--project-color:${accent};--project-gradient:${accent};`}
+    style={`--project-color:${accent};--project-gradient:${accent};--project-sheen:${sheen};`}
     class="project-wrapper" data-project={slug}
   >
     <slot />

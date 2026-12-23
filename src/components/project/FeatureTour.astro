@@ -1,0 +1,51 @@
+---
+// FeatureTour.astro — features subpage body: one row per feature, copy
+// beside a single framed screen on a tinted stage. Replaces the old
+// full-column screenshots that faded in and out while scrolling.
+import '../../styles/projects/landing.css'
+import DeviceFrame from './DeviceFrame.astro'
+
+export interface TourItem { title: string; description: string; bullets?: string[]; src?: string }
+interface Props {
+  title: string
+  lede?: string
+  items: TourItem[]
+  ctaLabel?: string
+  ctaHref?: string
+}
+const { title, lede, items, ctaLabel, ctaHref } = Astro.props
+---
+
+<div class="pl pl--mobile">
+  <header class="pl-subhero" data-animate="fade-up">
+    <h1 class="pl-hero__title">{title}</h1>
+    {lede && <p class="pl-hero__sub">{lede}</p>}
+  </header>
+
+  <section class="pl-section">
+    <div class="pl-inner pl-tour">
+      {items.map((item, i) => (
+        <article class:list={['pl-tour__row', i % 2 === 1 && 'pl-tour__row--reverse']} data-animate="fade-up">
+          <div class="pl-tour__copy">
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+            {item.bullets && item.bullets.length > 0 && (
+              <ul>{item.bullets.map((b) => <li>{b}</li>)}</ul>
+            )}
+          </div>
+          {item.src && (
+            <div class="pl-tour__stage">
+              <DeviceFrame src={item.src} alt={item.title} kind="phone" eager={i === 0} />
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {ctaLabel && ctaHref && (
+    <div class="pl-closing">
+      <a href={ctaHref} class="cta-btn--primary">{ctaLabel}</a>
+    </div>
+  )}
+</div>

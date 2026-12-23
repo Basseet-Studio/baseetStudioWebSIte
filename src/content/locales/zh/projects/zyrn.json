@@ -21,7 +21,7 @@
     "little-hands-lab"
   ],
   "hero": {
-    "title": "卖得更聪明。离顾客更近。长大，但不混乱。",
+    "title": "卖得更聪明。离顾客更近。稳步增长，不再混乱。",
     "subtitle": "一套带品牌的线上商店系统，覆盖实物、数字商品和订阅——带实时的顾客更新、清楚的数字，以及自动化，让你不用猜生意里正在发生什么。",
     "cta_primary": "预约演示会议",
     "cta_primary_link": "/contact/#contact-meeting",
@@ -40,7 +40,7 @@
       "icon": "fas fa-boxes-stacked"
     },
     {
-      "title": "当下就通知",
+      "title": "即时通知",
       "description": "已下单 → 付款已确认 → 已发货 → 已送达 → 退货已开启。顾客心里有数，不用追着你问。",
       "icon": "fas fa-bell"
     },

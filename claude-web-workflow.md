@@ -1,11 +1,11 @@
 # Web interface agent workflow
 
-Operating manual for an agent that has **no access to this repository**. The human pastes this file into the chat (Claude web, Copilot web, or any paste-only agent). You never see the tree, never open the editor, and never run the project. The human runs the Python you give them, then attaches the text files that Python wrote.
+Operating manual for an agent that has **no access to this repository**. The human pastes this file into the chat (Claude web, Copilot web, or any paste-only agent). You never see the tree, never open the editor, and never run the project. The human runs the Python you give them, then attaches the text files that Python wrote. When a visual check is needed, the human also starts the local site and runs the numbered screenshot script you give them, then attaches the sheets.
 
-Work in this order: ask, dump context, ask again, then deliver a fix. A fix is a numbered zip of complete files plus its numbered apply script. You do not test. The human tests.
+Work in this order: ask, dump context, ask again, then deliver a fix. A fix is a numbered zip of complete files plus its numbered apply script. You do not test. The human tests. For layout, scene, theme, RTL, or mobile work, ask for screenshots after the dump (or after apply) using §9.
 
 > **Read before writing any script.**
-> 1. **Upload limit.** The chat takes at most **20 files** per upload. One dump run writes **15 files or fewer**. A dump folder never holds more than **20**. Use the §4 script; it enforces both.
+> 1. **Upload limit.** The chat takes at most **20 files** per upload. One dump run writes **15 files or fewer**. A dump folder never holds more than **20**. A screenshot folder holds **19 sheets + 1 report**, never more. Use the §4 dump script and the §9 screenshot script; they enforce those caps.
 > 2. **Every file you hand over is numbered**, and you give the exact command to run it. Two downloads must never share a name. See §0.
 > 3. **Live copy lives under `src/content/locales/`**, not under `src/content/data/`. Read the locale JSON you touch from the dump. See §2.3.
 
@@ -20,6 +20,7 @@ The human downloads straight into `~/Downloads`. A repeated name overwrites or b
 | Context dump, run N, part a/b | `baseet_context_dump_<N><part>.py` (e.g. `baseet_context_dump_4a.py`) | `python3 ~/Downloads/baseet_context_dump_4a.py` |
 | Fix zip | `baseet-fix_<N>.zip` | — |
 | Apply script | `apply_baseet_fix_<N>.py` (reads `baseet-fix_<N>.zip`) | `python3 ~/Downloads/apply_baseet_fix_<N>.py` then `… --apply` |
+| Screenshot script, run N | `baseet_screenshot_review_<N>.py` | `python3 ~/Downloads/baseet_screenshot_review_<N>.py` |
 | Notes shipped in the zip | `docs/<TOPIC>_<N>.md` (e.g. `DEBUG_CLOUDS_3.md`) | copied to Downloads by `--apply` |
 
 - `N` is the run number of the chat. It goes up by one for each new piece of work and never repeats.
@@ -38,6 +39,8 @@ The human downloads straight into `~/Downloads`. A repeated name overwrites or b
 | Context dumps | `/Users/mohamedelobaid/Downloads/baseet_context/<timestamp>/` |
 | Fix zip + apply script | both in Downloads; the human runs the script |
 | Backups made by apply | `~/Downloads/baseet_fix_backups/<N>_<time>/` |
+| Local site | `http://localhost:4321` after the human starts `dev` or `preview` |
+| Screenshot sheets | `/Users/mohamedelobaid/Downloads/baseet_shots/<stamp>_run<N>/` |
 
 Hardcode the repository path in every script. Resolve Downloads with `Path.home() / "Downloads"`. Do not `cd` into the repo. Do not tell the human to run a script from `src/`, `workers/`, or a locale folder.
 
@@ -140,7 +143,7 @@ Rules:
 2. Send a context script (§4). Wait until the human attaches the files.
 3. Read them. If the cause or the destination is still unclear, ask, or send a smaller follow-up dump. Do not guess.
 4. Name the root cause in a few sentences. Then ship the numbered zip and apply script (§8).
-5. Leave testing to the human. Say what to look at. Do not claim you ran anything.
+5. Leave testing to the human. Say what to look at. Do not claim you ran anything. When the task is visual and the human agrees to run the site, ask for screenshots with §9.
 
 Questions worth asking before the first dump, only the ones not already answered:
 
@@ -871,9 +874,299 @@ The message you send with the zip:
 
 ---
 
-## 9. Testing
+## 9. Local run and screenshots
 
-You do not test. Neither Python script runs a build, test, or deploy command (`npm run dev/build/preview/test`, `astro …`, `wrangler …`, Worker `npm run deploy`).
+You never start the site. The human does, in Terminal, from the repo. Ask for this only when the task is visual (layout, scene, theme, RTL, mobile, a page that looks wrong) or when the human already said they want a screenshot pass. A request to "fix it" is not a yes to run the app.
+
+Older files already in Downloads (`baseet_screenshot_review.py`, `_2.py` … `_5.py`) belong to earlier chats. Do not tell the human to rerun those. Write a new numbered script for this chat.
+
+### 9.1 Start the site
+
+The human runs these in one Terminal tab. Keep `ASTRO_TELEMETRY_DISABLED=1` so Astro does not write to the Mac boot volume.
+
+For a production-like look (preferred after a fix is applied):
+
+```bash
+cd "/Volumes/abdelhag/baseet/baseet Studio/site/baseetStudioWebSIte"
+ASTRO_TELEMETRY_DISABLED=1 npm run build
+npm run preview
+```
+
+For a quicker look while iterating on CSS or a scene:
+
+```bash
+cd "/Volumes/abdelhag/baseet/baseet Studio/site/baseetStudioWebSIte"
+ASTRO_TELEMETRY_DISABLED=1 npm run dev
+```
+
+Both serve `http://localhost:4321`. Leave that tab running. The screenshot script talks to that URL; it does not start `npm`.
+
+Use `--base https://baseetstudio.com` only when the human asked to review the live site, never to check a local fix that is not deployed.
+
+### 9.2 Why sheets, not a crawl
+
+The cloudscape is fixed to the viewport, so one tall full-page capture paints the sky once and then goes blank. The script scrolls like a visitor, takes one JPEG per screen height, and stitches those slices into **one sheet per page**. That is also how the upload stays under 20 files.
+
+A crawl of every route, viewport, and theme (the first screenshot scripts) wrote hundreds of PNGs. Those folders cannot be uploaded. Cap this chat at **19 sheets + `report_<N>.md`**.
+
+Day and night follow the visitor clock (`src/lib/theme.ts`, `public/theme-boot.js`). The script fakes 11:00 for light and 22:00 for dark, timezone `Asia/Dubai`. `color_scheme` alone is not enough.
+
+### 9.3 What you ship
+
+One Python file, named per §0. Change only the config block: `TASK`, `SHEETS`, and the run number in the file name / output folder. Keep `SHEETS` to the routes this task actually touches. Typical picks:
+
+- the English route that is broken, plus one prefixed locale if copy, RTL, or the language switcher is involved
+- desktop 1440×900 and, when layout can wrap, mobile 390×844
+- light, plus dark when the scene, glass, or theme is involved
+
+Playwright is the one exception to "stdlib only". The dump and apply scripts stay stdlib. This script imports `playwright`. It uses the Mac's installed Chrome or Brave; it does not download Chromium. If Playwright is missing, print:
+
+```bash
+python3 -m pip install --break-system-packages playwright
+```
+
+Then the human runs, in a second Terminal tab, with the site still up:
+
+```bash
+python3 ~/Downloads/baseet_screenshot_review_<N>.py
+```
+
+Output lands in `~/Downloads/baseet_shots/<stamp>_run<N>/`. The human attaches every file in that folder. Read `report_<N>.md` first, then look at each sheet. Automated flags (overflow, missing alt, console errors, small text) are hints. Judge the pictures.
+
+If the script exits with connection refused, the site is not running. Ask the human to start §9.1, then run the same script again. Do not invent a new run number for a retry of the same capture.
+
+### 9.4 The script
+
+Copy it. Change only the config block.
+
+```python
+#!/usr/bin/env python3
+"""Baseet screenshot sheets. Local visual capture for a paste-only agent.
+
+Uses the Mac's installed Chrome or Brave. Default target is localhost:4321.
+
+    # Terminal tab 1 — start the site (see the workflow §9.1)
+    # Terminal tab 2:
+    python3 ~/Downloads/baseet_screenshot_review_<N>.py
+    # live site instead:  --base https://baseetstudio.com
+
+One screenshot per screen height, stitched into one JPEG per sheet.
+At most 19 sheets + report_<N>.md. Output:
+    ~/Downloads/baseet_shots/<stamp>_run<N>/
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+# -------------------------------------------------
+# Config. The agent edits only this block.
+# -------------------------------------------------
+RUN = "6"  # must match the number in this file's name
+TASK = "One line naming the visual check"
+# (name, path, viewport, theme) — at most 19 rows
+SHEETS = [
+    ("home_en", "/", "desktop", "light"),
+    ("home_en", "/", "mobile", "light"),
+]
+
+# -------------------------------------------------
+# Engine. Do not edit.
+# -------------------------------------------------
+VIEWPORTS = {
+    "desktop": {"width": 1440, "height": 900, "mobile": False, "cols": 2, "scale": 0.5},
+    "mobile": {"width": 390, "height": 844, "mobile": True, "cols": 4, "scale": 1.0},
+}
+MAX_SLICES = 12
+MAX_SHEETS = 19
+BROWSERS = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+    str(Path.home() / "Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+    str(Path.home() / "Applications/Brave Browser.app/Contents/MacOS/Brave Browser"),
+]
+MOBILE_UA = (
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+    "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+)
+CLOCK = """(() => { const T = new Date(); T.setHours(%d,0,0,0);
+  const D = Date, off = T.getTime() - D.now();
+  class FD extends D { constructor(...a){ a.length ? super(...a) : super(D.now()+off); }
+    static now(){ return D.now()+off; } }
+  window.Date = FD; })();"""
+AUDIT_JS = r"""
+() => {
+  const out = {};
+  out.overflow_px = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+  const small = {}; const seen = new Set();
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const t = w.currentNode.textContent.trim(); const el = w.currentNode.parentElement;
+    if (!t || !el || seen.has(el) || el.closest('[aria-hidden="true"]')) continue; seen.add(el);
+    const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
+    if (cs.display==='none'||cs.visibility==='hidden'||r.width===0) continue;
+    const fs = parseFloat(cs.fontSize);
+    if (fs < 12) { const k = fs.toFixed(1)+'px'; (small[k] ??= []); if (small[k].length<5) small[k].push(t.slice(0,50)); }
+  }
+  out.small_text = small;
+  const c = {};
+  document.querySelectorAll('h1,h2,h3,p,li,blockquote').forEach(el => {
+    if (el.closest('[aria-hidden="true"]')) return;
+    const t = (el.innerText||'').replace(/\s+/g,' ').trim(); if (t.length < 20) return; c[t]=(c[t]||0)+1; });
+  out.duplicates = Object.entries(c).filter(([,n])=>n>1).map(([t,n])=>`x${n} ${t.slice(0,100)}`);
+  out.h1 = document.querySelectorAll('h1').length;
+  out.headings = [...document.querySelectorAll('h1,h2')].map(h=>h.tagName+': '+h.innerText.replace(/\s+/g,' ').trim().slice(0,90)).slice(0,30);
+  out.imgs_no_alt = [...document.images].filter(i=>!i.hasAttribute('alt')).length;
+  out.broken_imgs = [...document.images].filter(i=>i.complete && i.naturalWidth===0).map(i=>i.currentSrc||i.src).slice(0,10);
+  return out;
+}
+"""
+
+
+def find_browser(override):
+    for p in ([override] if override else []) + BROWSERS:
+        if p and Path(p).is_file():
+            return p
+    sys.exit("No Chrome or Brave found. Pass --browser '/path/to/binary'.")
+
+
+def montage(browser, slices, vp, label, out_path):
+    v = VIEWPORTS[vp]
+    w = int(v["width"] * v["scale"])
+    imgs = "".join(
+        f'<figure><img src="data:image/jpeg;base64,{base64.b64encode(b).decode()}" width="{w}">'
+        f'<figcaption>{i+1}/{len(slices)}</figcaption></figure>'
+        for i, b in enumerate(slices)
+    )
+    html = f"""<html><body style="margin:0;background:#222;font:14px -apple-system,sans-serif;color:#eee">
+      <div style="padding:8px 12px;font-weight:600">{label}</div>
+      <div style="display:grid;grid-template-columns:repeat({v['cols']},{w}px);gap:8px;padding:0 8px 8px">{imgs}</div>
+      <style>figure{{margin:0}}figcaption{{font-size:12px;padding:2px 0;color:#aaa}}img{{display:block}}</style>
+    </body></html>"""
+    ctx = browser.new_context(viewport={"width": v["cols"] * (w + 8) + 16, "height": 600})
+    pg = ctx.new_page()
+    pg.set_content(html)
+    pg.wait_for_timeout(300)
+    pg.screenshot(path=str(out_path), full_page=True, type="jpeg", quality=82)
+    ctx.close()
+
+
+def main() -> None:
+    if len(SHEETS) > MAX_SHEETS:
+        raise SystemExit(f"{len(SHEETS)} sheets; cap is {MAX_SHEETS} so the folder stays within 20 files")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default="http://localhost:4321")
+    ap.add_argument("--browser", default=None)
+    args = ap.parse_args()
+    base = args.base.rstrip("/")
+    out = Path.home() / "Downloads" / "baseet_shots" / (
+        datetime.now().strftime("%Y%m%d_%H%M%S") + f"_run{RUN}"
+    )
+    out.mkdir(parents=True, exist_ok=True)
+    report = {}
+    with sync_playwright() as pw:
+        exe = find_browser(args.browser)
+        print("Browser:", exe, "\nBase:", base, "\nTask:", TASK)
+        browser = pw.chromium.launch(executable_path=exe, headless=True)
+        for n, (name, path, vp, theme) in enumerate(SHEETS, 1):
+            v = VIEWPORTS[vp]
+            url = base + path
+            label = f"{n:02d}  {name}  {path}  {vp} {v['width']}x{v['height']}  {theme}"
+            print(f"[{n}/{len(SHEETS)}] {label} ...", end="", flush=True)
+            opts = dict(
+                viewport={"width": v["width"], "height": v["height"]},
+                is_mobile=v["mobile"],
+                has_touch=v["mobile"],
+                device_scale_factor=1,
+                color_scheme=theme,
+                timezone_id="Asia/Dubai",
+            )
+            if v["mobile"]:
+                opts["user_agent"] = MOBILE_UA
+            ctx = browser.new_context(**opts)
+            page = ctx.new_page()
+            page.add_init_script(CLOCK % (22 if theme == "dark" else 11))
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)[:200]))
+            page.on("console", lambda m: errors.append(m.text[:200]) if m.type == "error" else None)
+            rec = {"url": url, "view": f"{vp}/{theme}"}
+            try:
+                t0 = time.time()
+                resp = page.goto(url, wait_until="load", timeout=30000)
+                rec["status"] = resp.status if resp else None
+                page.wait_for_timeout(2500)
+                rec["load_s"] = round(time.time() - t0, 1)
+                total = page.evaluate("document.documentElement.scrollHeight")
+                slices, y = [], 0
+                while y < total and len(slices) < MAX_SLICES:
+                    page.evaluate(f"window.scrollTo(0,{y})")
+                    page.wait_for_timeout(700)
+                    slices.append(page.screenshot(type="jpeg", quality=80))
+                    y += v["height"]
+                    total = page.evaluate("document.documentElement.scrollHeight")
+                rec["slices"] = len(slices)
+                rec["page_height"] = total
+                rec.update(page.evaluate(AUDIT_JS))
+                sheet = out / f"{n:02d}_{name}__{vp}__{theme}.jpg"
+                montage(browser, slices, vp, label, sheet)
+                rec["sheet"] = sheet.name
+                print(f" ok ({len(slices)} slices)")
+            except Exception as e:
+                rec["error"] = f"{type(e).__name__}: {e}"[:300]
+                print(" ERROR", rec["error"])
+                if "ERR_CONNECTION_REFUSED" in rec["error"]:
+                    sys.exit(
+                        "\nNothing is running at "
+                        + base
+                        + ". Start preview or dev in the repo first, or pass --base https://baseetstudio.com"
+                    )
+            rec["console_errors"] = errors[:8]
+            report[f"{n:02d}_{name}_{vp}_{theme}"] = rec
+            ctx.close()
+        browser.close()
+    L = [f"# Screenshot report, run {RUN} — {out.name}", f"task: {TASK}", f"base: {base}", ""]
+    for k, r in report.items():
+        L.append(f"## {k}  {r['url']}  ({r['view']})  HTTP {r.get('status')}")
+        if "error" in r:
+            L += [f"- ERROR {r['error']}", ""]
+            continue
+        L.append(
+            f"- load {r.get('load_s')}s · {r.get('slices')} slices · height {r.get('page_height')}px · "
+            f"H1s {r.get('h1')} · imgs without alt {r.get('imgs_no_alt')} · overflow {r.get('overflow_px')}px"
+        )
+        if r.get("broken_imgs"):
+            L.append("- broken images: " + ", ".join(r["broken_imgs"]))
+        if r.get("small_text"):
+            L.append("- text <12px: " + "; ".join(f"{s}: {', '.join(v)}" for s, v in r["small_text"].items()))
+        if r.get("duplicates"):
+            L += ["- duplicate text:"] + [f"  - {d}" for d in r["duplicates"][:10]]
+        if r.get("console_errors"):
+            L += ["- console errors:"] + [f"  - {e}" for e in r["console_errors"]]
+        L += ["- headings:"] + [f"  - {h}" for h in r.get("headings", [])] + [""]
+    report_name = f"report_{RUN}.md"
+    (out / report_name).write_text("\n".join(L), encoding="utf-8")
+    files = sorted(p.name for p in out.iterdir())
+    assert len(files) <= 20, f"folder has {len(files)} files, limit 20"
+    print(f"\nDone. Upload these {len(files)} files:\n{out}")
+    for f in files:
+        print("  ", f)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+---
+
+## 10. Testing
+
+You do not test. The dump script and the apply script run no build, test, or deploy command (`npm run dev/build/preview/test`, `astro …`, `wrangler …`, Worker `npm run deploy`). The screenshot script in §9 talks to a site the human already started; it does not start that site.
 
 You may list check commands as text in the fix notes for the human to run when they choose:
 
@@ -882,7 +1175,7 @@ npm test
 ASTRO_TELEMETRY_DISABLED=1 npm run build
 ```
 
-Do not ask them to run the site until they say yes. A request to "fix it" is not a yes to run the app.
+Do not ask them to run the site until they say yes. A request to "fix it" is not a yes to run the app. When they do say yes, and the task is visual, use §9 rather than asking them to describe the screen from memory.
 
 If you could not compile, say so plainly with the zip, so the human expects a round of build fixes.
 
@@ -890,15 +1183,17 @@ Copy changes: tell the human to open the English route and one prefixed locale, 
 
 ---
 
-## 10. Never
+## 11. Never
 
 - **Never write a dump that can produce more than 15 files in a run or 20 in a folder.** No one-file-per-source, per-pattern, or per-directory layouts.
+- **Never write a screenshot run that can produce more than 19 sheets plus one report.** No full-site crawl, no one-PNG-per-slice upload.
 - **Never hand over a file without a run number in its name, or without the command to run it.**
 - Never claim you opened the repo, ran a command, or saw a file that was not attached.
 - Never guess a locale key, slug, or `status` code; check the CONTENT dump.
 - Never dump or write secrets.
 - Never edit leftover `src/content/data` copy JSON, `dist/`, owner locale pipelines, or raw sky binaries.
-- Never put a project command in the dump script or the apply script.
+- Never put a project command in the dump script or the apply script. Never make the screenshot script start `npm`.
+- Never tell the human to rerun an unnumbered or older `baseet_screenshot_review*.py` from a previous chat.
 - Never ship a zip before a dump has come back, unless the human attached the relevant files.
 - Never widen a fix past the cause you named, and never ship documents the human did not ask for mid-task.
 - Never invent a store URL, social handle, or form endpoint. `"#"` stays `"#"` until the human supplies the real value.

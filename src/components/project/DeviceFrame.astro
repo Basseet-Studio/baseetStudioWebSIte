@@ -1,0 +1,19 @@
+---
+// DeviceFrame.astro — one real screenshot inside a phone or browser frame.
+// Used by ProductLanding and FeatureTour so every product page shows its
+// screens the same way. Styles live in styles/projects/landing.css.
+interface Props {
+  src: string
+  alt: string
+  kind?: 'phone' | 'browser'
+  eager?: boolean
+}
+const { src, alt, kind = 'phone', eager = false } = Astro.props
+---
+
+<figure class:list={['df', `df--${kind}`]}>
+  {kind === 'browser' && (
+    <div class="df__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  )}
+  <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</figure>

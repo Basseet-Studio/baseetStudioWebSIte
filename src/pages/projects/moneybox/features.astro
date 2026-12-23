@@ -1,63 +1,19 @@
 ---
-import '../../../styles/projects/moneybox.css'
 import ProjectLayout from '../../../layouts/Project.astro'
-import FeatureMedia from '../../../components/project/FeatureMedia.astro'
-import Icon from '../../../components/icons/Icon.astro'
+import FeatureTour from '../../../components/project/FeatureTour.astro'
 import { getProject } from '../../../lib/projects'
 
 const slug = 'moneybox'
 const project = getProject(slug)
 if (!project) return Astro.redirect('/404')
 
-const featureDetails = [
-  {
-    title: 'Smart Savings Goals',
-    description: 'Set targets for emergencies, travel, or big purchases and track progress with motivating visual charts.',
-    bullets: ['Custom goal targets', 'Progress rings and bars', 'Deadline reminders', 'Celebrate milestones'],
-    label: 'Savings goal screenshot',
-    variant: 'mobile' as const,
-    src: '/images/projects/moneybox/2.png',
-  },
-  {
-    title: 'Expense Tracking',
-    description: 'Log spending by category, spot patterns early, and keep daily habits honest without spreadsheets.',
-    bullets: ['Quick expense entry', 'Category tagging', 'Daily and weekly views', 'Spending patterns'],
-    label: 'Expense log screenshot',
-    variant: 'mobile' as const,
-    src: '/images/projects/moneybox/3.png',
-  },
-  {
-    title: 'Budget Overview',
-    description: 'See income vs. outgo at a glance with monthly summaries that stay readable on mobile.',
-    bullets: ['Income tracking', 'Budget vs actual', 'Category limits', 'Month-over-month view'],
-    label: 'Budget overview screenshot',
-    variant: 'mobile' as const,
-    src: '/images/projects/moneybox/1.png',
-  },
-  {
-    title: 'Clean Reporting',
-    description: 'Trend views and category breakdowns designed for quick check-ins — not end-of-month archaeology.',
-    bullets: ['Monthly summaries', 'Category pie charts', 'Trend lines', 'Export-ready views'],
-    label: 'Reports chart screenshot',
-    variant: 'mobile' as const,
-    src: '/images/projects/moneybox/5.png',
-  },
-  {
-    title: 'Daily Reminders',
-    description: 'Gentle nudges to log expenses and review goals so the app works with your routine.',
-    bullets: ['Custom reminder times', 'Goal check-in prompts', 'Weekly review nudges', 'Quiet hours'],
-    label: 'Accounts screenshot',
-    variant: 'mobile' as const,
-    src: '/images/projects/moneybox/4.png',
-  },
-  {
-    title: 'Private by Design',
-    description: 'Your finances stay on your device. No ads, no data resale — just a tool that respects your numbers.',
-    bullets: ['On-device storage', 'No bank linking required', 'No ads', 'No data resale'],
-    label: 'Privacy settings screenshot',
-    variant: 'mobile' as const,
-    src: '/images/projects/moneybox/6.png',
-  },
+const items = [
+  { title: 'Smart Savings Goals', description: 'Set targets for emergencies, travel, or big purchases and track progress with motivating visual charts.', bullets: ['Custom goal targets', 'Progress rings and bars', 'Deadline reminders', 'Celebrate milestones'], src: '/images/projects/moneybox/2.png' },
+  { title: 'Expense Tracking', description: 'Log spending by category, spot patterns early, and keep daily habits honest without spreadsheets.', bullets: ['Quick expense entry', 'Category tagging', 'Daily and weekly views', 'Spending patterns'], src: '/images/projects/moneybox/3.png' },
+  { title: 'Budget Overview', description: 'See income vs. outgo at a glance with monthly summaries that stay readable on mobile.', bullets: ['Income tracking', 'Budget vs actual', 'Category limits', 'Month-over-month view'], src: '/images/projects/moneybox/1.png' },
+  { title: 'Clean Reporting', description: 'Trend views and category breakdowns designed for quick check-ins, not end-of-month archaeology.', bullets: ['Monthly summaries', 'Category pie charts', 'Trend lines', 'Export-ready views'], src: '/images/projects/moneybox/5.png' },
+  { title: 'Daily Reminders', description: 'Gentle nudges to log expenses and review goals so the app works with your routine.', bullets: ['Custom reminder times', 'Goal check-in prompts', 'Weekly review nudges', 'Quiet hours'], src: '/images/projects/moneybox/4.png' },
+  { title: 'Private by Design', description: 'Your finances stay on your device. No ads, no data resale: just a tool that respects your numbers.', bullets: ['On-device storage', 'No bank linking required', 'No ads', 'No data resale'], src: '/images/projects/moneybox/6.png' },
 ]
 ---
 
@@ -73,42 +29,11 @@ const featureDetails = [
   projectNavMeta={project.navMetaItems}
   lang="en"
 >
-
-  <section class="moneybox-subhero">
-    <h1 class="moneybox-subhero__title" style="font-family: var(--font-display);" data-animate="fade-up">Every feature, explained</h1>
-    <p class="moneybox-subhero__lede" data-animate="fade-up">
-      MoneyBox keeps personal finance simple — budgets, goals, and reports without the clutter of a full banking app.
-    </p>
-  </section>
-
-  {featureDetails.map((feature, i) => (
-    <div class={`moneybox-feature-block${i % 2 === 1 ? ' moneybox-feature-block--reverse' : ''}`} data-animate="fade-up">
-      <div class="moneybox-feature-block__copy">
-        <h2 style="font-family: var(--font-display);">{feature.title}</h2>
-        <p>{feature.description}</p>
-        <ul>
-          {feature.bullets.map((b) => (
-            <li>
-              <Icon name="check-circle" size={16} color="var(--color-primary)" />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="moneybox-feature-block__visual">
-        <FeatureMedia src={feature.src} variant={feature.variant} label={feature.label} alt={feature.title} />
-      </div>
-    </div>
-  ))}
-
-  <section class="moneybox-section" style="text-align:center;">
-    <a href="/projects/moneybox/download/" class="cta-btn--primary" style={`background:var(--color-primary);`}>Get the App</a>
-  </section>
-
-  <script>
-    import { init, destroy } from '../../../animations/projects/moneybox'
-    init()
-    document.addEventListener('astro:before-swap', destroy)
-    document.addEventListener('astro:page-load', init)
-  </script>
+  <FeatureTour
+    title="Every feature, explained"
+    lede="MoneyBox keeps personal finance simple: budgets, goals, and reports without the clutter of a full banking app."
+    items={items}
+    ctaLabel="Get the App"
+    ctaHref="/projects/moneybox/download/"
+  />
 </ProjectLayout>

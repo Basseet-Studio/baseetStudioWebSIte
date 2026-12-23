@@ -738,3 +738,108 @@ button:focus-visible {
  .app-bar--mobile-expanded .app-bar__meta { display:flex !important; flex-wrap:wrap; justify-content:center; flex:1 0 100%; order:10; padding:0; }
  .app-bar--mobile-expanded .app-bar__actions { flex:0 1 auto; order:7; }
 }
+
+/* =========== BASEET_NAV_V2 — quieter, classier bar ===========
+   One calm surface, one accent. Project pages: active link is a soft
+   tint in the project colour (no solid pill), a real divider before the
+   studio links, and language + theme grouped in one small capsule. */
+.app-bar {
+    --nav-max-width: 1040px;
+    background: color-mix(in srgb, var(--bg-elevated-strong) 78%, transparent);
+    border-color: color-mix(in srgb, var(--heading-text) 9%, transparent);
+    box-shadow: 0 10px 30px -14px rgba(16, 26, 44, 0.22);
+}
+[data-theme="night"] .app-bar {
+    background: color-mix(in srgb, var(--bg-elevated-strong) 84%, transparent);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.55);
+}
+.app-bar--glass-svg,
+[data-theme="night"] .app-bar--glass-svg {
+    box-shadow: 0 10px 30px -14px rgba(16, 26, 44, 0.22);
+}
+.app-bar__inner { padding: 7px 8px 7px 18px; gap: 6px; }
+[dir="rtl"] .app-bar__inner, .app-bar[dir="rtl"] .app-bar__inner { padding: 7px 18px 7px 8px; }
+
+.app-bar__logo-divider { height: 18px; background: color-mix(in srgb, var(--heading-text) 16%, transparent); margin: 0 6px; }
+.app-bar__project-mark { padding: 4px 8px; gap: 7px; font-size: 0.92rem; letter-spacing: -0.01em; }
+.app-bar__project-mark:hover { opacity: 1; background: transparent; }
+.app-bar__project-logo { width: 20px; height: 20px; }
+
+.app-bar__links { gap: 0; margin-inline: auto; }
+.app-bar__link {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--nav-text-muted);
+    border-radius: 999px;
+    transition: color 160ms ease, background 160ms ease;
+}
+.app-bar__link:hover { color: var(--nav-text); background: color-mix(in srgb, var(--heading-text) 5%, transparent); }
+.app-bar__link.active { background: color-mix(in srgb, var(--color-primary) 10%, transparent); color: var(--nav-active-text, var(--color-primary)); font-weight: 600; }
+
+.app-bar[data-is-project="true"] .app-bar__link.active {
+    background: color-mix(in srgb, var(--project-color, var(--color-primary)) 13%, transparent);
+    color: color-mix(in srgb, var(--project-color, var(--color-primary)) 78%, #0b1220);
+    box-shadow: none;
+    filter: none;
+}
+[data-theme="night"] .app-bar[data-is-project="true"] .app-bar__link.active {
+    background: color-mix(in srgb, var(--project-color, var(--color-primary)) 24%, transparent);
+    color: color-mix(in srgb, var(--project-color, var(--color-primary)) 55%, #ffffff);
+}
+.app-bar[data-is-project="true"] .app-bar__link:not(.active):hover { color: var(--nav-text); }
+
+/* Studio links on project pages: smaller, muted, after a short divider. */
+.app-bar__meta {
+    position: relative;
+    margin-inline: 4px 0;
+    padding-inline: 12px 0;
+    border-inline-start: 0;
+    gap: 0;
+}
+.app-bar__meta::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: 1px;
+    height: 16px;
+    transform: translateY(-50%);
+    background: color-mix(in srgb, var(--heading-text) 18%, transparent);
+}
+.app-bar__link--meta { font-size: 0.8rem; padding: 8px 10px; color: color-mix(in srgb, var(--nav-text-muted) 85%, transparent); }
+
+/* Language + theme as one quiet capsule. */
+.app-bar__actions {
+    gap: 2px;
+    padding: 3px;
+    margin-inline-start: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--heading-text) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--heading-text) 8%, transparent);
+}
+.app-bar__actions .lang-switcher__trigger {
+    border: 0;
+    background: transparent;
+    padding: 0.42rem 0.7rem;
+    font-weight: 600;
+    color: var(--nav-text);
+}
+.app-bar__actions .lang-switcher__trigger:hover { background: color-mix(in srgb, var(--heading-text) 7%, transparent); }
+
+@media (max-width: 1280px) and (min-width: 1101px) {
+    .app-bar__inner { padding: 6px 6px 6px 14px; }
+    .app-bar__link { padding: 7px 9px; font-size: 0.8125rem; }
+    .app-bar__link--meta { padding: 7px 8px; }
+}
+@media (max-width: 1100px) {
+    .app-bar__inner { padding: 8px 10px 8px 16px; }
+    .app-bar__links { margin-inline: 0; }
+    .app-bar__actions { background: transparent; border: 0; padding: 0; margin: 0; }
+    .app-bar--mobile-expanded .app-bar__meta::before { display: none; }
+    .app-bar--mobile-expanded .app-bar__link--meta { font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .app-bar__link { transition: none; }
+}

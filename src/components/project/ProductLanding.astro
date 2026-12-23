@@ -1,0 +1,166 @@
+---
+// ProductLanding.astro — the shared landing for product pages (MoneyBox,
+// Numu, Zyrn). One structure: hero with real screens, feature grid,
+// optional product-specific slot, screens rail, questions, closing CTA.
+// Copy comes from the locale project JSON + ui.json keys, so prefixed
+// locales get translated sections instead of hard-coded English.
+import '../../styles/projects/landing.css'
+import ProjectLayout from '../../layouts/Project.astro'
+import ProjectIdentity from './ProjectIdentity.astro'
+import ProjectFAQ from './ProjectFAQ.astro'
+import ProjectCTA from './ProjectCTA.astro'
+import ProjectClients from './ProjectClients.astro'
+import DeviceFrame from './DeviceFrame.astro'
+import Icon from '../icons/Icon.astro'
+import { resolveIcon } from '../icons/iconMappings'
+import { screenshotSrc } from '../../lib/project-brand'
+import { t } from '../../lib/i18n'
+import { studioFullName } from '../../lib/locale'
+import linksData from '../../content/data/links.json'
+import type { Lang } from '../../types'
+
+interface Cta { href: string; label?: string; external?: boolean }
+interface Props {
+  project: any
+  lang?: Lang
+  kind?: 'mobile' | 'web'
+  primary?: Cta
+  secondary?: Cta
+  clients?: any[]
+}
+
+const { project, lang = 'en', kind = 'mobile', primary, secondary, clients = [] } = Astro.props
+const slug: string = project.slug
+const shots: string[] = (project.screenshots || []).map((s: string) => screenshotSrc(slug, s))
+const heroCount = kind === 'mobile' ? Math.min(3, shots.length) : Math.min(1, shots.length)
+const heroShots = shots.slice(0, heroCount)
+const railShots = shots.length > heroCount ? shots.slice(heroCount) : []
+const altFor = (i: number) => t('project_screenshot_alt', lang, { name: project.name, n: String(i + 1), total: String(shots.length) })
+const features: Array<{ title: string; description: string; icon?: string }> = project.features || []
+const faq: Array<{ question: string; answer: string }> = project.faq || []
+const platforms: Array<{ name: string }> = project.platforms || []
+
+// Store links: links.json wins when it holds a real URL ("#" = hidden).
+const fromData = ((linksData as any).projects?.[slug] ?? {}) as Record<string, string>
+const links: Record<string, string> = { ...(project.links || {}) }
+for (const [k, v] of Object.entries(fromData)) if (v && v !== '#') links[k] = v
+
+const ext = (c?: Cta) => (c?.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})
+---
+
+<ProjectLayout
+  title={`${project.name} — ${studioFullName(lang)}`}
+  description={project.tagline}
+  slug={slug}
+  projectColor={project.color}
+  projectGradient={project.gradient}
+  projectName={project.name}
+  projectIconClass={project.iconClass}
+  projectNavItems={project.navItems}
+  projectNavMeta={project.navMetaItems}
+  lang={lang}
+>
+  <div class:list={['pl', `pl--${kind}`]}>
+    <header class="pl-hero">
+      <div class="pl-inner pl-hero__grid">
+        <div class="pl-hero__copy" data-animate="fade-up">
+          <ProjectIdentity slug={slug} name={project.name} tagline={project.tagline} status={project.status} lang={lang} headingLevel="p" align={kind === 'web' ? 'center' : 'start'} />
+          {project.hero?.title && <h1 class="pl-hero__title">{project.hero.title}</h1>}
+          {project.hero?.subtitle && <p class="pl-hero__sub">{project.hero.subtitle}</p>}
+          <div class="pl-hero__ctas">
+            {primary && primary.label && (
+              <a href={primary.href} class="cta-btn--primary" {...ext(primary)}>{primary.label}</a>
+            )}
+            {secondary && secondary.label && (
+              <a href={secondary.href} class="cta-btn--secondary" {...ext(secondary)}>{secondary.label}</a>
+            )}
+          </div>
+          {platforms.length > 0 && (
+            <ul class="pl-hero__facts" aria-label={t('project_platforms', lang)}>
+              {platforms.map((p) => <li>{p.name}</li>)}
+            </ul>
+          )}
+        </div>
+
+        {kind === 'mobile' && heroShots.length > 0 && (
+          <div class="pl-fan" data-animate="fade-up">
+            {heroShots.map((src, i) => <DeviceFrame src={src} alt={altFor(i)} kind="phone" eager />)}
+          </div>
+        )}
+      </div>
+      {kind === 'web' && heroShots[0] && (
+        <div class="pl-hero__browser" data-animate="fade-up">
+          <DeviceFrame src={heroShots[0]} alt={altFor(0)} kind="browser" eager />
+        </div>
+      )}
+    </header>
+
+    {features.length > 0 && (
+      <section class="pl-section" id="features" aria-labelledby={`${slug}-features`}>
+        <div class="pl-inner">
+          <div class="pl-head" data-animate="fade-up">
+            <p class="pl-eyebrow">{project.name}</p>
+            <h2 class="pl-title" id={`${slug}-features`}>{t('project_capabilities', lang)}</h2>
+          </div>
+          <ol class="pl-features" role="list">
+            {features.map((f, i) => {
+              const icon = f.icon ? resolveIcon(f.icon) : null
+              return (
+                <li class="pl-feature" data-animate="fade-up">
+                  <div class="pl-feature__top">
+                    <span class="pl-feature__icon">
+                      {icon && <Icon name={icon.name} variant={icon.variant} size={22} color="var(--project-color)" />}
+                    </span>
+                    <span class="pl-feature__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h3>{f.title}</h3>
+                  <p>{f.description}</p>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    <slot />
+
+    {railShots.length > 0 && (
+      <section class="pl-section" id="gallery" aria-labelledby={`${slug}-screens`}>
+        <div class="pl-inner">
+          <div class="pl-head pl-head--center" data-animate="fade-up">
+            <p class="pl-eyebrow">{project.name}</p>
+            <h2 class="pl-title" id={`${slug}-screens`}>{t('project_screens', lang)}</h2>
+          </div>
+          {kind === 'mobile' ? (
+            <div class="pl-rail" tabindex="0" aria-label={t('project_screens', lang)}>
+              {railShots.map((src, i) => <DeviceFrame src={src} alt={altFor(i + heroCount)} kind="phone" />)}
+            </div>
+          ) : (
+            <div class="pl-browsers">
+              {railShots.map((src, i) => <DeviceFrame src={src} alt={altFor(i + heroCount)} kind="browser" />)}
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {faq.length > 0 && (
+      <section class="pl-section" id="faq" aria-labelledby={`${slug}-faq`}>
+        <div class="pl-inner pl-faq">
+          <div class="pl-head" data-animate="fade-up">
+            <p class="pl-eyebrow">{project.name}</p>
+            <h2 class="pl-title" id={`${slug}-faq`}>{t('project_questions', lang)}</h2>
+          </div>
+          <div class="pl-faq__list">
+            {faq.map((item) => <ProjectFAQ question={item.question} answer={item.answer} projectColor={project.color} />)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {clients.length > 0 && <ProjectClients clients={clients} projectColor={project.color} />}
+
+    <ProjectCTA status={project.status} platforms={platforms as any} links={links} lang={lang} />
+  </div>
+</ProjectLayout>
